@@ -32,10 +32,14 @@ function montarRolagem() {
   caps.forEach((c, i) => {
     const [a, b] = CAPS[i], p = partes(c), t = p.filter((e) => e.matches('h1, h2')), o = p.filter((e) => !e.matches('h1, h2'));
     if (a !== null) { if (c.id !== 'bichos') linha.fromTo(c, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.05 }, a); if (t.length) linha.fromTo(t, { clipPath: 'inset(0% -5% 100% -5%)', y: 70 }, { clipPath: 'inset(-12% -5% -25% -5%)', y: 0, duration: 0.34, ease: 'power3.out' }, a); if (o.length) linha.fromTo(o, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.24, stagger: 0.04, ease: 'power3.out' }, a + 0.12); }
-    if (b !== null) linha.to(p, { y: -46, opacity: 0, duration: 0.24, stagger: 0.02, ease: 'power2.in', overwrite: false }, b).to(c, { autoAlpha: 0, duration: 0.05 }, b + 0.3);
+    if (b !== null) linha.to(p, { y: (_, e) => (e.id === 'nomes-fila' ? 0 : -46), opacity: 0, duration: 0.24, stagger: 0.02, ease: 'power2.in', overwrite: false }, b).to(c, { autoAlpha: 0, duration: 0.05 }, b + 0.3);
   });
   // retratos: a foto surge da escuridão, do fundo para a frente
-  const quadro = $('.retratos'), fotos = $$('.retratos a'); gsap.set([quadro, fotos], { clearProps: 'opacity,transform' }); linha.set('#bichos', { autoAlpha: 1 }, 8.15).fromTo(quadro, { opacity: 0 }, { opacity: 1, duration: 0.5 }, 8.15); fotos.forEach((f, k) => linha.fromTo(f, { opacity: 0, y: calmo.matches ? 0 : 36 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 8.27 + [0.24, 0.3, 0, 0.12][k]));
+  const quadro = $('.retratos'), fotos = $$('.retratos a'); gsap.set([quadro, fotos], { clearProps: 'opacity,transform' }); linha.set('#bichos', { autoAlpha: 1 }, 8.15).fromTo(quadro, { opacity: 0 }, { opacity: 1, duration: 0.5 }, 8.15); const anda = calmo.matches ? 0 : 1;
+  // cão, gato, cavalo e boi: cada um chega do seu lado e, até o fim, quem está atrás sobe devagar
+  fotos.forEach((f, k) => { const t = 8.27 + [0.24, 0.3, 0, 0.12][k]; linha.fromTo(f, { opacity: 0, x: [-50, -30, 0, 60][k] * anda * (cel() && k < 2 ? -1 : 1), y: [30, 40, 56, 34][k] * anda, scale: 1 + 0.06 * anda }, { opacity: 1, x: 0, y: [0, 4, 14, 20][k] * anda, scale: 1, duration: 0.5, ease: 'power2.out' }, t).to(f, { y: 0, duration: FIM - t - 0.5 }, t + 0.5); });
+  // o começo da próxima seção aparece embaixo das fotos, para ninguém achar que o site acabou
+  const aba = $('#continua'); gsap.set(aba, { clearProps: 'transform' }); linha.fromTo(aba, { yPercent: 105 }, { yPercent: 0, duration: 0.4, ease: 'power3.out' }, 8.4);
   ScrollTrigger.refresh();
 }
 let ativo = -1;

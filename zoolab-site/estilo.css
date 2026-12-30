@@ -90,7 +90,7 @@ header>nav{display:flex;margin-inline:-6px}nav a{display:flex;align-items:center
 
 /* ---------- capítulos: com 3D ficam presos na tela ---------- */
 .com3d #jornada{height:1085vh;height:1085svh}
-.com3d #fixo{position:sticky;z-index:2;top:0;height:100vh;height:100svh;overflow:hidden}
+.com3d #fixo{position:sticky;z-index:2;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip}
 .com3d :is(.cap,.camada,#pontos,#pega,#dica){position:absolute;z-index:2}
 .com3d #pega{display:block;inset:0;touch-action:pan-y;cursor:default;-webkit-tap-highlight-color:transparent}.com3d.noite #pega{cursor:grab}.com3d #pega.clicavel{cursor:pointer}.com3d #pega.girando{cursor:grabbing}
 .com3d .cap{inset:0;max-width:none;background:none;padding:104px var(--m) 40px;pointer-events:none;display:block}
@@ -112,8 +112,9 @@ header>nav{display:flex;margin-inline:-6px}nav a{display:flex;align-items:center
 .com3d #microscopio .esq{inset-block:19vh auto;margin:0;width:min(38vw,560px)}
 .com3d #microscopio::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(74 6 22/.72),transparent 46%)}
 .com3d .pe{position:absolute;left:var(--m);bottom:9vh;width:min(31vw,430px);display:grid;gap:10px}
-.com3d .camada{display:block;left:0;top:0;opacity:0;pointer-events:none;white-space:nowrap;padding-left:92px;line-height:1.2;margin-top:-.6em;will-change:transform}
-.camada::after{content:"";position:absolute;z-index:-1;inset:-.45em -14px -.4em 80px;border-radius:14px;background:rgb(255 255 255/.92)}.camada::before{content:"";position:absolute;left:4px;top:.6em;width:76px;height:2px;background:currentColor}.camada strong{display:block;font:600 26px/1.2 var(--t);letter-spacing:-.01em;margin-top:-.2em}
+.com3d .camada{display:block;left:0;top:0;opacity:0;pointer-events:none;white-space:nowrap;--linha:78px;--borda:20px;padding:11px var(--borda) 12px calc(4px + var(--linha) + var(--borda));font-size:16px;line-height:1.3;will-change:transform}
+/* a linha sai da camada do tubo (--dy, --comp e --incl vêm da cena) e chega ao balão */
+.camada::after{content:"";position:absolute;z-index:-1;inset:0 0 0 calc(4px + var(--linha));border-radius:16px;background:rgb(255 255 255/.95);box-shadow:0 10px 26px -16px rgb(21 25 28/.4)}.camada::before{content:"";position:absolute;left:4px;top:calc(50% - var(--dy,0px) - 1px);width:var(--comp,var(--linha));height:2px;background:currentColor;transform-origin:0 50%;transform:rotate(var(--incl,0rad))}.camada strong{display:block;font:650 21px/1.25 var(--s);letter-spacing:-.012em}
 .com3d #dica{display:block;left:0;top:0;padding:6px 14px;border-radius:99px;background:#fff;color:var(--tinta);font-weight:650;font-size:16px;pointer-events:none;opacity:0;transition:opacity .15s}.com3d #dica.visivel{opacity:1}
 .com3d #pontos{display:grid;right:max(1.6vw,8px);top:50%;translate:0 -50%;z-index:3}
 #pontos button{width:32px;height:30px;display:grid;place-items:center;border:0;padding:0;background:none;cursor:pointer}#pontos button::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.38;transition:opacity .25s,transform .25s var(--sai),background-color .25s}#pontos button[aria-current]::before{opacity:1;transform:scale(1.45);background:var(--cor)}
@@ -123,13 +124,19 @@ header>nav{display:flex;margin-inline:-6px}nav a{display:flex;align-items:center
 #bichos{color:#fff;background:#000;max-width:none}#bichos h2 b{color:var(--lima)}#bichos .esq{position:relative}
 .retratos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:760px;order:2}.retratos a{display:grid;gap:10px;color:#fff;text-decoration:none}.retratos img{display:block;width:100%;height:auto}
 .retratos span{justify-self:center;padding:10px 20px;border-radius:99px;background:#fff;color:var(--tinta);font-weight:650;transition:background-color .2s,scale .16s var(--sai)}.retratos a:active span{scale:.97}.retratos a:focus-visible{outline:none}.retratos a:focus-visible span{outline:3px solid var(--lima);outline-offset:3px}
-.com3d #bichos{padding:0;background:none}.retratando #pega{pointer-events:none}
-.com3d .retratos{--u:min(1svh,.625vw);position:absolute;inset:0;display:block;max-width:none;background:#000;overflow:hidden}
-.com3d .retratos a{position:absolute;bottom:0;width:calc(var(--l)*var(--u));height:calc(var(--h)*.88*var(--u));mix-blend-mode:lighten}
+#continua{display:none}
+.com3d #bichos{--aba:clamp(56px,9svh,84px);padding:0;background:none}
+/* a aba tem a cor do topo da anatomia: quando a rolagem chega ao fim, as duas viram uma peça só */
+.com3d #continua{position:absolute;z-index:4;inset:auto 0 0;height:var(--aba);display:flex;align-items:center;justify-content:center;gap:14px;border-radius:26px 26px 0 0;background:#f4ece0;color:var(--tinta);font-weight:650;font-size:17px;text-decoration:none}#continua svg{animation:desce 1.8s var(--vai) infinite}#continua:focus-visible{outline-offset:-8px;border-radius:26px}
+@keyframes desce{0%,30%,100%{transform:translateY(-3px)}65%{transform:translateY(5px)}}
+@media(prefers-reduced-motion:reduce){#continua svg{animation:none}}
+@media(hover:hover) and (pointer:fine){#continua:hover span{text-decoration:underline;text-underline-offset:.2em}}.retratando #pega{pointer-events:none}
+.com3d .retratos{--u:min((100svh - var(--aba))/100,.625vw);position:absolute;inset:0;display:block;max-width:none;background:#000;overflow:hidden}
+.com3d .retratos a{position:absolute;bottom:var(--aba);width:calc(var(--l)*var(--u));height:calc(var(--h)*.88*var(--u));mix-blend-mode:lighten}
 .com3d .retratos img{position:absolute;bottom:-4px;left:calc(var(--d)*var(--u));width:auto;height:calc(var(--h)*var(--u) + 4px);max-width:none;pointer-events:none;transition:opacity .3s var(--sai)}
 .com3d .retratos span{position:absolute;bottom:calc(3.4*var(--u));left:50%;translate:-50% 0}
 .com3d .retratos [data-animal=cao]{--h:52;--l:39;--d:-4;left:12.6vw}.com3d .retratos [data-animal=gato]{--h:38;--l:19;--d:-4.500;left:1vw}
-.com3d .retratos [data-animal=cavalo]{--h:91;--l:46;--d:-5;left:39vw}.com3d .retratos [data-animal=boi]{--h:71;--l:43;--d:-13;right:0}
+.com3d .retratos [data-animal=cavalo]{--h:91;--l:46;--d:-5;left:41vw}.com3d .retratos [data-animal=boi]{--h:71;--l:43;--d:-13;right:0}
 @media(hover:hover) and (pointer:fine){.retratos:has(a:hover) a:not(:hover) img{opacity:.5}.retratos a:hover span{background:var(--lima)}}
 
 /* ---------- anatomia: painel de camadas e mesa com o modelo ---------- */
@@ -210,10 +217,10 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px 7vw;a
   .baixo{margin-top:auto;font-size:16px;gap:12px;max-width:none}.baixo .acoes{width:auto;flex-wrap:nowrap;gap:16px}#ir-area{flex:1;padding-inline:12px;font-size:16px;white-space:nowrap}#ir-area svg{display:none}.simples{font-size:16px;white-space:nowrap}
   .com3d #laboratorio{grid-template-columns:minmax(0,1fr);gap:12px;align-content:center;padding-block:236px 26px}#laboratorio{--n:clamp(54px,min(18vw,24vh),156px)}#nome{margin-bottom:12px}.frase{font-size:clamp(17px,5.500vw,26px)}.descricao{font-size:16px;gap:8px}
   .com3d #fila{display:block}#fila h2{font-size:clamp(28px,min(8.500vw,5.500vh),50px)}.com3d #fila>p{display:none}.com3d #nomes-fila button{font-size:14px;padding:6px 10px;min-height:36px}
-  .com3d .esq,.com3d :is(#microscopio,#separa,#bichos) .esq{left:var(--m);right:var(--m);inset-block:78px auto;margin:0;width:auto;gap:12px;font-size:16px}
+  .com3d .esq,.com3d :is(#microscopio,#separa,#bichos) .esq{left:var(--m);right:var(--m);inset-block:78px auto;margin:0;width:calc(100% - 2*var(--m));gap:12px;font-size:16px}
   .com3d .dir{left:var(--m);right:44px;inset-block:auto 22px;margin:0;width:auto;gap:10px}#ficha{grid-template-columns:2fr 3fr;gap:14px}#ficha dd{font-size:20px}
   .com3d .pe{right:44px;bottom:20px;width:auto;gap:6px;font-size:15.500px;line-height:1.4}.pe .nota{font-size:13px}
-  .com3d .camada{padding-left:32px;font-size:14px}.camada::before{width:22px}.camada::after{inset:-.35em -9px -.3em 24px}.camada strong{font-size:18px}
+  .com3d .camada{--linha:30px;--borda:13px;padding-block:8px 9px;font-size:14px}.camada::after{border-radius:13px}.camada strong{font-size:16px}
   .com3d #pontos{right:4px}
   #lista-exames .cartao:nth-child(n){grid-column:span 6;border-radius:18px}.cartao .foto{height:104px}.cartao .corpo{padding:12px 13px 12px}.cartao h3{font-size:19px}.cartao p{font-size:14px}.cartao .exemplos{display:none}.ver{margin-top:4px;font-size:14px}#detalhe .dentro{grid-template-columns:minmax(0,1fr);padding:20px}
   #lista-exames .cartao:nth-child(7 of .cartao){grid-column:1/-1;grid-template:1fr/38% 1fr}.cartao:nth-child(7 of .cartao) .foto{height:100%;min-height:120px}
@@ -228,13 +235,16 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px 7vw;a
 @media(max-width:860px){.com3d #microscopio::before{background:linear-gradient(0deg,rgb(74 6 22/.8),transparent 38%,transparent 72%,rgb(74 6 22/.6))}}
 @media(max-width:600px){#escala{--l:40px}}
 @media(max-width:600px){.com3d #nomes-fila button{font-size:13px;padding-inline:6px}}
-@media(max-width:380px){.com3d #nomes-fila button{font-size:12.5px;padding:5px 4px}.com3d #nomes-fila button[aria-pressed=true]{padding-inline:8px}}
+@media(max-width:380px){.com3d .camada{--linha:20px;--borda:10px}.camada strong{font-size:15px}.com3d #nomes-fila button{font-size:12.5px;padding:5px 4px}.com3d #nomes-fila button[aria-pressed=true]{padding-inline:8px}}
 @media(max-width:860px) and (min-height:521px){
-  .com3d .retratos{--u:min((100svh - 222px)/82,1.85vw)}.com3d .retratos span{padding:8px 16px;font-size:15px}
-  .com3d .retratos [data-animal=cao]{--h:39;--l:27;--d:-4.500;left:0;bottom:0}.com3d .retratos [data-animal=gato]{--h:36;--l:20;--d:-4;left:auto;right:3vw}
-  .com3d .retratos [data-animal=cavalo]{--h:50;--l:27;--d:-3;left:0;bottom:calc(32*var(--u))}.com3d .retratos [data-animal=boi]{--h:36;--l:26;--d:-2.200;bottom:calc(36*var(--u))}
-  .com3d .retratos :is([data-animal=cavalo],[data-animal=boi]) img{mask-image:linear-gradient(0deg,transparent,#000 26%)}
+  /* em zigue-zague: o gato fica sob o cavalo e o cão sob o boi, onde as fotos já são escuras. As de trás somem antes de chegar às da frente */
+  .com3d #bichos{--aba:58px}.com3d .retratos{--texto:222px;--u:min((100svh - var(--texto) - var(--aba))/80,1.85vw)}.com3d .retratos span{padding:8px 16px;font-size:15px}
+  .com3d .retratos [data-animal=cao]{--h:37;--l:27;--d:-3.500;left:auto;right:3vw}.com3d .retratos [data-animal=gato]{--h:33;--l:20;--d:-3;left:4vw}
+  .com3d .retratos [data-animal=cavalo]{--h:49;--l:27;--d:-3;left:0;bottom:calc(var(--aba) + 31*var(--u))}.com3d .retratos [data-animal=boi]{--h:36;--l:26;--d:-2.200;bottom:calc(var(--aba) + 36*var(--u))}
+  .com3d .retratos [data-animal=cavalo] img{mask-image:linear-gradient(0deg,transparent 4%,#000 40%)}.com3d .retratos [data-animal=boi] img{mask-image:linear-gradient(0deg,transparent,#000 34%)}
 }
+@media(min-width:601px) and (max-width:860px) and (min-height:521px){.com3d .retratos{--texto:285px}}
+@media(max-width:340px) and (min-height:521px){.com3d .retratos{--texto:246px}.com3d #nomes-fila button{font-size:11.5px;padding-inline:3px}.com3d #nomes-fila button[aria-pressed=true]{padding-inline:6px}}
 /* celular deitado */
 @media(max-height:520px){
   #menu-areas:not([hidden]){display:grid;width:max-content;grid-template-columns:auto auto;grid-auto-flow:column;grid-template-rows:repeat(7,auto);column-gap:8px}#menu-areas button{min-height:40px;padding-block:6px}#menu-areas nav{grid-column:2;grid-row:1/-1;margin:0;padding:0 0 0 8px;border-top:0;border-left:1px solid rgb(21 25 28/.14)}
@@ -244,7 +254,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px 7vw;a
   .com3d .esq,.com3d :is(#microscopio,#separa,#bichos) .esq{right:auto;width:44vw;inset-block:66px auto;margin:0}.com3d .pe{width:44vw;right:auto;bottom:12px;font-size:14px}.pe .nota,.com3d .descricao p+p{display:none}
   #laboratorio{--n:clamp(54px,24vh,120px)}.com3d #laboratorio{grid-template-columns:minmax(0,1fr);gap:8px;align-content:end;padding-block:66px 16px}.frase{font-size:19px}.descricao{max-width:54ch;font-size:15px;line-height:1.5}.com3d .dir{left:auto;width:34vw}#ficha{grid-template-columns:1fr}#ficha dd{font-size:18px}
   .com3d #amostra .esq{width:38vw}
-  .com3d .camada{font-size:0}.camada strong{font-size:17px;margin:0}.camada::before{top:10px}.camada::after{inset:-5px -9px -5px 24px}.palco,#equipe .palco{height:86svh}
+  .com3d .camada{--linha:30px;--borda:12px;padding-block:6px;font-size:0}.camada strong{font-size:16px}.com3d #bichos{--aba:44px}.com3d .retratos [data-animal=cavalo]{left:46vw}.palco,#equipe .palco{height:86svh}
 }
 html:not(.com3d) header{position:static}html:not(.com3d) #abertura{padding-top:40px}
 @media(prefers-reduced-motion:reduce){:root,#cena,.botao,.botao svg,#escala::before,.cartao,.cartao img,#detalhe,#pedir-topo,#menu-areas{transition-duration:.01ms!important}}

@@ -21,7 +21,9 @@ Ferramentas: Three.js 0.170, GSAP 3.12.5 (com ScrollTrigger), Lenis 1.1.20 e esb
 **Cenas 3D**
 - `src/roteiro.js`: o que acontece em cada ponto da rolagem. `src/jornada.js`: cena principal dos sete capítulos.
 - `src/anatomia.js`: seção de anatomia (espécies, camadas, zoom, seleção de peças).
-- `src/fila.js`: os sete tubos. `src/microscopio.js`: células. `src/fundo.js`: fitas e lente. `src/retratos.js`: fotos dos animais.
+- `src/fila.js`: os sete tubos. `vaga` divide o espaço da tela e `entrada` diz de que lado cada tubo entra, para nenhum passar na frente de outro. No `roteiro.js`, `vaga` leva o tubo principal ao lugar dele e `fila` traz os outros.
+- `#continua` (no `index.html` e no `estilo.css`): a aba "Role para continuar" sob as fotos. A altura é `--aba` e a cor deve ser a do topo da anatomia.
+- `src/microscopio.js`: células. `src/fundo.js`: fitas e lente. `src/retratos.js`: fotos dos animais.
 - `src/secoes.js`: crachás, relógio e placa do endereço.
 - `src/modelos.js` e `src/materiais.js`: objetos e materiais (vidro, plástico, papel, líquidos).
 - `src/celulas.js`: carrega `../zoolab-site/celulas.js`, gerado por `bake.mjs` (não editar à mão).

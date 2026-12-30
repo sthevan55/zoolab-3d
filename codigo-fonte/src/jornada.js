@@ -44,7 +44,7 @@ export function criarJornada({ aoArea, estado }) {
     for (const [o, h] of [[u.fundo, a.fundo], [u.c1, a.cor], [u.c3, a.claro]]) { const n = corVec(h); gsap.to(o.value, { x: n.x, y: n.y, z: n.z, duration: d, ease: 'power2.inOut', overwrite: true }); }
     gsap.killTweensOf(cv, 'a,b,c,lam'); gsap.killTweensOf(tr);
     // na fila, o tubo principal assume na hora o lugar do escolhido; fora dela, só os materiais mudam: forma e luz ficam
-    if (S.fila > 0.6 || !d) { Object.assign(cv, niveis(a)); pintar(a, 0); tubo.papel.estampa(rotulo(a)); return; }
+    if (S.vaga > 0.6 || !d) { Object.assign(cv, niveis(a)); pintar(a, 0); tubo.papel.estampa(rotulo(a)); return; }
     pintar(a, d * 0.8); gsap.to(cv, { ...niveis(a), duration: d, ease: 'power2.inOut' }); tubo.papel.proxima(rotulo(a)); gsap.to(tr, { value: 1, duration: d * 0.9, ease: 'power2.inOut', onComplete: () => tubo.papel.estampa(rotulo(a)) });
   }
 
@@ -62,7 +62,7 @@ export function criarJornada({ aoArea, estado }) {
   const alt = [0, 0, 0], pBase = -TH * 0.56; let t = 0;
 
   function desenharTubo(q) {
-    const casa = fila(q, g.perto, camera), e = macio(S.fila), en = cv.entra, livre = 1 - e, x = S.tx * q.hw, y = S.ty * q.hh + (1 - en) * 1.1;
+    const casa = fila(q, g.perto, camera), e = macio(S.vaga), en = cv.entra, livre = 1 - e, x = S.tx * q.hw, y = S.ty * q.hh + (1 - en) * 1.1;
     if (g.solto) { giro.passo(0, q.dt); tomba.passo(0, q.dt); } incX.passo(q.mx, q.dt); incY.passo(q.my, q.dt);
     // deitado, o tubo se acomoda entre o cabeçalho e as letras do nome, em qualquer tela
     let sn = S.ts, yn = y; const c = S.nome > 0.01 ? nome.medir(q.w, q.h).letras : null, alturaDe = (s) => 0.3 * s * q.h, sobra = c ? c[1] - q.topo - 22 : 0;
@@ -79,7 +79,7 @@ export function criarJornada({ aoArea, estado }) {
     alt[0] = pBase + hv + hb + hs * 0.5; alt[1] = pBase + hv + hb * 0.5; alt[2] = pBase + hv * 0.55;
     const pap = 1 - lim((S.k - 0.2) * 2, 0, 1); tubo.etiquetaMalha.visible = pap > 0.01; tubo.papel.transparent = pap < 0.99; tubo.papel.opacity = pap; tubo.papel.alphaTest = 0.5 * pap;
     suporte.updateMatrixWorld(true); tubo.assentar(calmo.matches ? 0 : q.dt);
-    const deita = Math.abs(Math.sin(S.rz)); sTubo.position.set(suporte.position.x - S.rz * 1.1, suporte.position.y - 2.35 * (S.fila > 0.01 ? S.ts : suporte.scale.x), -1.4); sTubo.scale.set((2.6 + deita * 2) * S.ts, 0.5 * S.ts, 1); sTubo.material.opacity = 0.75 * livre * en * (1 - S.nome) * (1 - S.rotor);
+    const deita = Math.abs(Math.sin(S.rz)); sTubo.position.set(suporte.position.x - S.rz * 1.1, suporte.position.y - 2.35 * (S.vaga > 0.01 ? S.ts : suporte.scale.x), -1.4); sTubo.scale.set((2.6 + deita * 2) * S.ts, 0.5 * S.ts, 1); sTubo.material.opacity = 0.75 * livre * en * (1 - S.nome) * (1 - S.rotor);
     nome.visible = S.nome > 0.01; if (nome.visible) { const c = nome.medir(q.w, q.h), z = -1.6, u = ((2 * q.hh) / q.h) * (1 - z / D); nome.scale.set(c.w * u, c.h * u, 1); nome.position.set((c.x - q.w / 2) * u - q.mx * 0.12, (q.h / 2 - c.y) * u + (1 - S.nome) * -0.5, z); nome.material.opacity = S.nome; }
     rotor.visible = S.rotor > 0.01; if (rotor.visible) { const z = q.m ? 1.15 : 2.05; rotor.scale.setScalar(z); rotor.position.set((q.m ? -0.1 : 0.34) * q.hw, -q.hh * (q.m ? 0.86 : 0.98) - (1 - S.rotor) * 3.2, -3.4); rotor.rotation.x = 0.5; rotor.gira.rotation.y = S.giro; }
   }
@@ -96,10 +96,15 @@ export function criarJornada({ aoArea, estado }) {
     if (jato.visible) { gotas.forEach((c, i) => { const k = (0.8 + 0.2 * forca) * (q.m ? 0.72 : 1), p = (c.z + 2.4) / 3.6; o3.position.set(suporte.position.x + c.x * k * 1.25 - q.mx * (0.05 + p * 0.16), S.ty * q.hh + c.y * k + S.pos * (0.4 + p) - q.my * (0.03 + p * 0.1), c.z); o3.rotation.set(c.a + S.pos * c.v, c.b + S.pos * 0.5 * c.v, 0); o3.scale.setScalar(c.s * livreDeTexto(q, o3.position, c.s) * Math.min(1, forca * 1.6) * (q.m ? lim((o3.position.y / q.hh + 0.42) * 8, 0, 1) : 1)); o3.updateMatrix(); jato.setMatrixAt(i, o3.matrix); }); jato.instanceMatrix.needsUpdate = true; }
     [[-1.0, -0.98, 1.6, 0.5], [1.12, q.m ? 0.52 : 0.78, 1.7, 0.9], [0.5, 1.2, 1.1, -0.5]].forEach(([x, y, s, v], i) => { const d = desfocadas[i]; d.position.set((x + Math.sign(x) * S.nome * 0.6) * q.hw * 0.78 - q.mx * 0.22, (y + S.frente * 2.6 * (0.7 + i * 0.25)) * q.hh * 0.78 - q.my * 0.14, 2.6); d.scale.setScalar(s * (q.m ? 0.6 : 1)); d.material.rotation = v + S.pos * 0.3; d.visible = S.frente < 0.98; });
   }
+  const balao = { tela: '', h: [0, 0, 0], linha: 0 }, xs = [0, 0, 0], ys = [0, 0, 0], cs = [0, 0, 0];
+  /** Cada balão aponta para a sua camada. Quando as camadas ficam próximas, os balões se afastam e a linha se inclina. */
   function rotulosCamadas(q) {
-    const on = S.k > 0.5 && S.iris < 0.4; camadas.forEach((c, i) => {
-      if (!on) { c.style.opacity = 0; return; } v3.set(M.TG.r + 0.02, alt[i], 0); suporte.localToWorld(v3).project(camera);
-      c.style.transform = `translate(${Math.round(((v3.x + 1) / 2) * q.w)}px,${Math.round(((1 - v3.y) / 2) * q.h)}px)`; c.style.opacity = lim((S.sep - 0.55 - i * 0.1) * 5, 0, 1) * lim((6.32 - S.pos) * 6, 0, 1);
+    const on = S.k > 0.5 && S.iris < 0.4; if (!on) { camadas.forEach((c) => { c.style.opacity = 0; }); return; }
+    const tela = q.w + 'x' + q.h; if (balao.tela !== tela) { balao.tela = tela; balao.h = camadas.map((c) => c.offsetHeight); balao.linha = parseFloat(getComputedStyle(camadas[0]).getPropertyValue('--linha')) || 70; }
+    camadas.forEach((c, i) => { v3.set(M.TG.r + 0.02, alt[i], 0); suporte.localToWorld(v3).project(camera); xs[i] = ((v3.x + 1) / 2) * q.w; ys[i] = ((1 - v3.y) / 2) * q.h; });
+    const [a, b, d] = balao.h, vao = q.h <= 520 ? 10 : q.m ? 18 : 24; cs[1] = ys[1]; cs[0] = Math.min(ys[0], cs[1] - (a + b) / 2 - vao); cs[2] = Math.max(ys[2], cs[1] + (b + d) / 2 + vao);
+    const passa = Math.max(0, cs[2] + d / 2 - (q.h - 14)); camadas.forEach((c, i) => {
+      const y = cs[i] - passa, dy = y - ys[i]; c.style.transform = `translate(${Math.round(xs[i])}px,${Math.round(y)}px) translateY(-50%)`; c.style.setProperty('--dy', dy.toFixed(1) + 'px'); c.style.setProperty('--comp', Math.hypot(balao.linha, dy).toFixed(1) + 'px'); c.style.setProperty('--incl', Math.atan2(dy, balao.linha).toFixed(3) + 'rad'); c.style.opacity = lim((S.sep - 0.55 - i * 0.1) * 5, 0, 1) * lim((6.32 - S.pos) * 6, 0, 1);
     });
   }
   function abrirLente(q) {
@@ -120,7 +125,7 @@ export function criarJornada({ aoArea, estado }) {
     const mov = calmo.matches ? 0 : 1, hh = D * Math.tan((13 * Math.PI) / 180), q = { w: r.width, h: r.height, hh, hw: (hh * r.width) / r.height, m: cel(), topo: topo.offsetHeight, dt, mov, mx: mouse.x * mov, my: mouse.y * mov, t: (t += dt * mov) };
     camera.aspect = r.width / r.height; camera.position.set(q.mx * 0.3, q.my * 0.16, D); camera.lookAt(0, 0, 0); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
     if (S.iris < 0.999) {
-      const u = cenario.u; u.tam.value.set(q.w, q.h); u.foco.value.set(S.fila > 0.5 ? 0 : S.tx, q.m ? 0.05 : 0.02); u.forca.value = 1 - S.fila * 0.35; u.chao.value = 1 - S.nome * 0.6;
+      const u = cenario.u; u.tam.value.set(q.w, q.h); u.foco.value.set(S.tx * (1 - macio(S.vaga)), q.m ? 0.05 : 0.02); u.forca.value = 1 - S.fila * 0.35; u.chao.value = 1 - S.nome * 0.6;
       desenharTubo(q); desenharCelulasSoltas(q); G.R.clearDepth(); G.R.render(A, camera);
     }
     rotulosCamadas(q); if (S.iris > 0.001) abrirLente(q); mostrarDica(q, r);
