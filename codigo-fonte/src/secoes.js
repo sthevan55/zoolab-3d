@@ -20,9 +20,14 @@ const equipe = () => new Palco('equipe', { L: 4.7, A: 3.5, centro: [0, -0.15, 0]
   },
   clicar(id) { const i = this.itens[+id.slice(1)]; i.alvo += Math.PI; i.v += 0.5; },
 });
-const horario = () => new Palco('horario', { L: 2.95, A: 3.05, centro: [0, 0, 0], alt: 0.03, az: -0.2, chao: null, rolagem: 0.8,
-  montar(g, p) { p.r = M.relogio(); g.add(p.r); const par = new T.Mesh(new T.PlaneGeometry(40, 40), new T.ShadowMaterial({ color: 0x3a1500, opacity: 0.2 })); par.position.z = -0.16; par.receiveShadow = true; p.cena.add(par); },
-  animar(dt, p) { const { h, m, s } = agora(), { hora, minuto, seg } = p.r.ponteiros, v = Math.PI * 2; hora.rotation.z = -(((h % 12) + m / 60) / 12) * v; minuto.rotation.z = -((m + s / 60) / 60) * v; seg.rotation.z = -(s / 60) * v; },
+/** Relógio e placa do endereço na mesma parede: um sobre o outro ou, em espaço largo e baixo, lado a lado */
+const horario = () => new Palco('horario', { L: 5.2, A: 4.9, centro: [0, 0, 0], alt: 0.03, az: -0.2, chao: null, rolagem: 0.8,
+  montar(g, p) { p.r = M.relogio(); p.placa = M.placaRua(); g.add(p.r, p.placa); const par = new T.Mesh(new T.PlaneGeometry(40, 40), new T.ShadowMaterial({ color: 0x3a1500, opacity: 0.2 })); par.position.z = -0.16; par.receiveShadow = true; p.cena.add(par); },
+  animar(dt, p) {
+    const lado = p.el.clientWidth > p.el.clientHeight * 1.5; p.L = lado ? 5.95 : 2.95; p.A = lado ? 3.05 : 4.9; p.rolagem = lado ? 0.35 : 0.8; p.limite = lado ? 0.55 : 0.9;
+    p.r.position.set(lado ? -1.45 : 0, lado ? 0 : 0.94, 0); p.placa.position.set(lado ? 1.45 : 0, lado ? 0 : -1.44, 0);
+    const { h, m, s } = agora(), { hora, minuto, seg } = p.r.ponteiros, v = Math.PI * 2; hora.rotation.z = -(((h % 12) + m / 60) / 12) * v; minuto.rotation.z = -((m + s / 60) / 60) * v; seg.rotation.z = -(s / 60) * v;
+  },
 });
 const local = () => new Palco('local', { L: 3.3, A: 2.7, centro: [0, 0, 0], alt: 0.05, az: -0.34, chao: null, rolagem: 0.35, limite: 0.55,
   montar(g, p) { g.add(M.placaRua()); const par = new T.Mesh(new T.PlaneGeometry(40, 40), new T.ShadowMaterial({ color: 0x4a3a22, opacity: 0.42 })); par.position.z = -0.1; par.receiveShadow = true; p.cena.add(par); },

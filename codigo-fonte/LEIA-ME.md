@@ -24,7 +24,7 @@ Ferramentas: Three.js 0.170, GSAP 3.12.5 (com ScrollTrigger), Lenis 1.1.20 e esb
 - `src/fila.js`: os sete tubos. `vaga` divide o espaço da tela e `entrada` diz como e em que ordem cada tubo chega, para nenhum atravessar outro. No `roteiro.js`, `vaga` leva o tubo principal ao lugar dele e `fila` traz os outros.
 - `#continua` (no `index.html` e no `estilo.css`): a faixa "Veja por dentro / Role para continuar" sob as fotos. A altura é `--aba` e a cor deve ser a do topo da anatomia.
 - `src/microscopio.js`: células. `src/fundo.js`: fitas e lente. `src/retratos.js`: fotos dos animais.
-- `src/secoes.js`: crachás, relógio e placa do endereço.
+- `src/secoes.js`: crachás, relógio com a placa e placa do endereço. As duas placas são o mesmo modelo, `placaRua`.
 - `src/modelos.js` e `src/materiais.js`: objetos e materiais (vidro, plástico, papel, líquidos).
 - `src/celulas.js`: carrega `../zoolab-site/celulas.js`, gerado por `bake.mjs` (não editar à mão).
 
