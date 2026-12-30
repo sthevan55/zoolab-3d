@@ -9,7 +9,7 @@
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
-<script>try{if(document.createElement('canvas').getContext('webgl2'))document.documentElement.classList.add('com3d')}catch(e){}</script>
+<script>try{if(document.createElement('canvas').getContext('webgl2'))document.documentElement.classList.add('com3d')}catch(e){}try{new DecompressionStream('deflate-raw')}catch(e){document.documentElement.classList.add('sem-modelo')}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"ZooLab Laboratório Veterinário","telephone":"+55-67-99141-6405","email":"zoolab@terra.com.br","address":{"@type":"PostalAddress","streetAddress":"Rua Capitão Bernardo Antônio Leite, 436, Jardim Primaveril","addressLocality":"Três Lagoas","addressRegion":"MS","postalCode":"79603-060","addressCountry":"BR"},"openingHours":["Mo-Fr 08:00-11:00","Mo-Fr 13:00-17:00"],"sameAs":["https://www.instagram.com/zoolab.laboratorio_/","https://www.facebook.com/p/Zoo-Lab-Laborat%C3%B3rio-Veterin%C3%A1rio-100026536879942/"]}
 </script>
@@ -76,10 +76,10 @@
 
     <div class="cap" id="bichos">
       <div class="retratos">
-        <a href="#contato" data-animal="cao"><img src="fotos/cao.webp" width="1104" height="1200" alt="Retrato de um cão de pelo ruivo com o focinho branco" decoding="async" fetchpriority="low"><span>Cão</span></a>
-        <a href="#contato" data-animal="gato"><img src="fotos/gato.webp" width="1008" height="1368" alt="Retrato de um gato tigrado de peito branco" decoding="async" fetchpriority="low"><span>Gato</span></a>
-        <a href="#contato" data-animal="cavalo"><img src="fotos/cavalo.webp" width="1056" height="1764" alt="Retrato de um cavalo escuro de crina clara" decoding="async" fetchpriority="low"><span>Cavalo</span></a>
-        <a href="#contato" data-animal="boi"><img src="fotos/boi.webp" width="1128" height="1438" alt="Retrato de um bovino castanho de chifres curtos" decoding="async" fetchpriority="low"><span>Boi</span></a>
+        <a href="#contato" data-animal="cao"><img src="fotos/cao.webp" srcset="fotos/cao-p.webp 720w, fotos/cao.webp 1104w" sizes="(max-width:860px) 59vw, 29vw" width="1104" height="1200" alt="Retrato de um cão de pelo ruivo com o focinho branco" decoding="async" fetchpriority="low"><span>Cão</span></a>
+        <a href="#contato" data-animal="gato"><img src="fotos/gato.webp" srcset="fotos/gato-p.webp 720w, fotos/gato.webp 1008w" sizes="(max-width:860px) 59vw, 29vw" width="1008" height="1368" alt="Retrato de um gato tigrado de peito branco" decoding="async" fetchpriority="low"><span>Gato</span></a>
+        <a href="#contato" data-animal="cavalo"><img src="fotos/cavalo.webp" srcset="fotos/cavalo-p.webp 720w, fotos/cavalo.webp 1056w" sizes="(max-width:860px) 59vw, 29vw" width="1056" height="1764" alt="Retrato de um cavalo escuro de crina clara" decoding="async" fetchpriority="low"><span>Cavalo</span></a>
+        <a href="#contato" data-animal="boi"><img src="fotos/boi.webp" srcset="fotos/boi-p.webp 720w, fotos/boi.webp 1128w" sizes="(max-width:860px) 59vw, 29vw" width="1128" height="1438" alt="Retrato de um bovino castanho de chifres curtos" decoding="async" fetchpriority="low"><span>Boi</span></a>
       </div>
       <div class="esq"><h2 class="sobe">Toda amostra veio de alguém<b>.</b></h2><p class="sobe">Cães, gatos, cavalos e bois. Escolha um deles para começar o pedido de exame.</p></div>
       <a id="continua" href="#anatomia"><strong>Veja por dentro</strong> <span>Role para continuar</span><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M7 1v13M1 8.500l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -131,7 +131,7 @@
         <fieldset><legend>Para qual animal</legend><label><input type="radio" name="animal" value="cao" id="a-cao" checked><span>Cão</span></label><label><input type="radio" name="animal" value="gato" id="a-gato"><span>Gato</span></label><label><input type="radio" name="animal" value="cavalo" id="a-cavalo"><span>Cavalo</span></label><label><input type="radio" name="animal" value="boi" id="a-boi"><span>Boi</span></label><label><input type="radio" name="animal" value="outro" id="a-outro"><span>Outro</span></label></fieldset>
         <fieldset id="pedido-areas"><legend>Área do exame</legend></fieldset>
         <p id="area-resumo" aria-live="polite"></p>
-        <p id="previa" aria-live="polite"></p>
+        <p id="previa"></p>
         <a id="pedido-zap" class="botao" href="https://wa.me/5567991416405" target="_blank" rel="noopener">Abrir no WhatsApp</a>
         <p class="nota">Só é enviada quando você confirmar no WhatsApp.</p>
       </form>

@@ -39,13 +39,13 @@ function trocarTextos(a) {
   troca = gsap.timeline().to(l, { yPercent: -112, duration: 0.26, ease: 'power3.in', stagger: 0.04 }).add(() => { textos(a); apaga.forEach((x) => x.cancel()); apaga = [...f].map((e) => e.animate([{ opacity: 0, offset: 0 }], { duration: 350, easing: 'ease-out' })); }).set(l, { yPercent: 112 }).to(l, { yPercent: 0, duration: 0.65, ease: 'power4.out', stagger: 0.07 });
 }
 export function escolherArea(id, capitulo) {
-  const mudou = id !== estado.area || estado.marca; estado.marca = false; mostrarArea(id, mudou);
+  const mudou = id !== estado.area || estado.marca; estado.marca = false; mostrarArea(id, mudou); pedirArea(id); try { history.replaceState(null, '', `?area=${id}${location.hash}`); } catch { /* arquivo local */ }
   if (capitulo !== undefined) ligar.irPara?.(capitulo);
 }
 function mostrarArea(id, mudou) {
   const a = pega(id), p = estado.marca ? MARCA : a, antes = pega(estado.area); estado.area = id; marcar('#escala button, #menu-areas button, #nomes-fila button', id); $('#escala').style.setProperty('--i', AREAS.indexOf(a));
   for (const [n, v] of [['--cor', p.cor], ['--corescura', p.escuro], ['--tinte', p.fundo], ['--clara', p.claro]]) raiz.style.setProperty(n, v);
-  fecharMenu(); if (mudou) { if (a.campo !== antes.campo) escolherCampo(a.campo ?? 'saudavel'); pedirArea(id); ligar.trocar?.(a); trocarTextos(a); try { history.replaceState(null, '', `?area=${id}${location.hash}`); } catch { /* arquivo local */ } }
+  fecharMenu(); if (mudou) { if (a.campo !== antes.campo) escolherCampo(a.campo ?? 'saudavel'); ligar.trocar?.(a); trocarTextos(a); }
 }
 function escolherCampo(id) { estado.campo = id; marcar('#lista-campos button', id); $('#campo-nome').textContent = CAMPOS[id].nome; $('#campo-texto').textContent = CAMPOS[id].texto; }
 function atualizarPedido() {
@@ -63,10 +63,10 @@ async function copiarEndereco(e) { const b = e.currentTarget; try { await naviga
 
 export function iniciarInterface() {
   montarListas(); textos(pega(estado.area)); mostrarArea(estado.area); ligarMenu();
-  for (const [k, v] of new FormData($('#form-pedido'))) estado.pedido[k] = v; atualizarPedido(); escolherCampo(pega(estado.area).campo ?? 'saudavel');
+  for (const [k, v] of new FormData($('#form-pedido'))) estado.pedido[k] = v; if (estado.marca) atualizarPedido(); else pedirArea(estado.area); escolherCampo(pega(estado.area).campo ?? 'saudavel');
   const ouvir = (sel, f) => $(sel).addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) f(b.value); });
-  ouvir('#escala', (v) => escolherArea(v)); ouvir('#nomes-fila', (v) => escolherArea(v)); ouvir('#menu-areas', (v) => { escolherArea(v); abre().focus(); }); ligarCartoes(); ouvir('#area-resumo', verExames); ouvir('#lista-campos', escolherCampo);
-  const form = $('#form-pedido'); $$('.retratos a').forEach((l) => l.addEventListener('click', () => { const r = $(`[name=animal][value=${l.dataset.animal}]`); r.checked = true; estado.pedido.animal = r.value; atualizarPedido(); })); form.addEventListener('change', (e) => { const { name, value } = e.target; if (name === 'area' && value) escolherArea(value); estado.pedido[name] = value; atualizarPedido(); }); form.addEventListener('submit', (e) => e.preventDefault()); $('#copiar').addEventListener('click', copiarEndereco);
+  ouvir('#escala', (v) => escolherArea(v)); ouvir('#nomes-fila', (v) => escolherArea(v)); ouvir('#menu-areas', (v) => { escolherArea(v); abre().focus(); }); ligarCartoes(); ouvir('#area-resumo', verExames); ouvir('#lista-campos', escolherCampo); $('#pedir-topo').addEventListener('click', () => escolherArea(estado.area));
+  const form = $('#form-pedido'); $$('.retratos a').forEach((l) => l.addEventListener('click', () => { const r = $(`[name=animal][value=${l.dataset.animal}]`); r.checked = true; estado.pedido.animal = r.value; atualizarPedido(); })); form.addEventListener('change', (e) => { const { name, value } = e.target; if (name === 'area') { if (value) escolherArea(value); else try { history.replaceState(null, '', location.pathname + location.hash); } catch { /* arquivo local */ } } estado.pedido[name] = value; atualizarPedido(); }); form.addEventListener('submit', (e) => e.preventDefault()); $('#copiar').addEventListener('click', copiarEndereco);
 }
 /* ---------- cards de exames: um painel só, que abre logo abaixo da linha do card escolhido ---------- */
 let aberto = null;

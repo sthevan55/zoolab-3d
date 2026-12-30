@@ -24,7 +24,7 @@ Ferramentas: Three.js 0.170, GSAP 3.12.5 (com ScrollTrigger), Lenis 1.1.20 e esb
 - `src/fila.js`: os sete tubos. `vaga` divide o espaço da tela e `entrada` diz como e em que ordem cada tubo chega, para nenhum atravessar outro. No `roteiro.js`, `vaga` leva o tubo principal ao lugar dele e `fila` traz os outros.
 - `#continua` (no `index.html` e no `estilo.css`): o aviso "Veja por dentro / Role para continuar", translúcido sobre o pé das fotos, que somem no preto por `mask-image`. A altura é `--aba`.
 - Citologia: em vez da centrífuga, a lâmina vai ao microscópio. O modelo é `microscopio` em `modelos.js`, o movimento é `desenharMicroscopio` em `jornada.js` e os textos são `etapa` em `dados.js`.
-- `src/microscopio.js`: células. `src/fundo.js`: fitas e lente. `src/retratos.js`: fotos dos animais.
+- `src/microscopio.js`: células. `src/fundo.js`: fitas e lente. `src/retratos.js`: fotos dos animais. Cada foto em `../zoolab-site/fotos` tem uma versão `-p`, com 720 px de largura, usada na jornada em telas menores: ao trocar uma foto, troque as duas.
 - `src/secoes.js`: crachás e a cena do relógio com a placa do endereço. Os textos de horário e de endereço ficam na mesma seção, `#horario`.
 - `src/modelos.js` e `src/materiais.js`: objetos e materiais (vidro, plástico, papel, líquidos).
 - `src/celulas.js`: carrega `../zoolab-site/celulas.js`, gerado por `bake.mjs` (não editar à mão).
@@ -34,6 +34,7 @@ Ferramentas: Three.js 0.170, GSAP 3.12.5 (com ScrollTrigger), Lenis 1.1.20 e esb
 Com Node instalado, dentro desta pasta:
 - `npm install`, uma vez.
 - `npm run build`: gera `../zoolab-site/site.js`. É o único passo necessário depois de mudar `src`.
+- `npm test`: confere o gesto de girar e o carregamento das células.
 - `npm run anatomia`: lê `modelos-originais/*.glb` e gera `../zoolab-site/anatomia`. As versões `-leve` são para celulares.
 - `npm run cartoes`: prepara `cartoes.html`. Sirva a pasta de cima em um servidor local, abra a página, rode `foto('hematologia')` no console e salve o resultado em `../zoolab-site/exames`.
 

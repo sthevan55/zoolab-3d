@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test teste.mjs",
     "celulas": "node bake.mjs",
     "anatomia": "node anatomia.mjs modelos-originais",
     "cartoes": "esbuild src/cartoes.js --bundle --minify --format=iife --loader:.pdb=text --loader:.sdf=text --outfile=cartoes.build.js",

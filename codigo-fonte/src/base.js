@@ -32,16 +32,16 @@ export function luzPrincipal(cena, alvo, lado, forca = 2.5, mapa = 1024) {
   l.shadow.mapSize.set(mapa, mapa); l.shadow.radius = 5; l.shadow.normalBias = 0.025; l.shadow.bias = -0.0004;
   Object.assign(l.shadow.camera, { left: -lado, right: lado, top: lado, bottom: -lado, near: 0.5, far: 24 }); cena.add(l, l.target); return l;
 }
-/** Arrastar e clicar sobre um elemento, sem travar a rolagem no celular */
+/** Arrastar e clicar sobre um elemento, sem travar a rolagem no celular. O segundo dedo encerra o giro: dali em diante é pinça */
 export function gesto(el, { arrastar, soltar, clicar, passar }) {
-  let on = false, x0 = 0, y0 = 0, xi = 0, yi = 0, mov = 0, tu = 0, v = 0, vy = 0;
-  el.addEventListener('pointerdown', (e) => { if (e.button) return; on = true; x0 = xi = e.clientX; y0 = yi = e.clientY; mov = v = vy = 0; tu = e.timeStamp; el.setPointerCapture(e.pointerId); });
+  let on = false, dedo, x0 = 0, y0 = 0, xi = 0, yi = 0, mov = 0, tu = 0, v = 0, vy = 0;
+  el.addEventListener('pointerdown', (e) => { if (on) { v = vy = 0; return fim(e, false); } if (e.button) return; on = true; dedo = e.pointerId; x0 = xi = e.clientX; y0 = yi = e.clientY; mov = v = vy = 0; tu = e.timeStamp; el.setPointerCapture(e.pointerId); });
   el.addEventListener('pointermove', (e) => {
-    if (on) { const dx = e.clientX - x0, dy = e.clientY - y0, dtE = Math.max(8, e.timeStamp - tu); x0 = e.clientX; y0 = e.clientY; mov = Math.max(mov, Math.hypot(e.clientX - xi, e.clientY - yi)); if (mov > 6) { v = lim(v * 0.4 + 0.6 * ((dx * 7) / dtE), -6, 6); vy = lim(vy * 0.4 + 0.6 * ((dy * 7) / dtE), -6, 6); arrastar(dx * 0.007, dy * 0.007); el.classList.add('girando'); } tu = e.timeStamp; }
+    if (on && e.pointerId !== dedo) return; if (on) { const dx = e.clientX - x0, dy = e.clientY - y0, dtE = Math.max(8, e.timeStamp - tu); x0 = e.clientX; y0 = e.clientY; mov = Math.max(mov, Math.hypot(e.clientX - xi, e.clientY - yi)); if (mov > 6) { v = lim(v * 0.4 + 0.6 * ((dx * 7) / dtE), -6, 6); vy = lim(vy * 0.4 + 0.6 * ((dy * 7) / dtE), -6, 6); arrastar(dx * 0.007, dy * 0.007); el.classList.add('girando'); } tu = e.timeStamp; }
     else if (e.pointerType === 'mouse' && e.timeStamp - tu > 60) { tu = e.timeStamp; el.classList.toggle('clicavel', !!passar?.(e)); }
   });
   const fim = (e, ok) => { if (!on) return; on = false; el.classList.remove('girando'); if (e.timeStamp - tu > 90) v = vy = 0; soltar?.(v, vy); if (ok && mov <= 6) clicar?.(e); };
-  el.addEventListener('pointerup', (e) => fim(e, true)); el.addEventListener('pointercancel', (e) => fim(e, false)); el.addEventListener('pointerleave', () => passar?.(null));
+  el.addEventListener('pointerup', (e) => e.pointerId === dedo && fim(e, true)); el.addEventListener('pointercancel', (e) => e.pointerId === dedo && fim(e, false)); el.addEventListener('pointerleave', () => passar?.(null));
 }
 const raio = new T.Raycaster();
 export function mirar(e, el, cam, raiz) {

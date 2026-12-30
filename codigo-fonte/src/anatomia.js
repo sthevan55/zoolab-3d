@@ -158,7 +158,7 @@ export function criarAnatomia({ aoArea }) {
   return {
     estado, get pronto() { return pronto && aviso.hidden; }, selecionar, camada, escolher,
     desenhar(dt, W, H) {
-      const sr = secao.getBoundingClientRect(); if (!pronto) { if (sr.top < H * 1.6 && sr.bottom > 0) iniciar(); return; } if (sr.top > H * 4 || sr.bottom < -H * 3) { for (const k in animais) if (animais[k].c.ossos && !Object.keys(animais[k].pedindo).some((q) => !animais[k].c[q])) { soltar(k); pronto = 'guardado'; } return; }
+      if (document.documentElement.classList.contains('sem-modelo')) return; const sr = secao.getBoundingClientRect(); if (!pronto) { if (sr.top < H * 1.6 && sr.bottom > 0) iniciar(); return; } if (sr.top > H * 4 || sr.bottom < -H * 3) { for (const k in animais) if (animais[k].c.ossos && !Object.keys(animais[k].pedindo).some((q) => !animais[k].c[q])) { soltar(k); pronto = 'guardado'; } return; }
       if (pronto === 'guardado') { pronto = true; buscar(); } if (!recortar(sr, W, H)) return; const er = palco.getBoundingClientRect(), asp = er.width / er.height, k = calmo.matches ? 0 : 1, a = animais[estado.esp];
       if (g.solto) { giro.x += giro.v * dt; giro.v *= Math.exp(-2.4 * dt); if (g.volta) { const m = Math.round(giro.x / (Math.PI * 2)) * Math.PI * 2; giro.x = k ? suave(giro.x, m, 6, dt) : m; giro.v = 0; if (Math.abs(giro.x - m) < 0.002) g.volta = false; } } else g.volta = false; tomba.passo(g.y, dt); zoom.passo(g.z, dt);
       const prog = visto || !k ? 0 : lim((er.top + er.height / 2 - H / 2) / H, -1, 1) * 0.5; raiz.rotation.y = Math.PI / 2 + 0.42 + giro.x + (g.prog = suave(g.prog ?? 0, prog, 5, dt)); raiz.updateMatrixWorld(true);

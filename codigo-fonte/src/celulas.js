@@ -2,9 +2,9 @@
 import * as T from 'three';
 
 const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0)).buffer, cache = {};
-/** Baixa as malhas uma única vez. Funciona também com o arquivo aberto direto do computador. */
+/** Baixa as malhas uma única vez; se a rede falhar, a próxima chamada tenta de novo. Funciona também com o arquivo aberto direto do computador. */
 let espera = null;
-export const carregarMalhas = () => (espera ??= new Promise((ok, erro) => { if (window.ZOO_MALHAS) return ok(); const s = document.createElement('script'); s.src = 'celulas.js'; s.onload = () => ok(); s.onerror = () => erro(new Error('celulas.js não carregou')); document.head.append(s); }));
+export const carregarMalhas = () => (espera ??= new Promise((ok, erro) => { if (window.ZOO_MALHAS) return ok(); const s = document.createElement('script'); s.src = 'celulas.js'; s.onload = () => ok(); s.onerror = () => { espera = null; s.remove(); erro(new Error('celulas.js não carregou')); }; document.head.append(s); }));
 export function malha(nome) {
   if (cache[nome]) return cache[nome]; const d = window.ZOO_MALHAS[nome], g = new T.BufferGeometry();
   g.setAttribute('position', new T.BufferAttribute(Float32Array.from(new Int16Array(bytes(d.p)), (v) => (v / 32767) * d.esc), 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(bytes(d.n)), 3, true));
