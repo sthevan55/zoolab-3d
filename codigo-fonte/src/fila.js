@@ -34,7 +34,7 @@ export function criarFila(cena, mancha, estado) {
   return function desenhar(q, perto, camera) {
     const on = S.vaga > 0.002 || S.fila > 0.002, sel = AREAS.findIndex((a) => a.id === estado.area); let casa = null; if (on && conta++ % 12 === 0) fimTitulo = titulo.offsetTop + titulo.offsetHeight;
     itens.forEach((o, i) => {
-      o.g.visible = o.sombra.visible = on; if (!on) return;
+      o.g.visible = o.sombra.visible = on; if (!on) { o.g.position.y = -99; return; } // invisível ainda recebe clique: fica longe da tela
       const z = vaga(i, q), chao = z.y * q.hh, some = i === sel ? lim(S.vaga * 4 - 3, 0, 1) : 1; let x = z.x * q.hw, e = 1, lado = 0;
       if (i !== sel) { const n = entrada(i, sel, q); lado = n.lado; e = 1 - (1 - lim(S.fila * 1.4 - n.ordem * 0.08, 0, 1)) ** 3; x += lado * (1 - e) * (q.hw * (1 - lado * vaga(n.perto, q).x) + z.s); }
       o.sobe = suave(o.sobe, i === sel ? 1 : perto === 'f-' + AREAS[i].id || nomes[i].matches(':hover, :focus-visible') ? 0.55 : 0, 9, q.dt);
