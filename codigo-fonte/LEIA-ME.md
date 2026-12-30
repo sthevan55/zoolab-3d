@@ -22,7 +22,7 @@ Ferramentas: Three.js 0.170, GSAP 3.12.5 (com ScrollTrigger), Lenis 1.1.20 e esb
 - `src/roteiro.js`: o que acontece em cada ponto da rolagem. `src/jornada.js`: cena principal dos sete capítulos.
 - `src/anatomia.js`: seção de anatomia (espécies, camadas, zoom, seleção de peças).
 - `src/fila.js`: os sete tubos. `vaga` divide o espaço da tela e `entrada` diz como e em que ordem cada tubo chega, para nenhum atravessar outro. No `roteiro.js`, `vaga` leva o tubo principal ao lugar dele e `fila` traz os outros.
-- `#continua` (no `index.html` e no `estilo.css`): a faixa "Veja por dentro / Role para continuar" sob as fotos. A altura é `--aba` e a cor deve ser a do topo da anatomia.
+- `#continua` (no `index.html` e no `estilo.css`): o aviso "Veja por dentro / Role para continuar", translúcido sobre o pé das fotos, que somem no preto por `mask-image`. A altura é `--aba`.
 - Citologia: em vez da centrífuga, a lâmina vai ao microscópio. O modelo é `microscopio` em `modelos.js`, o movimento é `desenharMicroscopio` em `jornada.js` e os textos são `etapa` em `dados.js`.
 - `src/microscopio.js`: células. `src/fundo.js`: fitas e lente. `src/retratos.js`: fotos dos animais.
 - `src/secoes.js`: crachás e a cena do relógio com a placa do endereço. Os textos de horário e de endereço ficam na mesma seção, `#horario`.
