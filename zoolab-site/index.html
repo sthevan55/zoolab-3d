@@ -25,7 +25,7 @@
     <button id="abre-menu" type="button" aria-expanded="false" aria-controls="menu-areas"><i></i>Trocar área<svg width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="tracos" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 1h14M1 6h14M1 11h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <div id="menu-areas" data-lenis-prevent hidden></div>
   </div>
-  <nav aria-label="Principal"><a href="#anatomia">Anatomia</a><a href="#exames">Exames</a><a href="#local">Endereço</a><a href="#equipe">Equipe</a><a href="#horario">Horário</a></nav>
+  <nav aria-label="Principal"><a href="#anatomia">Anatomia</a><a href="#exames">Exames</a><a href="#equipe">Equipe</a><a href="#horario">Horário e endereço</a></nav>
   <a id="pedir-topo" class="botao" href="#contato">Pedir <span>Hematologia</span></a>
 </header>
 
@@ -116,16 +116,6 @@
   <p class="nota">Os cards mostram exemplos, com imagens ilustrativas. Preparo, prazo e valores são informados pelo laboratório.</p>
 </section>
 
-<section id="local">
-  <div class="texto">
-    <h2>Estamos no Jardim Primaveril<b>.</b></h2>
-    <address id="endereco">Rua Capitão Bernardo Antônio Leite,&nbsp;436<br>Jardim Primaveril, Três Lagoas, MS<br>CEP 79603-060</address>
-    <p class="acoes"><a class="botao" href="https://www.google.com/maps/search/?api=1&amp;query=Zoo-Lab%20Rua%20Capit%C3%A3o%20Bernardo%20Ant%C3%B4nio%20Leite%20436%20Tr%C3%AAs%20Lagoas%20MS" target="_blank" rel="noopener">Ver no mapa</a><button id="copiar" class="botao claro" type="button">Copiar endereço</button></p>
-    <p class="nota">A placa em 3D é uma ilustração. Use o mapa para chegar.</p>
-  </div>
-  <div class="palco"></div>
-</section>
-
 <section id="contato" data-animal="cao">
   <div class="retrato">
     <div class="so-cao"><img src="fotos/cao.webp" width="1104" height="1200" alt="" decoding="async" loading="lazy"></div>
@@ -165,10 +155,18 @@
 <section id="horario">
   <div class="palco"></div>
   <div class="texto">
-    <h2>Segunda a sexta, manhã e tarde<b>.</b></h2>
-    <dl class="horas"><div><dt>Manhã</dt><dd>8h às 11h</dd></div><div><dt>Tarde</dt><dd>13h às 17h</dd></div></dl>
-    <p class="agora"><strong id="situacao"></strong> <span id="proxima"></span></p>
-    <p class="nota">Agora são <span id="hora"></span> em Três Lagoas. Em feriados, confirme pelo WhatsApp.</p>
+    <div class="bloco">
+      <h2>Segunda a sexta, manhã e tarde<b>.</b></h2>
+      <dl class="horas"><div><dt>Manhã</dt><dd>8h às 11h</dd></div><div><dt>Tarde</dt><dd>13h às 17h</dd></div></dl>
+      <p class="agora"><strong id="situacao"></strong> <span id="proxima"></span></p>
+      <p class="nota">Agora são <span id="hora"></span> em Três Lagoas. Em feriados, confirme pelo WhatsApp.</p>
+    </div>
+    <div class="bloco" id="local">
+      <h2>Estamos no Jardim Primaveril<b>.</b></h2>
+      <address id="endereco">Rua Capitão Bernardo Antônio Leite,&nbsp;436<br>Jardim Primaveril, Três Lagoas, MS<br>CEP 79603-060</address>
+      <p class="acoes"><a class="botao" href="https://www.google.com/maps/search/?api=1&amp;query=Zoo-Lab%20Rua%20Capit%C3%A3o%20Bernardo%20Ant%C3%B4nio%20Leite%20436%20Tr%C3%AAs%20Lagoas%20MS" target="_blank" rel="noopener">Ver no mapa</a><button id="copiar" class="botao claro" type="button">Copiar endereço</button></p>
+      <p class="nota">A placa em 3D é uma ilustração. Use o mapa para chegar.</p>
+    </div>
   </div>
 </section>
 </main>

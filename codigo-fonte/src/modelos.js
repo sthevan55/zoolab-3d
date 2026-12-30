@@ -146,8 +146,7 @@ export function relogio() {
 
 /* ---------- placa do endereço ---------- */
 /** Placa de rua em chapa esmaltada, presa por quatro parafusos */
-export const placaRua = () => uma('placaRua', montarPlaca).clone(); // aparece no endereço e junto do relógio: as duas dividem malhas e texturas
-function montarPlaca() {
+export function placaRua() {
   const g = new T.Group(), L = 2.7, A = 1.75, R = 0.16, forma = (l, a, r) => { const s = new T.Shape(), x = l / 2, y = a / 2; s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.absarc(x - r, -y + r, r, -Math.PI / 2, 0); s.lineTo(x, y - r); s.absarc(x - r, y - r, r, 0, Math.PI / 2); s.lineTo(-x + r, y); s.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI); s.lineTo(-x, -y + r); s.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5); return s; };
   const pinta = (fundo, claro) => (x, W, H) => { const k = W / L; x.fillStyle = fundo; x.fillRect(0, 0, W, H); x.strokeStyle = x.fillStyle = claro; x.lineWidth = 0.022 * k; x.beginPath(); x.roundRect(0.085 * k, 0.085 * k, W - 0.17 * k, H - 0.17 * k, 0.1 * k); x.stroke(); x.textAlign = 'center'; x.font = fonte(600, 0.128 * k); x.fillText('Rua Capitão Bernardo Antônio Leite', W / 2, 0.36 * k); x.font = fonte(700, 1.12 * k); x.fillText('436', W / 2, 1.33 * k); x.font = fonte(500, 0.105 * k); x.fillText('Jardim Primaveril', W / 2, 1.555 * k); };
   const W = 1620, H = 1050, esmalte = new T.MeshPhysicalMaterial({ map: tela(W, H, pinta('#07525a', '#f4eee1')), bumpMap: tela(W, H, pinta('#000', '#fff')), bumpScale: 0.9, roughness: 0.34, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.5 });

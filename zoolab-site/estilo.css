@@ -178,16 +178,17 @@ header>nav{display:flex;margin-inline:-6px}nav a{display:flex;align-items:center
 
 /* ---------- seções com palco ---------- */
 .palco{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;height:min(80svh,700px)}.palco.clicavel{cursor:pointer}.palco.girando{cursor:grabbing}html:not(.com3d) .palco{display:none}
-#equipe,#horario,#local,#contato{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;padding:clamp(56px,6vw,96px) var(--m)}
-html:not(.com3d) :is(#equipe,#horario,#local){grid-template-columns:minmax(0,820px)}
+#equipe,#horario,#contato{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;padding:clamp(56px,6vw,96px) var(--m)}
+html:not(.com3d) :is(#equipe,#horario){grid-template-columns:minmax(0,820px)}
 .texto{display:grid;gap:26px;justify-items:start}
 #equipe{background:var(--verde);color:#fff;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);padding-block:0;min-height:min(100svh,860px)}#equipe .texto{padding-block:80px}#equipe .palco{height:min(100svh,860px)}#equipe h2 b{color:var(--lima)}
 #equipe-aviso{max-width:44ch}#equipe-aviso strong{display:block}#equipe-aviso[hidden]{display:none}
 .provas{display:grid;gap:12px;font:450 clamp(20px,1.8vw,26px)/1.25 var(--t)}.provas strong{font-weight:650}
-#horario{background:var(--lima);grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}#horario h2 b{color:var(--tinta)}
+/* relógio e placa numa cena só, cada um com o seu texto; a seção inteira cabe em uma tela */
+#horario{background:var(--lima);grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);padding-block:30px}#horario h2{font-size:clamp(34px,min(3.6vw,6.200vh),58px)}#horario h2 b{color:var(--tinta)}#horario .palco{height:min(100svh - 120px,760px)}
+#horario .texto{align-self:stretch;align-content:space-evenly;gap:32px}#local{scroll-margin-top:20px}.bloco{display:grid;gap:clamp(14px,2.200vh,20px);justify-items:start}
 .horas{display:flex;flex-wrap:wrap;gap:12px 48px}.horas dt{font-weight:600}.horas dd{font:500 clamp(30px,3.2vw,48px)/1.1 var(--t);letter-spacing:-.015em}
 .agora strong{display:inline-block;padding:6px 14px;margin-right:6px;border-radius:99px;background:var(--tinta);color:#fff}.agora strong[data-aberto=true]{background:#0c6b3c}#hora{font-variant-numeric:tabular-nums}
-#local{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}#local h2{font-size:clamp(36px,min(4.2vw,8vh),72px)}
 address{font-style:normal;font-size:clamp(19px,1.6vw,22px);line-height:1.5}
 #contato{background:var(--tinte);min-height:min(100svh,900px);padding-block:0;padding-left:0;align-items:stretch;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}#contato .texto{align-content:center;padding-block:clamp(56px,6vw,96px)}
 .retrato{position:relative;overflow:hidden;background:#000;min-height:min(92svh,820px)}.retrato div{position:absolute;inset:0;opacity:0;transition:opacity .45s var(--sai)}.retrato img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}.retrato .so-cavalo img{object-position:50% 6%}.retrato .so-boi img{object-position:100% 20%}
@@ -245,7 +246,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px 7vw;a
   #lista-exames .cartao:nth-child(7 of .cartao){grid-column:1/-1;grid-template:1fr/38% 1fr}.cartao:nth-child(7 of .cartao) .foto{height:100%;min-height:120px}
   #pedido-areas{grid-template-columns:repeat(2,minmax(0,1fr))}#pedido-areas span{min-height:54px;padding:6px 9px;grid-template-columns:36px minmax(0,1fr)}#pedido-areas :is(img,i){width:36px;height:36px}#pedido-areas small{display:none}#pedido-areas b{grid-row:1/3}
   address{font-size:18px}
-  :is(#equipe,#horario,#local,#contato):nth-child(n){grid-template-columns:minmax(0,1fr);padding-block:56px;min-height:0}.palco,#equipe .palco{height:min(96vw,56svh)}#equipe .texto{padding:0}#equipe .palco,#horario .palco{order:0}#horario .palco{height:min(120vw,62svh)}#horario:nth-child(n){padding-top:28px}#equipe{padding-top:0!important}#equipe .palco{order:-1}
+  :is(#equipe,#horario,#contato):nth-child(n){grid-template-columns:minmax(0,1fr);padding-block:56px;min-height:0}.palco,#equipe .palco{height:min(96vw,56svh)}#equipe .texto{padding:0}#equipe .palco,#horario .palco{order:0}#horario .palco{height:min(120vw,62svh)}#horario:nth-child(n){padding-top:28px}#horario .texto{gap:52px}#horario #local{order:-1}#horario address{font-size:clamp(16px,4.700vw,18px)}#horario .acoes{gap:12px}#horario .botao{padding-inline:clamp(14px,4.700vw,20px);font-size:16px}#equipe{padding-top:0!important}#equipe .palco{order:-1}
   #contato:nth-child(n){padding:0}#contato .texto{padding:36px var(--m) 56px}.retrato{min-height:0;height:min(100vw,56svh)}#form-pedido .botao{width:100%}
   #anatomia{grid-template-columns:minmax(0,1fr);gap:14px;padding:64px var(--m) 40px;min-height:0}#anatomia .painel{display:contents}#anatomia h2,#anat-especies,#anat-camadas,#anatomia .sobre{position:relative;z-index:2}.mesa{order:1}#anat-camadas{order:2;grid-template-columns:repeat(2,minmax(0,1fr))}#anatomia .sobre{order:3;min-height:150px}
   #anat-especies{justify-self:start}#anat-camadas button{align-content:center;min-height:52px;padding:8px 12px}#anat-camadas span{display:none}#anat-camadas button::before{grid-row:1}#anat-camadas b{font-size:15.500px}#anatomia .palco{min-height:0;height:min(72vw,44svh)}.mesa{grid-template-columns:minmax(0,1fr)}#anat-controles{justify-content:center}#anat-partes{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin-inline:calc(var(--m)*-1);padding-inline:var(--m);scrollbar-width:none}#anat-partes button{flex:none}
@@ -263,7 +264,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px 7vw;a
   .com3d .retratos [data-animal=cavalo]{--h:49;--l:27;--d:-3;left:0;bottom:calc(var(--aba) + 31*var(--u))}.com3d .retratos [data-animal=boi]{--h:36;--l:26;--d:-2.200;bottom:calc(var(--aba) + 36*var(--u))}
   .com3d .retratos [data-animal=cavalo] img{mask-image:linear-gradient(0deg,transparent 4%,#000 40%)}.com3d .retratos [data-animal=boi] img{mask-image:linear-gradient(0deg,transparent,#000 34%)}
 }
-@media(min-width:601px) and (max-width:860px) and (min-height:521px){.com3d .retratos{--texto:285px}}
+@media(min-width:601px) and (max-width:860px) and (min-height:521px){#horario:nth-child(n){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);padding-block:30px}#horario .palco{height:min(100svh - 120px,72vw)}#horario #local{order:0}#horario .texto{gap:32px}.com3d .retratos{--texto:285px}}
 @media(max-width:340px) and (min-height:521px){.com3d .retratos{--texto:246px}.com3d #nomes-fila button{font-size:11.5px;padding-inline:3px}.com3d #nomes-fila button[aria-pressed=true]{padding-inline:6px}}
 /* celular deitado */
 @media(max-height:520px){
@@ -274,7 +275,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px 7vw;a
   .com3d .esq,.com3d :is(#microscopio,#separa,#bichos) .esq{right:auto;width:44vw;inset-block:66px auto;margin:0}.com3d .pe{width:44vw;right:auto;bottom:12px;font-size:14px}.pe .nota,.com3d .descricao p+p{display:none}
   #laboratorio{--n:clamp(54px,24vh,120px)}.com3d #laboratorio{grid-template-columns:minmax(0,1fr);gap:8px;align-content:end;padding-block:66px 16px}.frase{font-size:19px}.descricao{max-width:54ch;font-size:15px;line-height:1.5}.com3d .dir{left:auto;width:34vw}#ficha{grid-template-columns:1fr}#ficha dd{font-size:18px}
   .com3d #amostra .esq{width:38vw}
-  .com3d .camada{--linha:30px;--borda:12px;padding-block:6px;font-size:0}.camada strong{font-size:16px}.com3d #bichos{--aba:48px}#continua strong{flex-basis:auto;font-size:21px}.com3d .retratos [data-animal=cavalo]{left:46vw}.com3d .retratos [data-animal=cao]{--h:40;--l:30;--d:-3}.com3d .retratos [data-animal=gato]{--h:34}.palco,#equipe .palco,#horario .palco{height:86svh}
+  .com3d .camada{--linha:30px;--borda:12px;padding-block:6px;font-size:0}.camada strong{font-size:16px}.com3d #bichos{--aba:48px}#continua strong{flex-basis:auto;font-size:21px}.com3d .retratos [data-animal=cavalo]{left:46vw}.com3d .retratos [data-animal=cao]{--h:40;--l:30;--d:-3}.com3d .retratos [data-animal=gato]{--h:34}.palco,#equipe .palco{height:86svh}#horario:nth-child(n){grid-template-columns:minmax(0,1fr);padding-top:12px}#horario .palco{height:calc(100svh - 84px)}#horario .texto{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:32px}#horario #local{order:0}
 }
 html:not(.com3d) header{position:static}html:not(.com3d) #abertura{padding-top:40px}
 @media(prefers-reduced-motion:reduce){:root,#cena,.botao,.botao svg,#escala::before,.cartao,.cartao img,#detalhe,#pedir-topo,#menu-areas{transition-duration:.01ms!important}}
