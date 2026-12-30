@@ -25,7 +25,7 @@
     <button id="abre-menu" type="button" aria-expanded="false" aria-controls="menu-areas"><i></i>Trocar área<svg width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="tracos" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 1h14M1 6h14M1 11h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <div id="menu-areas" data-lenis-prevent hidden></div>
   </div>
-  <nav aria-label="Principal"><a href="#anatomia">Anatomia</a><a href="#exames">Exames</a><a href="#equipe">Equipe</a><a href="#horario">Horário</a><a href="#local">Endereço</a></nav>
+  <nav aria-label="Principal"><a href="#anatomia">Anatomia</a><a href="#exames">Exames</a><a href="#local">Endereço</a><a href="#equipe">Equipe</a><a href="#horario">Horário</a></nav>
   <a id="pedir-topo" class="botao" href="#contato">Pedir <span>Hematologia</span></a>
 </header>
 
@@ -82,7 +82,7 @@
         <a href="#contato" data-animal="boi"><img src="fotos/boi.webp" width="1128" height="1438" alt="Retrato de um bovino castanho de chifres curtos" decoding="async" fetchpriority="low"><span>Boi</span></a>
       </div>
       <div class="esq"><h2 class="sobe">Toda amostra veio de alguém<b>.</b></h2><p class="sobe">Cães, gatos, cavalos e bois. Escolha um deles para começar o pedido de exame.</p></div>
-      <a id="continua" href="#anatomia"><span>Role para continuar</span><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M7 1v13M1 8.500l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a id="continua" href="#anatomia"><strong>Veja por dentro</strong> <span>Role para continuar</span><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M7 1v13M1 8.500l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
 
     <div id="pontos" role="group" aria-label="Capítulos"><button type="button" data-cap="0" aria-label="Abertura"></button><button type="button" data-cap="1" aria-label="O laboratório"></button><button type="button" data-cap="2" aria-label="As sete áreas"></button><button type="button" data-cap="3" aria-label="A amostra"></button><button type="button" data-cap="4" aria-label="Centrífuga"></button><button type="button" data-cap="5" aria-label="Microscópio"></button><button type="button" data-cap="6" aria-label="Os animais"></button></div>
@@ -116,30 +116,6 @@
   <p class="nota">Os cards mostram exemplos, com imagens ilustrativas. Preparo, prazo e valores são informados pelo laboratório.</p>
 </section>
 
-<section id="equipe">
-  <div class="texto">
-    <h2>Quem cuida do seu exame<b>.</b></h2>
-    <p id="equipe-aviso"><strong>Crachás provisórios.</strong> Os nomes e as funções da equipe ainda serão informados pelo laboratório.</p>
-    <ul id="equipe-lista" class="so-leitor"></ul>
-    <ul class="provas">
-      <li>Nota <strong>4,9 de 5</strong> no Google, em 8 avaliações</li>
-      <li><strong>Sete áreas</strong> de exame no mesmo endereço</li>
-      <li><strong>Entrada acessível</strong> para cadeira de rodas</li>
-    </ul>
-  </div>
-  <div class="palco"></div>
-</section>
-
-<section id="horario">
-  <div class="palco"></div>
-  <div class="texto">
-    <h2>Segunda a sexta, manhã e tarde<b>.</b></h2>
-    <dl class="horas"><div><dt>Manhã</dt><dd>8h às 11h</dd></div><div><dt>Tarde</dt><dd>13h às 17h</dd></div></dl>
-    <p class="agora"><strong id="situacao"></strong> <span id="proxima"></span></p>
-    <p class="nota">Agora são <span id="hora"></span> em Três Lagoas. Em feriados, confirme pelo WhatsApp.</p>
-  </div>
-</section>
-
 <section id="local">
   <div class="texto">
     <h2>Estamos no Jardim Primaveril<b>.</b></h2>
@@ -169,6 +145,30 @@
         <a id="pedido-zap" class="botao" href="https://wa.me/5567991416405" target="_blank" rel="noopener">Abrir no WhatsApp</a>
         <p class="nota">Só é enviada quando você confirmar no WhatsApp.</p>
       </form>
+  </div>
+</section>
+
+<section id="equipe">
+  <div class="texto">
+    <h2>Quem cuida do seu exame<b>.</b></h2>
+    <p id="equipe-aviso"><strong>Crachás provisórios.</strong> Os nomes e as funções da equipe ainda serão informados pelo laboratório.</p>
+    <ul id="equipe-lista" class="so-leitor"></ul>
+    <ul class="provas">
+      <li>Nota <strong>4,9 de 5</strong> no Google, em 8 avaliações</li>
+      <li><strong>Sete áreas</strong> de exame no mesmo endereço</li>
+      <li><strong>Entrada acessível</strong> para cadeira de rodas</li>
+    </ul>
+  </div>
+  <div class="palco"></div>
+</section>
+
+<section id="horario">
+  <div class="palco"></div>
+  <div class="texto">
+    <h2>Segunda a sexta, manhã e tarde<b>.</b></h2>
+    <dl class="horas"><div><dt>Manhã</dt><dd>8h às 11h</dd></div><div><dt>Tarde</dt><dd>13h às 17h</dd></div></dl>
+    <p class="agora"><strong id="situacao"></strong> <span id="proxima"></span></p>
+    <p class="nota">Agora são <span id="hora"></span> em Três Lagoas. Em feriados, confirme pelo WhatsApp.</p>
   </div>
 </section>
 </main>

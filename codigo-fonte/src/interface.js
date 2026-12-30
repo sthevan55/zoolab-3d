@@ -29,10 +29,13 @@ function textos(a) {
   $('#area-atual').textContent = nomeDe(a); $('#ir-area').firstChild.textContent = `Conhecer ${a.nome.toLowerCase()}`; $$('.area-texto').forEach((e) => { e.textContent = a.texto; }); $$('.area-nome').forEach((e) => { e.textContent = nomeDe(a).replace(' e ', ' e\u00a0'); });
   $('#ficha').innerHTML = `<div><dt>Amostra</dt><dd>${a.amostra}</dd></div><div><dt>Exemplos</dt>${a.itens.map((i) => `<dd>${i}</dd>`).join('')}</div>`; $('#pedir-topo').lastElementChild.textContent = a.nome;
 }
+let troca = null, apaga = [];
+// o esmaecer usa element.animate, por cima do estilo: mexer na opacidade com o GSAP quebraria as entradas ligadas à rolagem
 function trocarTextos(a) {
   if (calmo.matches || !com3d()) return textos(a);
-  const l = $$('#titulo .l > span'), f = $$('.area-nome, .area-texto, #ficha'); gsap.killTweensOf([l, f]);
-  gsap.timeline().to(l, { yPercent: -112, duration: 0.26, ease: 'power3.in', stagger: 0.04 }).to(f, { opacity: 0, duration: 0.18 }, 0).add(() => textos(a)).set(l, { yPercent: 112 }).to(l, { yPercent: 0, duration: 0.65, ease: 'power4.out', stagger: 0.07 }).to(f, { opacity: 1, duration: 0.35 }, '<');
+  const l = $$('#titulo .l > span'), f = $$('.area-nome, .area-texto, #ficha'); troca?.kill(); apaga.forEach((x) => x.cancel());
+  apaga = [...f].map((e) => e.animate({ opacity: 0 }, { duration: 180, fill: 'forwards' }));
+  troca = gsap.timeline().to(l, { yPercent: -112, duration: 0.26, ease: 'power3.in', stagger: 0.04 }).add(() => { textos(a); apaga.forEach((x) => x.cancel()); apaga = [...f].map((e) => e.animate([{ opacity: 0, offset: 0 }], { duration: 350, easing: 'ease-out' })); }).set(l, { yPercent: 112 }).to(l, { yPercent: 0, duration: 0.65, ease: 'power4.out', stagger: 0.07 });
 }
 export function escolherArea(id, capitulo) {
   const mudou = id !== estado.area || estado.marca; estado.marca = false; mostrarArea(id, mudou);

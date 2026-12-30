@@ -42,11 +42,11 @@ function montarRolagem() {
   const aba = $('#continua'); gsap.set(aba, { clearProps: 'transform' }); linha.fromTo(aba, { yPercent: 105 }, { yPercent: 0, duration: 0.4, ease: 'power3.out' }, 8.4);
   ScrollTrigger.refresh();
 }
-let ativo = -1;
+let ativo = -1; const tituloDentro = $('#anatomia h2');
 function acompanhar() {
   S.pos = linha ? linha.time() : 0; let i = PARADAS.length - 1; while (i > 0 && S.pos < (CAPS[i][0] ?? 0) - 0.15) i--;
   if (i !== ativo) { ativo = i; pontos.forEach((b, k) => (k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'))); }
-  const fim = sec.getBoundingClientRect().bottom, fora = fim < innerHeight - 30; raiz.classList.toggle('fora', fora); raiz.classList.toggle('retratando', S.bicho > 0.3); raiz.classList.toggle('noite', S.iris > 0.62 && !fora);
+  const fim = sec.getBoundingClientRect().bottom, fora = fim < innerHeight - 30; raiz.classList.toggle('fora', fora); raiz.classList.toggle('titulo-dentro', fora && tituloDentro.getBoundingClientRect().top < innerHeight - 40); raiz.classList.toggle('retratando', S.bicho > 0.3); raiz.classList.toggle('noite', S.iris > 0.62 && !fora);
 }
 
 /* ---------- desempenho: começa leve em aparelhos simples e reduz em etapas se os quadros caírem ---------- */

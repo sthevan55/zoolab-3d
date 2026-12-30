@@ -36,7 +36,7 @@ export function criarJornada({ aoArea, estado }) {
 
   /* troca de área */
   const cv = { a: 0, b: 0, c: 0, ca: new T.Color(), cb: new T.Color(), cc: new T.Color(), lam: 0, entra: calmo.matches ? 1 : 0 };
-  const rotulo = (a) => M.etiqueta(a.nome, a.cor, a.textoEtiqueta), niveis = (a) => ({ a: a.liquido[0][0], b: a.liquido[0][1], c: a.liquido[0][2], lam: a.lamina ? 1 : 0 });
+  let muda = null; const rotulo = (a) => M.etiqueta(a.nome, a.cor, a.textoEtiqueta), niveis = (a) => ({ a: a.liquido[0][0], b: a.liquido[0][1], c: a.liquido[0][2], lam: a.lamina ? 1 : 0 });
   const pintar = (a, d) => [[tubo.tampa.color, a.tampa ?? a.cor], [cv.ca, a.liquido[1][0]], [cv.cb, a.liquido[1][1]], [cv.cc, a.liquido[1][2]]].forEach(([o, h]) => { const c = new T.Color(h); gsap.killTweensOf(o); if (d) gsap.to(o, { r: c.r, g: c.g, b: c.b, duration: d, ease: 'power2.inOut' }); else o.copy(c); });
   Object.assign(cv, niveis(area0)); pintar(area0, 0); tubo.papel.estampa(rotulo(area0));
   function trocar(a) {
@@ -45,7 +45,7 @@ export function criarJornada({ aoArea, estado }) {
     gsap.killTweensOf(cv, 'a,b,c,lam'); gsap.killTweensOf(tr);
     // na fila, o tubo principal assume na hora o lugar do escolhido; fora dela, só os materiais mudam: forma e luz ficam
     if (S.vaga > 0.6 || !d) { Object.assign(cv, niveis(a)); pintar(a, 0); tubo.papel.estampa(rotulo(a)); return; }
-    pintar(a, d * 0.8); gsap.to(cv, { ...niveis(a), duration: d, ease: 'power2.inOut' }); tubo.papel.proxima(rotulo(a)); gsap.to(tr, { value: 1, duration: d * 0.9, ease: 'power2.inOut', onComplete: () => tubo.papel.estampa(rotulo(a)) });
+    pintar(a, d * 0.8); muda = gsap.to(cv, { ...niveis(a), duration: d, ease: 'power2.inOut' }); tubo.papel.proxima(rotulo(a)); gsap.to(tr, { value: 1, duration: d * 0.9, ease: 'power2.inOut', onComplete: () => tubo.papel.estampa(rotulo(a)) });
   }
 
   /* interação: molas dão peso ao tubo */
@@ -62,15 +62,21 @@ export function criarJornada({ aoArea, estado }) {
   const alt = [0, 0, 0], pBase = -TH * 0.56; let t = 0;
 
   function desenharTubo(q) {
-    const casa = fila(q, g.perto, camera), e = macio(S.vaga), en = cv.entra, livre = 1 - e, x = S.tx * q.hw, y = S.ty * q.hh + (1 - en) * 1.1;
+    if (muda && S.vaga > 0.6) { muda.progress(1); muda = null; } // a troca de área termina antes de os outros tubos chegarem
+    const casa = fila(q, g.perto, camera), e = calmo.matches ? +(S.vaga > 0.5) : macio(S.vaga), reto = calmo.matches ? 1 - e : 1 - macio(lim(S.vaga / 0.6, 0, 1)), en = cv.entra, livre = 1 - e, x = S.tx * q.hw, y = S.ty * q.hh + (1 - en) * 1.1;
     if (g.solto) { giro.passo(0, q.dt); tomba.passo(0, q.dt); } incX.passo(q.mx, q.dt); incY.passo(q.my, q.dt);
     // deitado, o tubo se acomoda entre o cabeçalho e as letras do nome, em qualquer tela
     let sn = S.ts, yn = y; const c = S.nome > 0.01 ? nome.medir(q.w, q.h).letras : null, alturaDe = (s) => 0.3 * s * q.h, sobra = c ? c[1] - q.topo - 22 : 0;
     if (c) { sn = mistura(S.ts, S.ts * Math.min(1, sobra / alturaDe(S.ts)), S.nome); yn = mistura(y, (1 - ((c[1] - 12 - alturaDe(sn) / 2) / q.h) * 2) * q.hh, S.nome); }
     // no celular, o tubo da abertura cabe entre o título e o texto de baixo; deitado, entre o cabeçalho e o chão
     const baixa = q.h <= 520; if ((q.m || baixa) && S.pos < 1.2 && caixaTitulo[4]) { const a = baixa ? q.topo + 2 : caixaTitulo[3] + 6, b = baixa ? q.h - 32 : caixaTitulo[4] - 10, k = 1 - lim((S.pos - 0.4) / 0.8, 0, 1); sn = mistura(sn, Math.min(sn, (b - a) / (0.72 * q.h)), k); yn = mistura(yn, (1 - ((a + b) / q.h)) * q.hh + (1 - en) * 1.1, k); }
-    suporte.position.set(casa ? mistura(x, casa.x, e) : x, casa ? mistura(yn, casa.y, e) : yn, 0); suporte.scale.setScalar(casa ? mistura(sn, casa.s, e) : sn); suporte.visible = S.ts > 0.01;
-    suporte.rotation.set((S.rx + tomba.x - incY.x * 0.13) * livre, 0, (S.rz - incX.x * 0.07 - (1 - en) * 0.22) * livre);
+    // na ficha da área, em pé no celular, o tubo cabe entre o parágrafo e a tabela
+    if (q.m && !baixa && S.pos > 3 && S.pos < 4.9) {
+      if (vez++ % 12 === 0) { const a = topoEm(areaTexto) + areaTexto.offsetHeight + 12, b = topoEm(ficha) - 14; vao[0] = vez === 1 ? a : mistura(vao[0], a, 0.6); vao[1] = vez === 1 ? b : mistura(vao[1], b, 0.6); }
+      const k = lim((S.pos - 3.3) * 4, 0, 1) * (1 - lim((S.pos - 4.4) * 2.5, 0, 1)), s = Math.min(sn, (vao[1] - vao[0]) / (0.76 * q.h)), meia = 0.38 * s * q.h, c = (1 - yn / q.hh) * q.h / 2; sn = mistura(sn, s, k); yn = mistura(yn, (1 - (lim(c, vao[0] + meia, vao[1] - meia) / q.h) * 2) * q.hh, k);
+    }
+    suporte.position.set(casa ? mistura(x, casa.x, e) : x, casa ? mistura(yn, casa.y, e) : yn, 0.8 * Math.sin(Math.PI * e)); suporte.scale.setScalar(casa ? mistura(sn, casa.s, e) : sn); suporte.visible = S.ts > 0.01;
+    suporte.rotation.set((S.rx + tomba.x - incY.x * 0.13) * reto, 0, (S.rz - (q.m ? 0 : incX.x * 0.07) - (1 - en) * 0.22) * reto);
     const kl = macio(cv.lam * (1 - S.k)), ry = S.ry + S.giro * 0.09 + giro.x + incX.x * 0.3 - (1 - en) * 0.9; tubo.rotation.y = caixaLam.rotation.y = casa ? mistura(ry, casa.ry, e) : ry;
     tubo.position.y = kl * 6.5; caixaLam.position.y = (kl - 1) * 6.5; tubo.visible = kl < 0.98; caixaLam.visible = kl > 0.02;
     // sangue misturado -> três camadas
@@ -81,8 +87,9 @@ export function criarJornada({ aoArea, estado }) {
     suporte.updateMatrixWorld(true); tubo.assentar(calmo.matches ? 0 : q.dt);
     const deita = Math.abs(Math.sin(S.rz)); sTubo.position.set(suporte.position.x - S.rz * 1.1, suporte.position.y - 2.35 * (S.vaga > 0.01 ? S.ts : suporte.scale.x), -1.4); sTubo.scale.set((2.6 + deita * 2) * S.ts, 0.5 * S.ts, 1); sTubo.material.opacity = 0.75 * livre * en * (1 - S.nome) * (1 - S.rotor);
     nome.visible = S.nome > 0.01; if (nome.visible) { const c = nome.medir(q.w, q.h), z = -1.6, u = ((2 * q.hh) / q.h) * (1 - z / D); nome.scale.set(c.w * u, c.h * u, 1); nome.position.set((c.x - q.w / 2) * u - q.mx * 0.12, (q.h / 2 - c.y) * u + (1 - S.nome) * -0.5, z); nome.material.opacity = S.nome; }
-    rotor.visible = S.rotor > 0.01; if (rotor.visible) { const z = q.m ? 1.15 : 2.05; rotor.scale.setScalar(z); rotor.position.set((q.m ? -0.1 : 0.34) * q.hw, -q.hh * (q.m ? 0.86 : 0.98) - (1 - S.rotor) * 3.2, -3.4); rotor.rotation.x = 0.5; rotor.gira.rotation.y = S.giro; }
+    rotor.visible = S.rotor > 0.01; if (rotor.visible) { const z = q.m ? 1.15 : 2.05; rotor.scale.setScalar(z); rotor.position.set((q.m ? S.tx * (1 + 3.4 / D) : 0.34) * q.hw, -q.hh * (q.m ? 0.86 : 0.98) - (1 - S.rotor) * 3.2, -3.4); rotor.rotation.x = 0.5; rotor.gira.rotation.y = S.giro; }
   }
+  const areaTexto = $('#amostra .area-texto'), ficha = $('#ficha'), vao = [0, 0], topoEm = (e) => { let y = 0; for (; e && e !== fixo; e = e.offsetParent) y += e.offsetTop; return y; }; let vez = 0;
   const titulo = $('#titulo'), baixo = $('.baixo'), caixaTitulo = [0, 0, 0, 0, 0]; let conta = 0;
   function medirTitulo() { if (S.pos > 1.2 || conta++ % 12) return; const e = titulo; [e.offsetLeft, e.offsetTop, e.offsetLeft + e.offsetWidth, e.offsetTop + e.offsetHeight, baixo.offsetTop].forEach((v, i) => { caixaTitulo[i] = conta < 2 ? v : mistura(caixaTitulo[i], v, 0.5); }); }
   /** As hemácias encolhem antes de chegar ao cabeçalho e às letras do nome: enfeite nenhum passa por cima de texto */
@@ -102,7 +109,7 @@ export function criarJornada({ aoArea, estado }) {
     const on = S.k > 0.5 && S.iris < 0.4; if (!on) { camadas.forEach((c) => { c.style.opacity = 0; }); return; }
     const tela = q.w + 'x' + q.h; if (balao.tela !== tela) { balao.tela = tela; balao.h = camadas.map((c) => c.offsetHeight); balao.linha = parseFloat(getComputedStyle(camadas[0]).getPropertyValue('--linha')) || 70; }
     camadas.forEach((c, i) => { v3.set(M.TG.r + 0.02, alt[i], 0); suporte.localToWorld(v3).project(camera); xs[i] = ((v3.x + 1) / 2) * q.w; ys[i] = ((1 - v3.y) / 2) * q.h; });
-    const [a, b, d] = balao.h, vao = q.h <= 520 ? 10 : q.m ? 18 : 24; cs[1] = ys[1]; cs[0] = Math.min(ys[0], cs[1] - (a + b) / 2 - vao); cs[2] = Math.max(ys[2], cs[1] + (b + d) / 2 + vao);
+    const [a, b, d] = balao.h, vao = q.h <= 520 ? 17 : q.m ? 18 : 24; cs[1] = ys[1]; cs[0] = Math.min(ys[0], cs[1] - (a + b) / 2 - vao); cs[2] = Math.max(ys[2], cs[1] + (b + d) / 2 + vao);
     const passa = Math.max(0, cs[2] + d / 2 - (q.h - 14)); camadas.forEach((c, i) => {
       const y = cs[i] - passa, dy = y - ys[i]; c.style.transform = `translate(${Math.round(xs[i])}px,${Math.round(y)}px) translateY(-50%)`; c.style.setProperty('--dy', dy.toFixed(1) + 'px'); c.style.setProperty('--comp', Math.hypot(balao.linha, dy).toFixed(1) + 'px'); c.style.setProperty('--incl', Math.atan2(dy, balao.linha).toFixed(3) + 'rad'); c.style.opacity = lim((S.sep - 0.55 - i * 0.1) * 5, 0, 1) * lim((6.32 - S.pos) * 6, 0, 1);
     });
