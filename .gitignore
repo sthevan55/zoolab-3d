@@ -1,0 +1,7 @@
+node_modules/
+.claude/
+.playwright-mcp/
+
+# Contem ossos do cao com licenca que proibe ou pode proibir uso comercial (ver codigo-fonte/LEIA-ME.md)
+modelos-originais/
+versao-anterior/**/anatomia/cao-ossos*.js

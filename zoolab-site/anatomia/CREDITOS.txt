@@ -1,0 +1,135 @@
+﻿CRÉDITOS DOS MODELOS ANATÔMICOS E DAS MOLÉCULAS
+
+Os modelos vieram do Vet Atlas (https://github.com/Ketbome/vet-atlas, conteúdo sob CC BY-SA 4.0), que reuniu e alinhou os trabalhos listados abaixo.
+
+O que mudou nesta versão: malhas simplificadas e compactadas, peças renomeadas em português, cores refeitas, pulmões, fígado, estômago e coração do cão estreitados, e peças retiradas (por licença, por qualidade ou por não terem uso no site).
+
+Os arquivos desta pasta são adaptações e seguem a licença CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+Quem reutilizar deve manter estes créditos e a mesma licença. A licença vale para os modelos, não para a marca, os textos e o restante do site.
+
+
+GATO
+
+- Feline Skeleton Dec by westerly (Sketchfab)
+  https://sketchfab.com/3d-models/feline-skeleton-dec-a5d0bb8f55dc4f49b103cd20d65e0b17
+  Licença: CC BY 4.0
+
+- Feline Ecorche Dec by westerly (Sketchfab)
+  https://sketchfab.com/3d-models/feline-ecorche-dec-4c08824eb4914ff4b6e71b4dc2ba080e
+  Licença: CC BY 4.0
+
+- Edna Lawrence Nature Lab, Rhode Island School of Design (RISD Nature Lab on Sketchfab)
+  https://sketchfab.com/risdnaturelab
+  Licença: CC BY 4.0
+
+- Cat Model by Lova Dahn (Sketchfab)
+  https://sketchfab.com/3d-models/cat-model-f79fccece2d2403586ac7407c4fe582b
+  Licença: CC BY 4.0
+
+- Normal Feline Anatomy – Digestive System by pixelbeaker (Sketchfab)
+  https://sketchfab.com/3d-models/normal-feline-anatomy-digestive-system-ab92a2a9d9024447b0ed4c080ad17106
+  Licença: CC BY 4.0
+
+- Diffusion Tensor Imaging White Matter Atlas for the Domestic Feline (Cornell eCommons)
+  https://doi.org/10.7298/X48W3BHQ.2
+  Licença: CC0 1.0
+
+CÃO
+
+- 3D Dog Bone Project, Massey University (School of Veterinary Science and Institute of Natural and Mathematical Sciences), nzfauna on Sketchfab
+  https://sketchfab.com/3d-models/3d-dog-bone-project-partial-dog-skeleton-65a6c5db1c4c477aba475af5d86d59a5
+  Licença: CC BY-SA 4.0
+  Retirados deste site: tíbia, fíbula, rádio e atlas. As páginas avulsas desses ossos indicam uso não comercial (CC BY-NC).
+
+- Manúbrio do esterno: Chair of Anatomy, Histology and Embryology, LMU Munich (vetanatMunich)
+  https://sketchfab.com/vetanatMunich
+  Licença do modelo usado: CC BY 4.0
+
+- VetAgro Sup Anatomy, Lyon (VASAnatomy on Sketchfab)
+  https://sketchfab.com/VASAnatomy
+  Licença: CC BY 4.0
+
+- Greyhound pelvic limb CT scan, John Hutchinson (Royal Veterinary College), figshare
+  https://figshare.com/articles/dataset/greyhound_pelvic_limb_CT_scan/7240520
+  Licença: CC BY 4.0
+
+- Reconstructed 3D anatomy of greyhound hindlimb, John Hutchinson (Royal Veterinary College), figshare
+  https://doi.org/10.6084/m9.figshare.7240529.v2
+  Licença: CC BY 4.0
+
+- 3D Canine Anatomy: Normal Abdomen by pixelbeaker (Sketchfab)
+  https://sketchfab.com/3d-models/3d-canine-anatomy-normal-abdomen-962de878d2e94b75b10075931f0edaa3
+  Licença: CC BY 4.0
+
+- Normal Canine Heart Anatomy by pixelbeaker (Sketchfab)
+  https://sketchfab.com/3d-models/normal-canine-heart-anatomy-5b4dec17040248948059e998b46f0b86
+  Licença: CC BY 4.0
+
+- Canine Model by Lova Dahn (lovadahn on Sketchfab)
+  https://sketchfab.com/3d-models/canine-model-5e9bd77e509c4b58aebab6385feae68c
+  Licença: CC BY 4.0
+
+CAVALO
+
+- Horse Skeleton by Diego Luján García (diegoluga on Sketchfab)
+  https://sketchfab.com/3d-models/horse-skeleton-eaca504567604e879b8ab2cf2763025e
+  Licença: CC BY 4.0
+
+- Horse (Equus ferus caballus) by The University of Edinburgh Open.Ed, Royal (Dick) School of Veterinary Studies (Sketchfab)
+  https://sketchfab.com/3d-models/horse-equus-ferus-caballus-ea9a974658fc4cab9860b75024f51791
+  Licença: CC BY 4.0
+
+- Heart (horse) Plastinated by the Veterinary Faculty, University of Sarajevo (UNSA-VF on Sketchfab)
+  https://sketchfab.com/3d-models/heart-horse-plastinated-fce338c614f44b5aae3ddd38226b97b7
+  Licença: CC BY 4.0
+
+- Equine Colon by OVCanatomy, Ontario Veterinary College (Sketchfab)
+  https://sketchfab.com/3d-models/equine-colon-b89f51941d4e4b67a73639f3c810ad96
+  Licença: CC BY 4.0
+
+- Horse Stomach-4 by shiftstudio (Sketchfab)
+  https://sketchfab.com/3d-models/horse-stomach-4-f0be7126022941999d4232e27bcbf477
+  Licença: CC BY 4.0
+
+- Equine Model by Lova Dahn (Sketchfab)
+  https://sketchfab.com/3d-models/equine-model-06efca4a943b48fdaa99973c674c8aa3
+  Licença: CC BY 4.0
+
+BOI
+
+- Skelet jonge koe | skeleton young cow (800-1000) by Archeologiemuseum Huis van Hilde (Sketchfab)
+  https://sketchfab.com/3d-models/skelet-jonge-koe-skeleton-young-cow-800-1000-f35da42a9d0243d483b437646985f757
+  Licença: CC BY-SA 4.0
+
+- Elk carpal bones (specimen KB18 03) by Wesleyan University (Sketchfab)
+  https://sketchfab.com/wesUdigital
+  Licença: CC BY 4.0
+
+- Metacarpo de vaca/buey - VIRTARMED by Grupo PRINMA, Universidad de Granada (Sketchfab)
+  https://sketchfab.com/3d-models/metacarpo-de-vacabuey-virtarmed-3ca7725a74d349d5bdc585c5fdf6075e
+  Licença: CC BY 4.0
+
+- Bovine Rumen by OVCanatomy, Ontario Veterinary College (Sketchfab)
+  https://sketchfab.com/3d-models/bovine-rumen-ec58bb93101448349c4551c89a41429c
+  Licença: CC BY 4.0
+
+- Whole Cow Heart Fixed by Visible Heart Lab, University of Minnesota (Sketchfab)
+  https://sketchfab.com/3d-models/whole-cow-heart-fixed-c49f873ba4be4193b880bdf624957dc4
+  Licença: CC BY 4.0
+
+- Cow by Thunk3D (Sketchfab)
+  https://sketchfab.com/3d-models/cow-1e35eed0788649228388b39b8ea2da13
+  Licença: CC BY 4.0
+
+ÓRGÃOS SEM ESCANEAMENTO ABERTO (todas as espécies)
+
+- Vet Atlas procedural organs
+  https://github.com/ketbome/vet-atlas
+  Licença: CC BY-SA 4.0
+
+
+MOLÉCULAS (imagens dos cards de exames)
+
+- DNA: PDB 1BNA, Drew e colaboradores, 1981. https://www.rcsb.org/structure/1BNA
+- Anticorpo IgG2a de camundongo: PDB 1IGT, Harris e colaboradores, 1997. https://www.rcsb.org/structure/1IGT
+- Tiroxina: PubChem CID 5819. https://pubchem.ncbi.nlm.nih.gov/compound/5819

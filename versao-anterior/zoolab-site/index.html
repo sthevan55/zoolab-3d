@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ZooLab Laboratório Veterinário</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Laboratório veterinário em Três Lagoas, MS. Hematologia, bioquímica, citologia, sorologia, hemostasia, hormônios e biologia molecular. WhatsApp (67) 99141-6405.">
+<meta name="theme-color" content="#0b6e75">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"ZooLab Laboratório Veterinário","telephone":"+55-67-99141-6405","email":"zoolab@terra.com.br","address":{"@type":"PostalAddress","streetAddress":"Rua Capitão Bernardo Antônio Leite, 436, Jardim Primaveril","addressLocality":"Três Lagoas","addressRegion":"MS","postalCode":"79603-060","addressCountry":"BR"},"openingHours":["Mo-Fr 08:00-11:00","Mo-Fr 13:00-17:00"],"sameAs":["https://www.instagram.com/zoolab.laboratorio_/","https://www.facebook.com/p/Zoo-Lab-Laborat%C3%B3rio-Veterin%C3%A1rio-100026536879942/"]}
+</script>
+</head>
+<body>
+<a class="pular" href="#exames">Ir para os exames</a>
+<canvas id="cena" aria-hidden="true"></canvas>
+
+<header>
+  <a class="marca" href="#inicio">ZooLab</a>
+  <nav aria-label="Principal">
+    <a href="#exames">Exames</a>
+    <a href="#microscopio">Microscópio</a>
+    <a href="#horario">Horário</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <a class="botao" href="https://wa.me/5567991416405" target="_blank" rel="noopener">WhatsApp</a>
+</header>
+
+<main>
+<section id="inicio">
+  <div class="texto">
+    <h1>Exames veterinários em Três Lagoas</h1>
+    <p class="guia">Do hemograma à biologia molecular, o ZooLab analisa as amostras do seu paciente e apoia o diagnóstico.</p>
+    <p class="acoes"><a class="botao" href="#pedido">Pedir um exame</a> <a class="botao vazado" href="#exames">Conhecer os exames</a></p>
+    <p class="dica">Tudo na bancada responde: clique no cão, no gato ou nos tubos.</p>
+  </div>
+  <div class="palco"></div>
+</section>
+
+<section id="exames">
+  <div class="topo"><h2>Escolha um tubo</h2><p>São sete áreas de análise. Toque em uma para ver o que ela mostra.</p></div>
+  <div class="palco"></div>
+  <div class="painel">
+    <div id="lista-areas" class="lista" role="group" aria-label="Áreas de exame"></div>
+    <div class="ficha" aria-live="polite">
+      <h3 id="area-nome"></h3>
+      <p id="area-texto"></p>
+      <ul id="area-itens"></ul>
+      <p><a id="area-zap" class="botao" href="#contato" target="_blank" rel="noopener">Perguntar sobre esta área</a></p>
+      <p class="nota">Exames citados como exemplo da área, com cores ilustrativas. Confirme a lista disponível e o tubo certo com o laboratório.</p>
+    </div>
+  </div>
+</section>
+
+<section id="centrifuga">
+  <div class="palco"></div>
+  <div class="texto">
+    <h2>O que acontece com a amostra</h2>
+    <p class="guia">Ligue a centrífuga e veja o sangue se separar.</p>
+    <p><button id="centri-botao" class="botao escuro" type="button">Ligar a centrífuga</button></p>
+    <p id="centri-estado" aria-live="polite"></p>
+    <dl id="camadas">
+      <div style="--cor:#f2bf45"><dt>Plasma</dt><dd>A parte líquida, usada em testes de coagulação e bioquímica.</dd></div>
+      <div style="--cor:#fbeee2"><dt>Células de defesa e plaquetas</dt><dd>A faixa fina e clara no meio do tubo.</dd></div>
+      <div style="--cor:#a3122a"><dt>Hemácias</dt><dd>Levam oxigênio. São as mais pesadas e ficam no fundo.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="microscopio">
+  <div class="texto">
+    <h2>Olhe pelo microscópio</h2>
+    <div id="lista-campos" class="lista" role="group" aria-label="Lâminas">
+      <button type="button" value="saudavel">Sem alterações</button>
+      <button type="button" value="erliquiose">Erliquiose</button>
+      <button type="button" value="leishmaniose">Leishmaniose</button>
+    </div>
+    <div aria-live="polite"><h3 id="campo-nome"></h3><p id="campo-texto"></p></div>
+    <p class="nota">Ilustração didática, fora de escala. O diagnóstico depende do laudo e da avaliação do médico veterinário.</p>
+  </div>
+  <div class="lente"><div class="palco"></div></div>
+</section>
+
+<section id="dentro">
+  <div class="topo"><h2>Cada exame olha para um lugar</h2><p>Gire o cão e toque em um órgão.</p></div>
+  <div class="palco"></div>
+  <div class="painel">
+    <div id="lista-orgaos" class="lista" role="group" aria-label="Órgãos">
+      <button type="button" value="rins" style="--cor:#e0568a"><i></i>Rins</button>
+      <button type="button" value="figado" style="--cor:#c9473a"><i></i>Fígado</button>
+      <button type="button" value="medula" style="--cor:#ff6b4a"><i></i>Medula óssea</button>
+      <button type="button" value="tireoide" style="--cor:#ffc83d"><i></i>Tireoide</button>
+    </div>
+    <div class="ficha" aria-live="polite"><h3 id="orgao-nome"></h3><p id="orgao-texto"></p><p><a id="orgao-area" href="#exames"></a></p></div>
+  </div>
+</section>
+
+<section id="pedido">
+  <div class="palco"></div>
+  <form id="form-pedido" class="texto">
+    <h2>Monte sua mensagem</h2>
+    <fieldset><legend>Quem está pedindo</legend>
+      <label><input type="radio" name="quem" value="vet" id="q-vet" checked><span>Veterinário</span></label>
+      <label><input type="radio" name="quem" value="tutor" id="q-tutor"><span>Tutor</span></label>
+    </fieldset>
+    <fieldset><legend>Para qual animal</legend>
+      <label><input type="radio" name="animal" value="cao" id="a-cao" checked><span>Cão</span></label>
+      <label><input type="radio" name="animal" value="gato" id="a-gato"><span>Gato</span></label>
+      <label><input type="radio" name="animal" value="outro" id="a-outro"><span>Outro</span></label>
+    </fieldset>
+    <label class="campo" for="pedido-area">Área do exame</label>
+    <select id="pedido-area" name="area"></select>
+    <p id="previa" aria-live="polite"></p>
+    <p><a id="pedido-zap" class="botao" href="https://wa.me/5567991416405" target="_blank" rel="noopener">Abrir no WhatsApp</a></p>
+    <p class="nota">A mensagem abre pronta no seu WhatsApp e só é enviada quando você confirmar.</p>
+  </form>
+</section>
+
+<section id="horario">
+  <div class="texto">
+    <h2>Segunda a sexta, manhã e tarde</h2>
+    <dl class="horas"><div><dt>Manhã</dt><dd>8h às 11h</dd></div><div><dt>Tarde</dt><dd>13h às 17h</dd></div></dl>
+    <p class="agora"><strong id="situacao"></strong> <span id="proxima"></span></p>
+    <p class="nota">Agora são <span id="hora"></span> em Três Lagoas. Em feriados, confirme pelo WhatsApp.</p>
+  </div>
+  <div class="palco"></div>
+</section>
+
+<section id="avaliacao">
+  <div class="nota-g"><strong>4,9</strong><p>de 5, em 8 avaliações no Google</p></div>
+  <div class="palco"></div>
+  <p class="acesso"><strong>Entrada acessível</strong> para quem usa cadeira de rodas.</p>
+</section>
+
+<section id="contato">
+  <div class="texto">
+    <h2>Fale com o ZooLab</h2>
+    <address id="endereco">Rua Capitão Bernardo Antônio Leite, 436<br>Jardim Primaveril, Três Lagoas, MS<br>CEP 79603-060</address>
+    <p class="acoes"><a class="botao" href="https://www.google.com/maps/search/?api=1&amp;query=Zoo-Lab%20Rua%20Capit%C3%A3o%20Bernardo%20Ant%C3%B4nio%20Leite%20436%20Tr%C3%AAs%20Lagoas%20MS" target="_blank" rel="noopener">Ver no mapa</a> <button id="copiar" class="botao vazado" type="button">Copiar endereço</button></p>
+    <ul class="canais">
+      <li><span>WhatsApp</span><a href="https://wa.me/5567991416405" target="_blank" rel="noopener">(67) 99141-6405</a></li>
+      <li><span>E-mail</span><a href="mailto:zoolab@terra.com.br">zoolab@terra.com.br</a></li>
+      <li><span>Instagram</span><a href="https://www.instagram.com/zoolab.laboratorio_/" target="_blank" rel="noopener">@zoolab.laboratorio_</a></li>
+      <li><span>Facebook</span><a href="https://www.facebook.com/p/Zoo-Lab-Laborat%C3%B3rio-Veterin%C3%A1rio-100026536879942/" target="_blank" rel="noopener">Zoo-Lab Laboratório Veterinário</a></li>
+    </ul>
+  </div>
+  <div class="palco"></div>
+</section>
+</main>
+<footer><p>ZooLab Laboratório Veterinário, Três Lagoas, MS</p><nav aria-label="Rodapé"><a href="#exames">Exames</a><a href="#microscopio">Microscópio</a><a href="#horario">Horário</a><a href="#inicio">Início</a></nav></footer>
+<script src="site.js" defer></script>
+</body>
+</html>

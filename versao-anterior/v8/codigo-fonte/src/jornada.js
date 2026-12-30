@@ -1,0 +1,135 @@
+// A cena fixa que atravessa os sete capítulos: junta estúdio, tubo, fila, centrífuga e lente
+import * as T from 'three';
+import { gsap } from 'gsap';
+import * as M from './modelos.js';
+import { AREAS, MARCA } from './dados.js';
+import { $, $$, G, calmo, contraluz, elastico, gesto, lim, luzPrincipal, mirar, mola, mouse, preparar, recortar } from './base.js';
+import { S, cel } from './roteiro.js';
+import { celulasDesfocadas, corVec, criarCenario, criarLente } from './fundo.js';
+import { criarFila } from './fila.js';
+import { criarMicroscopio } from './microscopio.js';
+
+const D = 12, TH = M.TG.h, macio = (x) => x * x * (3 - 2 * x), mistura = (a, b, k) => a + (b - a) * k;
+const semente = (n) => () => (n = (n * 16807) % 2147483647) / 2147483647;
+const NOMES = { hemacia: 'Hemácia', plaqueta: 'Plaqueta', saudavel: 'Neutrófilo', erliquiose: 'Monócito', leishmaniose: 'Macrófago' };
+
+function texturaSombra() {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, 'rgba(44,32,22,.6)'); g.addColorStop(0.35, 'rgba(44,32,22,.3)'); g.addColorStop(0.7, 'rgba(44,32,22,.08)'); g.addColorStop(1, 'rgba(44,32,22,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new T.CanvasTexture(c);
+}
+
+export function criarJornada({ aoArea, estado }) {
+  const fixo = $('#fixo'), pega = $('#pega'), dica = $('#dica'), camadas = $$('.camada', fixo), rnd = semente(11);
+  const camera = new T.PerspectiveCamera(26, 1, 0.1, 60), area0 = AREAS.find((a) => a.id === estado.area), lente = criarLente();
+
+  /* cena clara */
+  const A = new T.Scene(), cenario = criarCenario(estado.marca ? MARCA : area0); A.add(cenario); A.environment = G.env; A.environmentIntensity = 0.82; luzPrincipal(A, [0.4, 0, 0], 5.6, 2.2, G.leve ? 1024 : 1536); contraluz(A);
+  const texS = texturaSombra(), geoS = new T.PlaneGeometry(1, 1), mancha = (o = 0.8) => { const m = new T.Mesh(geoS, new T.MeshBasicMaterial({ map: texS, transparent: true, depthWrite: false, opacity: o, toneMapped: false })); m.raycast = () => {}; A.add(m); return m; };
+  const suporte = new T.Group(), tubo = M.tuboGigante({ refrata: true }), lam = M.lamina('Citologia', { refrata: true }), caixaLam = new T.Group(); lam.scale.setScalar(2.7); lam.position.y = -1.92; caixaLam.add(lam); suporte.add(tubo, caixaLam); suporte.userData.id = 'tubo'; A.add(suporte);
+  const nome = M.nomeGigante($('#nome'), fixo), topo = $('header'); nome.renderOrder = -1; A.add(nome);
+  const fila = criarFila(A, mancha, estado), sTubo = mancha(), rotor = M.rotor(); rotor.visible = false; rotor.traverse((o) => { o.raycast = () => {}; }); A.add(rotor);
+  const N = G.leve ? 20 : 34, geoH = G.leve ? M.geoHemacia(12, 28) : M.geoHemacia(20, 56), jato = new T.InstancedMesh(geoH, M.matHemacia(), N); jato.frustumCulled = false; jato.castShadow = false; jato.raycast = () => {}; A.add(jato);
+  const gotas = Array.from({ length: N }, (_, i) => { const a = i * 2.399 + rnd() * 0.5, r = 1.0 + Math.sqrt(rnd()) * 1.7, z = -2.4 + rnd() * 3.6; return { x: Math.cos(a) * r * (Math.cos(a) < 0 ? 0.62 : 0.95), y: Math.sin(a) * r * 1.05, z, s: 0.3 + rnd() ** 2 * 0.55, a: rnd() * 6.3, b: rnd() * 6.3, v: 0.4 + rnd() }; });
+  const desfocadas = celulasDesfocadas(A, geoH, M.matHemacia());
+  /* cena da lente */
+  const B = new T.Scene(), micro = criarMicroscopio(B, estado, rnd);
+
+  /* troca de área */
+  const cv = { a: 0, b: 0, c: 0, ca: new T.Color(), cb: new T.Color(), cc: new T.Color(), lam: 0, entra: calmo.matches ? 1 : 0 };
+  const rotulo = (a) => M.etiqueta(a.nome, a.cor, a.textoEtiqueta), niveis = (a) => ({ a: a.liquido[0][0], b: a.liquido[0][1], c: a.liquido[0][2], lam: a.lamina ? 1 : 0 });
+  const pintar = (a, d) => [[tubo.tampa.color, a.tampa ?? a.cor], [cv.ca, a.liquido[1][0]], [cv.cb, a.liquido[1][1]], [cv.cc, a.liquido[1][2]]].forEach(([o, h]) => { const c = new T.Color(h); gsap.killTweensOf(o); if (d) gsap.to(o, { r: c.r, g: c.g, b: c.b, duration: d, ease: 'power2.inOut' }); else o.copy(c); });
+  Object.assign(cv, niveis(area0)); pintar(area0, 0); tubo.papel.estampa(rotulo(area0));
+  function trocar(a) {
+    const d = calmo.matches ? 0 : 1.1, u = cenario.u, tr = tubo.papel.u.troca;
+    for (const [o, h] of [[u.fundo, a.fundo], [u.c1, a.cor], [u.c3, a.claro]]) { const n = corVec(h); gsap.to(o.value, { x: n.x, y: n.y, z: n.z, duration: d, ease: 'power2.inOut', overwrite: true }); }
+    gsap.killTweensOf(cv, 'a,b,c,lam'); gsap.killTweensOf(tr);
+    // na fila, o tubo principal assume na hora o lugar do escolhido; fora dela, só os materiais mudam: forma e luz ficam
+    if (S.fila > 0.6 || !d) { Object.assign(cv, niveis(a)); pintar(a, 0); tubo.papel.estampa(rotulo(a)); return; }
+    pintar(a, d * 0.8); gsap.to(cv, { ...niveis(a), duration: d, ease: 'power2.inOut' }); tubo.papel.proxima(rotulo(a)); gsap.to(tr, { value: 1, duration: d * 0.9, ease: 'power2.inOut', onComplete: () => tubo.papel.estampa(rotulo(a)) });
+  }
+
+  /* interação: molas dão peso ao tubo */
+  const giro = mola(2.6, 0.86), tomba = mola(3.2, 0.86), incX = mola(4.2, 1), incY = mola(4.2, 1), g = { solto: true, perto: null }, dentro = () => S.iris > 0.5;
+  const achar = (e) => (camera.updateMatrixWorld(), mirar(e, fixo, camera, dentro() ? micro.campo : A));
+  gesto(pega, {
+    arrastar: (dx, dy) => { g.solto = false; elastico(giro, dx, 1.9); elastico(tomba, dy, 0.55); },
+    soltar: (v, vy) => { g.solto = true; giro.v = v; tomba.v = vy * 0.6; },
+    passar: (e) => (g.perto = e && achar(e)),
+    clicar: (e) => { const id = achar(e); g.perto = id; if (!id) return; if (id === 'tubo') giro.v += 1.6; else if (id === 'celula') micro.socar(); else if (id.startsWith('f-')) aoArea(id.slice(2)); else if (id.startsWith('par-')) par[id.slice(4)].v.chamar(); },
+  });
+
+  const v3 = new T.Vector3(), o3 = new T.Object3D(), mist = { v: new T.Color(), b: new T.Color(), s: new T.Color() }, SG = new T.Color(M.SANGUE), HE = new T.Color(0x5e0714), FX = new T.Color(0xf1e3cd), PL = new T.Color(M.PLASMA);
+  const alt = [0, 0, 0], pBase = -TH * 0.56; let t = 0;
+
+  function desenharTubo(q) {
+    const casa = fila(q, g.perto, camera), e = macio(S.fila), en = cv.entra, livre = 1 - e, x = S.tx * q.hw, y = S.ty * q.hh + (1 - en) * 1.1;
+    if (g.solto) { giro.passo(0, q.dt); tomba.passo(0, q.dt); } incX.passo(q.mx, q.dt); incY.passo(q.my, q.dt);
+    // deitado, o tubo se acomoda entre o cabeçalho e as letras do nome, em qualquer tela
+    let sn = S.ts, yn = y; const c = S.nome > 0.01 ? nome.medir(q.w, q.h).letras : null, alturaDe = (s) => 0.3 * s * q.h, sobra = c ? c[1] - q.topo - 22 : 0;
+    if (c) { sn = mistura(S.ts, S.ts * Math.min(1, sobra / alturaDe(S.ts)), S.nome); yn = mistura(y, (1 - ((c[1] - 12 - alturaDe(sn) / 2) / q.h) * 2) * q.hh, S.nome); }
+    // no celular, o tubo da abertura cabe entre o título e o texto de baixo; deitado, entre o cabeçalho e o chão
+    const baixa = q.h <= 520; if ((q.m || baixa) && S.pos < 1.2 && caixaTitulo[4]) { const a = baixa ? q.topo + 2 : caixaTitulo[3] + 6, b = baixa ? q.h - 32 : caixaTitulo[4] - 10, k = 1 - lim((S.pos - 0.4) / 0.8, 0, 1); sn = mistura(sn, Math.min(sn, (b - a) / (0.72 * q.h)), k); yn = mistura(yn, (1 - ((a + b) / q.h)) * q.hh + (1 - en) * 1.1, k); }
+    suporte.position.set(casa ? mistura(x, casa.x, e) : x, casa ? mistura(yn, casa.y, e) : yn, 0); suporte.scale.setScalar(casa ? mistura(sn, casa.s, e) : sn); suporte.visible = S.ts > 0.01;
+    suporte.rotation.set((S.rx + tomba.x - incY.x * 0.13) * livre, 0, (S.rz - incX.x * 0.07 - (1 - en) * 0.22) * livre);
+    const kl = macio(cv.lam * (1 - S.k)), ry = S.ry + S.giro * 0.09 + giro.x + incX.x * 0.3 - (1 - en) * 0.9; tubo.rotation.y = caixaLam.rotation.y = casa ? mistura(ry, casa.ry, e) : ry;
+    tubo.position.y = kl * 6.5; caixaLam.position.y = (kl - 1) * 6.5; tubo.visible = kl < 0.98; caixaLam.visible = kl > 0.02;
+    // sangue misturado -> três camadas
+    const s = macio(S.sep), hv = mistura(cv.a, 0.74 - 0.4 * s, S.k) * TH, hb = mistura(cv.b, 0.03 * s, S.k) * TH, hs = mistura(cv.c, 0.02 + 0.35 * s, S.k) * TH;
+    mist.v.copy(cv.ca).lerp(mist.b.copy(SG).lerp(HE, s), S.k); mist.s.copy(cv.cc).lerp(mist.b.copy(SG).lerp(PL, s), S.k); mist.b.copy(cv.cb).lerp(FX, S.k); tubo.nivel(hv, hb, hs, mist.v, mist.b, mist.s);
+    alt[0] = pBase + hv + hb + hs * 0.5; alt[1] = pBase + hv + hb * 0.5; alt[2] = pBase + hv * 0.55;
+    const pap = 1 - lim((S.k - 0.2) * 2, 0, 1); tubo.etiquetaMalha.visible = pap > 0.01; tubo.papel.transparent = pap < 0.99; tubo.papel.opacity = pap; tubo.papel.alphaTest = 0.5 * pap;
+    suporte.updateMatrixWorld(true); tubo.assentar(calmo.matches ? 0 : q.dt);
+    const deita = Math.abs(Math.sin(S.rz)); sTubo.position.set(suporte.position.x - S.rz * 1.1, suporte.position.y - 2.35 * (S.fila > 0.01 ? S.ts : suporte.scale.x), -1.4); sTubo.scale.set((2.6 + deita * 2) * S.ts, 0.5 * S.ts, 1); sTubo.material.opacity = 0.75 * livre * en * (1 - S.nome) * (1 - S.rotor);
+    nome.visible = S.nome > 0.01; if (nome.visible) { const c = nome.medir(q.w, q.h), z = -1.6, u = ((2 * q.hh) / q.h) * (1 - z / D); nome.scale.set(c.w * u, c.h * u, 1); nome.position.set((c.x - q.w / 2) * u - q.mx * 0.12, (q.h / 2 - c.y) * u + (1 - S.nome) * -0.5, z); nome.material.opacity = S.nome; }
+    rotor.visible = S.rotor > 0.01; if (rotor.visible) { const z = q.m ? 1.15 : 2.05; rotor.scale.setScalar(z); rotor.position.set((q.m ? -0.1 : 0.34) * q.hw, -q.hh * (q.m ? 0.86 : 0.98) - (1 - S.rotor) * 3.2, -3.4); rotor.rotation.x = 0.5; rotor.gira.rotation.y = S.giro; }
+  }
+  const titulo = $('#titulo'), baixo = $('.baixo'), caixaTitulo = [0, 0, 0, 0, 0]; let conta = 0;
+  function medirTitulo() { if (S.pos > 1.2 || conta++ % 12) return; const e = titulo; [e.offsetLeft, e.offsetTop, e.offsetLeft + e.offsetWidth, e.offsetTop + e.offsetHeight, baixo.offsetTop].forEach((v, i) => { caixaTitulo[i] = conta < 2 ? v : mistura(caixaTitulo[i], v, 0.5); }); }
+  /** As hemácias encolhem antes de chegar ao cabeçalho e às letras do nome: enfeite nenhum passa por cima de texto */
+  function livreDeTexto(q, p, s) {
+    const e = q.h / 2 / (q.hh * (1 - p.z / D)), x = q.w / 2 + p.x * e, y = q.h / 2 - p.y * e, r = s * e; let k = lim((y - r - q.topo) / 36, 0, 1);
+    const afasta = ([a, b, c, d], forca) => { const fora = Math.max(a - x, x - c, b - y, y - d) - r; k *= 1 - forca * (1 - lim(fora / 30, 0, 1)); }; if (S.nome > 0.01 && nome.caixa) afasta(nome.caixa.letras, S.nome); if (S.pos < 0.6) afasta(caixaTitulo, 1 - S.pos / 0.6);
+    return k;
+  }
+  function desenharCelulasSoltas(q) {
+    const forca = S.jato * cv.entra; jato.visible = forca > 0.01; medirTitulo();
+    if (jato.visible) { gotas.forEach((c, i) => { const k = (0.8 + 0.2 * forca) * (q.m ? 0.72 : 1), p = (c.z + 2.4) / 3.6; o3.position.set(suporte.position.x + c.x * k * 1.25 - q.mx * (0.05 + p * 0.16), S.ty * q.hh + c.y * k + S.pos * (0.4 + p) - q.my * (0.03 + p * 0.1), c.z); o3.rotation.set(c.a + S.pos * c.v, c.b + S.pos * 0.5 * c.v, 0); o3.scale.setScalar(c.s * livreDeTexto(q, o3.position, c.s) * Math.min(1, forca * 1.6) * (q.m ? lim((o3.position.y / q.hh + 0.42) * 8, 0, 1) : 1)); o3.updateMatrix(); jato.setMatrixAt(i, o3.matrix); }); jato.instanceMatrix.needsUpdate = true; }
+    [[-1.0, -0.98, 1.6, 0.5], [1.12, q.m ? 0.52 : 0.78, 1.7, 0.9], [0.5, 1.2, 1.1, -0.5]].forEach(([x, y, s, v], i) => { const d = desfocadas[i]; d.position.set((x + Math.sign(x) * S.nome * 0.6) * q.hw * 0.78 - q.mx * 0.22, (y + S.frente * 2.6 * (0.7 + i * 0.25)) * q.hh * 0.78 - q.my * 0.14, 2.6); d.scale.setScalar(s * (q.m ? 0.6 : 1)); d.material.rotation = v + S.pos * 0.3; d.visible = S.frente < 0.98; });
+  }
+  function rotulosCamadas(q) {
+    const on = S.k > 0.5 && S.iris < 0.4; camadas.forEach((c, i) => {
+      if (!on) { c.style.opacity = 0; return; } v3.set(M.TG.r + 0.02, alt[i], 0); suporte.localToWorld(v3).project(camera);
+      c.style.transform = `translate(${Math.round(((v3.x + 1) / 2) * q.w)}px,${Math.round(((1 - v3.y) / 2) * q.h)}px)`; c.style.opacity = lim((S.sep - 0.55 - i * 0.1) * 5, 0, 1) * lim((6.32 - S.pos) * 6, 0, 1);
+    });
+  }
+  function abrirLente(q) {
+    const { u } = lente, saindo = S.pos > 8, k = macio(lim(S.iris * 1.5, 0, 1)), fx = q.w * (q.m ? 0.5 : 0.6), fy = q.h * 0.5; let ox = q.w * (q.m ? 0.5 : 0.68), oy = q.h * (q.m ? 0.4 : 0.42);
+    if (!saindo) { v3.set(0, alt[1], 0); suporte.localToWorld(v3).project(camera); ox = ((v3.x + 1) / 2) * q.w; oy = ((v3.y + 1) / 2) * q.h; } // nasce na camada das células de defesa
+    const cx = mistura(ox, fx, k), cy = mistura(oy, fy, k), max = Math.hypot(Math.max(fx, q.w - fx), Math.max(fy, q.h - fy)) + 50;
+    u.tam.value.set(q.w, q.h); u.c.value.set(cx, cy); u.r.value = S.iris * max; u.w.value = Math.min(q.m ? 20 : 34, S.iris * 220); lente.desenhar();
+    camera.zoom = saindo ? 1 : mistura(0.42, 1, macio(S.iris)); camera.updateProjectionMatrix(); micro.desenhar(q, g.perto, camera); // o zoom dá a sensação de mergulho
+    if (camera.zoom !== 1) { camera.zoom = 1; camera.updateProjectionMatrix(); }
+  }
+  function mostrarDica(q, r) {
+    const texto = dentro() && S.iris > 0.95 && NOMES[g.perto === 'celula' ? estado.campo : g.perto]; dica.classList.toggle('visivel', !!texto); if (texto) { dica.textContent = texto; dica.style.transform = `translate(${Math.round(lim((mouse.px ?? 0) - r.left + 18, 8, q.w - 130))}px,${Math.round((mouse.py ?? 0) - r.top - 42)}px)`; }
+  }
+
+  let longe = 0;
+  function desenhar(dt, W, H) {
+    const r = fixo.getBoundingClientRect(); if (!recortar(r, W, H) || S.bicho > 0.99) { if (longe++ === 30) micro.descansar(); return; } longe = 0; // fora da tela ou atrás das fotos, devolve a memória do desfoque
+    const mov = calmo.matches ? 0 : 1, hh = D * Math.tan((13 * Math.PI) / 180), q = { w: r.width, h: r.height, hh, hw: (hh * r.width) / r.height, m: cel(), topo: topo.offsetHeight, dt, mov, mx: mouse.x * mov, my: mouse.y * mov, t: (t += dt * mov) };
+    camera.aspect = r.width / r.height; camera.position.set(q.mx * 0.3, q.my * 0.16, D); camera.lookAt(0, 0, 0); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    if (S.iris < 0.999) {
+      const u = cenario.u; u.tam.value.set(q.w, q.h); u.foco.value.set(S.fila > 0.5 ? 0 : S.tx, q.m ? 0.05 : 0.02); u.forca.value = 1 - S.fila * 0.35; u.chao.value = 1 - S.nome * 0.6;
+      desenharTubo(q); desenharCelulasSoltas(q); G.R.clearDepth(); G.R.render(A, camera);
+    }
+    rotulosCamadas(q); if (S.iris > 0.001) abrirLente(q); mostrarDica(q, r);
+  }
+  /** Rótulos, células entram em fila, um por vez, para não travar a página */
+  const obras = [...AREAS.map((a) => () => G.R.initTexture(rotulo(a))), ...micro.montar, () => { preparar(A, camera, { refletida: !G.leve }); micro.aquecer(camera); }];
+  return {
+    desenhar, trocar, entrar: () => gsap.to(cv, { entra: 1, duration: 2.1, ease: 'expo.out' }), construir: () => { obras.shift()?.(); return obras.length; },
+    preparar: () => preparar(A, camera, { refletida: !G.leve }),
+    menos() { jato.count = Math.floor(N * 0.55); micro.menos(); },
+  };
+}

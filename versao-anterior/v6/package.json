@@ -1,0 +1,23 @@
+{
+  "name": "codigo-fonte",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "animais": "node bake.mjs",
+    "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2020 --legal-comments=eof --outfile=../zoolab-site/site.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/gabarito": "^6.0.0",
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "gsap": "3.12.5",
+    "lenis": "1.1.20",
+    "three": "0.170.0"
+  }
+}

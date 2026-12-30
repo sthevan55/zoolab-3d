@@ -1,0 +1,149 @@
+@font-face{font-family:"Gabarito Variable";src:url(fonts/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Instrument Sans Variable";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--lagoa:#0b6e75;--fundo:#052f35;--tinta:#0a2b30;--sol:#ffc83d;--sangue:#8f1128;--margem:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--tinta);font:17px/1.55 "Instrument Sans Variable",system-ui,sans-serif;overflow-x:clip}
+#cena{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none;opacity:0;transition:opacity .5s}
+.com3d #cena{opacity:1}
+h1,h2,h3,.marca,.nota-g strong{font-family:"Gabarito Variable","Trebuchet MS",sans-serif;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,5.6vw,84px);line-height:.98;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(34px,4.2vw,60px);line-height:1.02;font-weight:750;letter-spacing:-.015em}
+h3{font-size:clamp(25px,2.2vw,32px);line-height:1.1;font-weight:700}
+p{margin:0;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px;border-radius:6px}
+#exames :focus-visible,#centrifuga :focus-visible,#pedido :focus-visible,#horario :focus-visible{outline-color:var(--sangue)}
+.pular{position:fixed;left:16px;top:-80px;z-index:20;background:#fff;color:var(--tinta);padding:12px 18px;border-radius:10px}
+.pular:focus{top:12px}
+
+header{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:28px;padding:10px var(--margem);background:var(--lagoa);color:#fff}
+.marca{font-size:27px;font-weight:850;text-decoration:none;letter-spacing:-.02em;padding:6px 0}
+header nav{margin-left:auto}
+nav{display:flex;gap:26px}
+nav a{text-decoration:none;padding:10px 0}footer{align-items:center}
+nav a:hover{text-decoration:underline}
+header .botao{min-height:44px;padding:8px 18px}
+
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border:0;border-radius:14px;background:var(--sol);color:var(--tinta);font:650 17px/1.2 "Instrument Sans Variable",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,transform .15s}
+.botao:hover{background:#ffd76e}.botao:active{transform:scale(.97)}
+.vazado{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgb(255 255 255/.6)}.vazado:hover{background:rgb(255 255 255/.12)}
+.escuro{background:var(--tinta);color:#fff}.escuro:hover{background:#16474e}
+.escuro[aria-disabled=true]{opacity:.75;cursor:default}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+
+/* os fundos ficam sob o canvas; textos e palcos, por cima dele */
+.texto,.topo,.painel,.palco,.nota-g,.acesso{position:relative;z-index:2}
+.palco{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+.palco.clicavel{cursor:pointer}.palco.girando{cursor:grabbing}
+section{padding:clamp(64px,8vw,120px) var(--margem);display:grid;gap:clamp(20px,4vw,64px);align-items:center}
+.texto{display:grid;gap:20px;justify-items:start;max-width:560px}
+.guia{font-size:clamp(18px,1.5vw,21px);line-height:1.45}
+.nota,.dica{font-size:15px;line-height:1.45;opacity:.82}
+
+#inicio{background:var(--lagoa);color:#fff;min-height:100svh;padding-block:84px 24px;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0}
+#inicio .palco{height:min(78svh,760px);min-height:420px;margin-right:calc(var(--margem)*-.6)}
+#inicio .texto{gap:24px}
+
+.lista{display:flex;flex-wrap:wrap;gap:8px}
+.lista button{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:9px 16px;border:0;border-radius:12px;background:#e4f1f0;color:var(--tinta);font:600 16px/1.2 "Instrument Sans Variable",system-ui,sans-serif;cursor:pointer;transition:background .15s}
+.lista button:hover{background:#cfe6e4}
+.lista i{width:14px;height:18px;border-radius:4px 4px 2px 2px;background:var(--cor);box-shadow:inset 0 0 0 1px rgb(0 0 0/.16)}
+.lista button[aria-pressed=true]{background:var(--tinta);color:#fff}
+
+#exames{background:#fff;grid-template-columns:minmax(0,7fr) minmax(0,5fr);row-gap:8px}
+.topo{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:10px;align-items:end}
+.topo p{max-width:38ch;font-size:18px}
+#exames .palco{height:min(68svh,620px)}
+.painel{display:grid;gap:28px}
+.ficha{display:grid;gap:16px;align-content:start}
+#exames .ficha{min-height:350px}
+.ficha ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-weight:600}
+#area-itens li{padding-left:22px;position:relative}
+#area-itens li::before{content:"";position:absolute;left:0;top:.52em;width:9px;height:9px;border-radius:50%;background:var(--sangue)}
+
+#centrifuga{background:var(--sol);grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+#centrifuga .palco{height:min(76svh,680px)}
+#centri-estado{font-weight:600;min-height:3.1em}
+dl{margin:0}
+#camadas{display:grid;gap:4px;width:100%}
+#camadas div{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:16px;padding:10px 0;opacity:.78;transition:opacity .4s}
+#camadas.separado div{opacity:1}
+#camadas div::before{content:"";grid-row:1/3;border-radius:8px;background:var(--sangue);box-shadow:inset 0 0 0 2px var(--tinta);transition:background .6s}
+#camadas.separado div::before{background:var(--cor)}
+dt{font-weight:700}dd{margin:0}
+
+#microscopio{background:var(--sangue);color:#fff;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+#microscopio .lista button{background:rgb(255 255 255/.14);color:#fff}
+#microscopio .lista button:hover{background:rgb(255 255 255/.24)}
+#microscopio .lista button[aria-pressed=true]{background:#fff;color:var(--sangue)}
+#microscopio [aria-live]{display:grid;gap:12px;min-height:230px;align-content:start}
+.lente{width:min(100%,82svh);aspect-ratio:1;justify-self:center;border-radius:50%;background:radial-gradient(circle,#fff5f3 0 55%,#fbdcdc 88%,#f0bcc0);box-shadow:0 0 0 clamp(10px,1.5vw,22px) #5f0a1a}
+.lente .palco{width:100%;height:100%;border-radius:50%}
+
+#dentro{background:var(--fundo);color:#fff;grid-template-columns:minmax(0,7fr) minmax(0,4fr);row-gap:0}
+#dentro .palco{height:min(72svh,660px)}
+#dentro .lista button{background:rgb(255 255 255/.1);color:#fff}
+#dentro .lista button:hover{background:rgb(255 255 255/.2)}
+#dentro .lista button[aria-pressed=true]{background:#fff;color:var(--tinta)}
+#dentro .lista i{border-radius:50%;width:14px;height:14px}
+#dentro .ficha{min-height:230px}
+
+#pedido{background:#fff;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+#pedido .palco{height:min(72svh,640px)}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+legend,.campo{padding:0;margin-bottom:8px;font-weight:650}
+.campo{margin-bottom:-12px}
+fieldset label{position:relative}
+fieldset input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+fieldset span{display:block;padding:11px 20px;border-radius:12px;background:#e4f1f0;font-weight:600}
+fieldset label:hover span{background:#cfe6e4}
+fieldset input:checked+span{background:var(--tinta);color:#fff}
+fieldset input:focus-visible+span{outline:3px solid var(--sangue);outline-offset:3px}
+select{appearance:none;width:100%;max-width:400px;min-height:50px;padding:10px 44px 10px 16px;border:2px solid #7fa3a3;border-radius:12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230a2b30' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 16px center;color:var(--tinta);font:16px "Instrument Sans Variable",system-ui,sans-serif}
+#previa{background:#d9f5cf;padding:16px 20px;border-radius:18px 18px 18px 4px;max-width:480px}
+
+#horario{background:#bfe5e0;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#horario .palco{height:min(74svh,640px)}
+.horas{display:flex;flex-wrap:wrap;gap:12px 48px}
+.horas dt{font-weight:500}
+.horas dd{font:750 clamp(28px,3vw,42px)/1.1 "Gabarito Variable","Trebuchet MS",sans-serif}
+.agora strong{display:inline-block;padding:5px 12px;margin-right:6px;border-radius:9px;background:var(--tinta);color:#fff}
+.agora strong[data-aberto=true]{background:#0c6b3c}
+
+#avaliacao{background:var(--fundo);color:#fff;grid-template-columns:auto minmax(0,1fr) minmax(0,240px);padding-block:clamp(40px,5vw,72px)}
+.nota-g strong{display:block;font-size:clamp(96px,12vw,184px);line-height:.86;font-weight:850;letter-spacing:-.04em;color:var(--sol)}
+.nota-g p{margin-top:14px;font-size:18px}
+#avaliacao .palco{height:clamp(130px,17vw,240px)}
+.acesso{font-size:19px}.acesso strong{display:block;font:700 26px/1.15 "Gabarito Variable","Trebuchet MS",sans-serif}
+
+#contato{background:var(--lagoa);color:#fff;grid-template-columns:minmax(0,6fr) minmax(0,6fr);padding-bottom:40px}
+#contato .palco{height:min(76svh,680px)}
+address{font-style:normal;font-size:clamp(19px,1.6vw,22px);line-height:1.5}
+.canais{margin:0;padding:0;list-style:none;width:100%}
+.canais li{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center}
+.canais a{padding:9px 0;font-weight:600;overflow-wrap:anywhere}
+footer{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding:22px var(--margem);background:var(--fundo);color:#fff;font-size:15px}
+
+.sem3d .palco{display:none}.sem3d section{grid-template-columns:minmax(0,1fr)}.sem3d .lente{display:none}.sem3d .dica{display:none}
+
+@media(max-width:860px){
+  header nav{display:none}header{justify-content:space-between}
+  section,#inicio,#exames,#centrifuga,#microscopio,#dentro,#pedido,#horario,#contato{grid-template-columns:minmax(0,1fr)}
+  #inicio{align-content:space-between;padding-top:92px;row-gap:8px}
+  #inicio .texto{gap:18px}
+  #inicio .palco{height:max(330px,46svh);min-height:0;margin-inline:calc(var(--margem)*-.7)}
+  .dica{order:9}
+  #exames .palco,#dentro .palco{height:min(88vw,52svh);margin-inline:calc(var(--margem)*-.7)}
+  #centrifuga .palco,#contato .palco{height:min(90vw,56svh);margin-inline:calc(var(--margem)*-.7)}
+  #pedido .palco,#horario .palco{height:min(92vw,50svh)}
+  .topo{grid-template-columns:minmax(0,1fr)}
+  .texto{max-width:620px}
+  #microscopio .texto{display:contents}
+  #microscopio h2{order:0}#microscopio .lista{order:1}#microscopio .lente{order:2;margin-block:14px;width:min(100%,60svh)}#microscopio [aria-live]{order:3;min-height:0}#microscopio .nota{order:4}
+  #microscopio h2,#microscopio .lista,#microscopio [aria-live],#microscopio .nota{position:relative;z-index:2}
+  #exames .ficha,#dentro .ficha{min-height:0}
+  #avaliacao{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:420px){.lista button{padding-inline:13px}.canais li{grid-template-columns:92px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
