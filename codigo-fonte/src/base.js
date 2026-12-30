@@ -14,7 +14,7 @@ addEventListener('pointermove', (e) => { mouse.quando = performance.now(); mouse
 export function recortar(r, W, H) {
   const top = Math.max(0, r.top), bot = Math.min(H, r.bottom);
   if (bot - top < 2 || r.width < 2) return false;
-  G.R.setViewport(r.left, H - r.bottom, r.width, r.height); G.R.setScissor(Math.max(0, r.left), H - bot, Math.min(W, r.right) - Math.max(0, r.left), bot - top);
+  G.pintou = true; G.R.setViewport(r.left, H - r.bottom, r.width, r.height); G.R.setScissor(Math.max(0, r.left), H - bot, Math.min(W, r.right) - Math.max(0, r.left), bot - top);
   return true;
 }
 /** Arraste com limite natural: perto do fim, a peça resiste cada vez mais */

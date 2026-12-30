@@ -112,7 +112,7 @@ export function criarAnatomia({ aoArea }) {
     pintar(); aplicar(); for (const k in animais) if (k !== esp && animais[k].usado < performance.now() - 6e4) soltar(k); buscar();
   }
   async function buscar() {
-    const esp = estado.esp, ordem = ['ossos', 'pele', 'orgaos', 'musculos'].filter((k) => k === 'pele' || k === 'ossos' || estado.on.has(k)); (animais[esp] ??= { grupo: new T.Group(), c: {}, pedindo: {} }).usado = performance.now();
+    const esp = estado.esp, ordem = ['ossos', 'orgaos', 'musculos', 'pele'].filter((k) => k === 'pele' || k === 'ossos' || estado.on.has(k)); (animais[esp] ??= { grupo: new T.Group(), c: {}, pedindo: {} }).usado = performance.now();
     if (ordem.every((k) => animais[esp].c[k])) return pintar(); aviso.hidden = false; aviso.textContent = 'Carregando o modelo…';
     try { for (const k of ordem) { if (estado.esp !== esp) return; await carregar(esp, k); } } catch (e) { console.warn(e.message); if (animais[esp]) animais[esp].pedindo = {}; if (estado.esp === esp) { aviso.textContent = 'O modelo não carregou. Escolha o animal de novo para tentar outra vez.'; } return; }
     if (estado.esp === esp) { aviso.hidden = true; pintar(); }

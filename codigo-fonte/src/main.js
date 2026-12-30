@@ -78,8 +78,8 @@ async function partida() {
     const dt = Math.min(0.05, Math.max(0, (t - ant) / 1000)); ant = t; lenis?.raf(t); acompanhar(); if (!pronta) return; if (++quadros > 90) vigia.medir(dt);
     const w = tela.clientWidth, h = tela.clientHeight, q = Math.min(devicePixelRatio || 1, vigia.corte); if (w !== W || h !== H || q !== dpr) { W = w; H = h; dpr = q; R.setPixelRatio(q); R.setSize(w, h, false); }
     ativo = suave(ativo, t - mouse.quando < 900 ? 1 : 0, t - mouse.quando < 900 ? 6 : 1.3, dt); mouse.x = suave(mouse.x, (mouse.tx ?? 0) * ativo, 3.4, dt); mouse.y = suave(mouse.y, (mouse.ty ?? 0) * ativo, 3.4, dt); // cursor parado: tudo volta ao repouso
-    R.setViewport(0, 0, W, H); R.setScissor(0, 0, W, H); R.clear();
-    jornada.desenhar(dt, W, H); retratos(dt); anatomia.desenhar(dt, W, H); for (const p of palcos) p.desenhar(dt, W, H);
+    if (G.pintou) { G.pintou = false; R.setViewport(0, 0, W, H); R.setScissor(0, 0, W, H); R.clear(); } // sem cena na tela, a tela transparente já está limpa: não gasta bateria
+    jornada.desenhar(dt, W, H); if (!raiz.classList.contains('fora')) retratos(dt); anatomia.desenhar(dt, W, H); for (const p of palcos) p.desenhar(dt, W, H);
     if (quadros === 1) { raiz.classList.add('pronto'); jornada.entrar(); } if (quadros === 40) buscarMalhas(); if (falta > 0 && quadros % 3 === 0) falta = jornada.construir();
   });
 }

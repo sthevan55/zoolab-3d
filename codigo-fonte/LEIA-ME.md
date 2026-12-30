@@ -36,7 +36,7 @@ Com Node instalado, dentro desta pasta:
 - `npm run build`: gera `../zoolab-site/site.js`. É o único passo necessário depois de mudar `src`.
 - `npm test`: confere o gesto de girar e o carregamento das células.
 - `npm run anatomia`: lê `modelos-originais/*.glb` e gera `../zoolab-site/anatomia`. As versões `-leve` são para celulares.
-- `npm run cartoes`: prepara `cartoes.html`. Sirva a pasta de cima em um servidor local, abra a página, rode `foto('hematologia')` no console e salve o resultado em `../zoolab-site/exames`.
+- `npm run cartoes`: prepara `cartoes.html`. Sirva a pasta de cima em um servidor local, abra a página, rode `foto('hematologia')` no console e salve o resultado em `../zoolab-site/exames`. Salve também a versão `-p`, com 560 px de largura.
 
 ## Colocar os músculos do cão (ou do cavalo e do boi)
 
