@@ -1,4 +1,4 @@
-// A cena fixa que atravessa os sete capítulos: junta estúdio, tubo, fila, centrífuga e lente
+// A cena fixa que atravessa os sete capítulos: junta estúdio, tubo, fila, centrífuga (ou microscópio, na citologia) e lente
 import * as T from 'three';
 import { gsap } from 'gsap';
 import * as M from './modelos.js';
@@ -25,7 +25,7 @@ export function criarJornada({ aoArea, estado }) {
   /* cena clara */
   const A = new T.Scene(), cenario = criarCenario(estado.marca ? MARCA : area0); A.add(cenario); A.environment = G.env; A.environmentIntensity = 0.82; luzPrincipal(A, [0.4, 0, 0], 5.6, 2.2, G.leve ? 1024 : 1536); contraluz(A);
   const texS = texturaSombra(), geoS = new T.PlaneGeometry(1, 1), mancha = (o = 0.8) => { const m = new T.Mesh(geoS, new T.MeshBasicMaterial({ map: texS, transparent: true, depthWrite: false, opacity: o, toneMapped: false })); m.raycast = () => {}; A.add(m); return m; };
-  const suporte = new T.Group(), tubo = M.tuboGigante({ refrata: true }), lam = M.lamina('Citologia', { refrata: true }), caixaLam = new T.Group(); lam.scale.setScalar(2.7); lam.position.y = -1.92; caixaLam.add(lam); suporte.add(tubo, caixaLam); suporte.userData.id = 'tubo'; A.add(suporte);
+  const suporte = new T.Group(), tubo = M.tuboGigante({ refrata: true }), lam = M.lamina('Citologia', { refrata: true }), caixaLam = new T.Group(); lam.scale.setScalar(2.7); lam.position.y = -1.92; caixaLam.add(lam); const lab = M.microscopio(); lab.visible = false; lab.traverse((o) => { if (o.isMesh) o.raycast = function (r, i) { if (lab.visible) T.Mesh.prototype.raycast.call(this, r, i); }; }); suporte.add(tubo, caixaLam, lab); suporte.userData.id = 'tubo'; A.add(suporte);
   const nome = M.nomeGigante($('#nome'), fixo), topo = $('header'); nome.renderOrder = -1; A.add(nome);
   const fila = criarFila(A, mancha, estado), sTubo = mancha(), rotor = M.rotor(); rotor.visible = false; rotor.traverse((o) => { o.raycast = () => {}; }); A.add(rotor);
   const N = G.leve ? 20 : 34, geoH = G.leve ? M.geoHemacia(12, 28) : M.geoHemacia(20, 56), jato = new T.InstancedMesh(geoH, M.matHemacia(), N); jato.frustumCulled = false; jato.castShadow = false; jato.raycast = () => {}; A.add(jato);
@@ -59,6 +59,16 @@ export function criarJornada({ aoArea, estado }) {
   });
 
   const v3 = new T.Vector3(), o3 = new T.Object3D(), mist = { v: new T.Color(), b: new T.Color(), s: new T.Color() }, SG = new T.Color(M.SANGUE), HE = new T.Color(0x5e0714), FX = new T.Color(0xf1e3cd), PL = new T.Color(M.PLASMA);
+  // citologia: a lâmina deita na frente da mesa e entra embaixo da lente. DEITADA: face para cima, etiqueta para a esquerda
+  const DEITADA = new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3(0, 0, -1), new T.Vector3(-1, 0, 0), new T.Vector3(0, 1, 0))), LAM = 0.44, q1 = new T.Quaternion(), q2 = new T.Quaternion(), pl = new T.Vector3(), trecho = (v, a, b) => macio(lim((v - a) / (b - a), 0, 1)); let naLamina = 0;
+  const PONTOS = [[0.17, 0.42, 0.1], [0.62, 0.02, 0.2], [0.33, -1.42, 0.2]]; // onde saem os balões: lente, lâmina e luz
+  function desenharMicroscopio(q, kl) {
+    const sobe = S.rotor * kl, E = q.m && q.h > 700 ? 1.04 : 0.88; lab.scale.setScalar(E); lab.visible = sobe > 0.01 && S.k > 0.01; if (S.k < 0.001) { caixaLam.scale.setScalar(1); return; }
+    lab.position.set(0, -0.28 - (1 - S.rotor) * 5.5 + (kl - 1) * 6.5, 0); lab.rotation.set(0.24, -0.62 + (giro.x + incX.x * 0.3) * 0.8, 0); lab.updateMatrix();
+    lab.ajustar(calmo.matches ? 1 : trecho(S.sep, 0.3, 0.62), trecho(S.sep, 0.6, 0.88), trecho(S.sep, 0.42, 0.7));
+    const a = macio(S.k), entra = trecho(S.sep, 0.02, 0.32), casaY = -0.28 + (kl - 1) * 6.5; pl.set(-0.516 * LAM, 0.004 + (1 - entra) * 0.5, (1 - entra) * (q.m ? 1.35 : 1.75)).multiplyScalar(E).applyQuaternion(lab.quaternion); pl.y += casaY;
+    q1.copy(caixaLam.quaternion); q2.copy(lab.quaternion).multiply(DEITADA); caixaLam.quaternion.copy(q1.slerp(q2, a)); caixaLam.position.lerp(pl, a); caixaLam.scale.setScalar(mistura(1, LAM * E, a));
+  }
   const alt = [0, 0, 0], pBase = -TH * 0.56; let t = 0;
 
   function desenharTubo(q) {
@@ -77,17 +87,18 @@ export function criarJornada({ aoArea, estado }) {
     }
     suporte.position.set(casa ? mistura(x, casa.x, e) : x, casa ? mistura(yn, casa.y, e) : yn, 0.8 * Math.sin(Math.PI * e)); suporte.scale.setScalar(casa ? mistura(sn, casa.s, e) : sn); suporte.visible = S.ts > 0.01;
     suporte.rotation.set((S.rx + tomba.x - incY.x * 0.13) * reto, 0, (S.rz - (q.m ? 0 : incX.x * 0.07) - (1 - en) * 0.22) * reto);
-    const kl = macio(cv.lam * (1 - S.k)), ry = S.ry + S.giro * 0.09 + giro.x + incX.x * 0.3 - (1 - en) * 0.9; tubo.rotation.y = caixaLam.rotation.y = casa ? mistura(ry, casa.ry, e) : ry;
-    tubo.position.y = kl * 6.5; caixaLam.position.y = (kl - 1) * 6.5; tubo.visible = kl < 0.98; caixaLam.visible = kl > 0.02;
+    const kl = (naLamina = macio(cv.lam)), ry = S.ry + S.giro * 0.09 + giro.x + incX.x * 0.3 - (1 - en) * 0.9; tubo.rotation.y = casa ? mistura(ry, casa.ry, e) : ry; caixaLam.rotation.set(0, tubo.rotation.y, 0);
+    tubo.position.y = kl * 6.5; caixaLam.position.set(0, (kl - 1) * 6.5, 0); desenharMicroscopio(q, kl); tubo.visible = kl < 0.98; caixaLam.visible = kl > 0.02;
     // sangue misturado -> três camadas
     const s = macio(S.sep), hv = mistura(cv.a, 0.74 - 0.4 * s, S.k) * TH, hb = mistura(cv.b, 0.03 * s, S.k) * TH, hs = mistura(cv.c, 0.02 + 0.35 * s, S.k) * TH;
     mist.v.copy(cv.ca).lerp(mist.b.copy(SG).lerp(HE, s), S.k); mist.s.copy(cv.cc).lerp(mist.b.copy(SG).lerp(PL, s), S.k); mist.b.copy(cv.cb).lerp(FX, S.k); tubo.nivel(hv, hb, hs, mist.v, mist.b, mist.s);
     alt[0] = pBase + hv + hb + hs * 0.5; alt[1] = pBase + hv + hb * 0.5; alt[2] = pBase + hv * 0.55;
     const pap = 1 - lim((S.k - 0.2) * 2, 0, 1); tubo.etiquetaMalha.visible = pap > 0.01; tubo.papel.transparent = pap < 0.99; tubo.papel.opacity = pap; tubo.papel.alphaTest = 0.5 * pap;
     suporte.updateMatrixWorld(true); tubo.assentar(calmo.matches ? 0 : q.dt);
-    const deita = Math.abs(Math.sin(S.rz)); sTubo.position.set(suporte.position.x - S.rz * 1.1, suporte.position.y - 2.35 * (S.vaga > 0.01 ? S.ts : suporte.scale.x), -1.4); sTubo.scale.set((2.6 + deita * 2) * S.ts, 0.5 * S.ts, 1); sTubo.material.opacity = 0.75 * livre * en * (1 - S.nome) * (1 - S.rotor);
+    const deita = Math.abs(Math.sin(S.rz)); sTubo.position.set(suporte.position.x - S.rz * 1.1, suporte.position.y - 2.35 * (S.vaga > 0.01 ? S.ts : suporte.scale.x), -1.4); sTubo.scale.set((2.6 + deita * 2) * S.ts, 0.5 * S.ts, 1); sTubo.material.opacity = 0.75 * livre * en * (1 - S.nome) * mistura(1 - S.rotor, lim(1 - S.rotor * 2, 0, 1), kl);
+    if (lab.visible && S.rotor > 0.5) { const k = suporte.scale.x; sTubo.position.set(suporte.position.x + 0.12 * k, suporte.position.y - 2.05 * lab.scale.x * k - 0.28 * k, -1.4); sTubo.scale.set(3.9 * k * lab.scale.x, 1.25 * k * lab.scale.x, 1); sTubo.material.opacity = 0.8 * lim(S.rotor * 2 - 1, 0, 1) * kl; }
     nome.visible = S.nome > 0.01; if (nome.visible) { const c = nome.medir(q.w, q.h), z = -1.6, u = ((2 * q.hh) / q.h) * (1 - z / D); nome.scale.set(c.w * u, c.h * u, 1); nome.position.set((c.x - q.w / 2) * u - q.mx * 0.12, (q.h / 2 - c.y) * u + (1 - S.nome) * -0.5, z); nome.material.opacity = S.nome; }
-    rotor.visible = S.rotor > 0.01; if (rotor.visible) { const z = q.m ? 1.15 : 2.05; rotor.scale.setScalar(z); rotor.position.set((q.m ? S.tx * (1 + 3.4 / D) : 0.34) * q.hw, -q.hh * (q.m ? 0.86 : 0.98) - (1 - S.rotor) * 3.2, -3.4); rotor.rotation.x = 0.5; rotor.gira.rotation.y = S.giro; }
+    const girando = S.rotor * (1 - kl); rotor.visible = girando > 0.01; if (rotor.visible) { const z = q.m ? 1.15 : 2.05; rotor.scale.setScalar(z); rotor.position.set((q.m ? S.tx * (1 + 3.4 / D) : 0.34) * q.hw, -q.hh * (q.m ? 0.86 : 0.98) - (1 - girando) * 3.2, -3.4); rotor.rotation.x = 0.5; rotor.gira.rotation.y = S.giro; }
   }
   const areaTexto = $('#amostra .area-texto'), ficha = $('#ficha'), vao = [0, 0], topoEm = (e) => { let y = 0; for (; e && e !== fixo; e = e.offsetParent) y += e.offsetTop; return y; }; let vez = 0;
   const titulo = $('#titulo'), baixo = $('.baixo'), caixaTitulo = [0, 0, 0, 0, 0]; let conta = 0;
@@ -107,8 +118,8 @@ export function criarJornada({ aoArea, estado }) {
   /** Cada balão aponta para a sua camada. Quando as camadas ficam próximas, os balões se afastam e a linha se inclina. */
   function rotulosCamadas(q) {
     const on = S.k > 0.5 && S.iris < 0.4; if (!on) { camadas.forEach((c) => { c.style.opacity = 0; }); return; }
-    const tela = q.w + 'x' + q.h; if (balao.tela !== tela) { balao.tela = tela; balao.h = camadas.map((c) => c.offsetHeight); balao.linha = parseFloat(getComputedStyle(camadas[0]).getPropertyValue('--linha')) || 70; }
-    camadas.forEach((c, i) => { v3.set(M.TG.r + 0.02, alt[i], 0); suporte.localToWorld(v3).project(camera); xs[i] = ((v3.x + 1) / 2) * q.w; ys[i] = ((1 - v3.y) / 2) * q.h; });
+    const tela = q.w + 'x' + q.h + estado.area, mic = naLamina > 0.5; if (balao.tela !== tela) { balao.tela = tela; balao.h = camadas.map((c) => c.offsetHeight); balao.linha = parseFloat(getComputedStyle(camadas[0]).getPropertyValue('--linha')) || 70; }
+    camadas.forEach((c, i) => { if (mic) lab.localToWorld(v3.set(...PONTOS[i])); else suporte.localToWorld(v3.set(M.TG.r + 0.02, alt[i], 0)); v3.project(camera); xs[i] = ((v3.x + 1) / 2) * q.w; ys[i] = ((1 - v3.y) / 2) * q.h; });
     const [a, b, d] = balao.h, vao = q.h <= 520 ? 17 : q.m ? 18 : 24; cs[1] = ys[1]; cs[0] = Math.min(ys[0], cs[1] - (a + b) / 2 - vao); cs[2] = Math.max(ys[2], cs[1] + (b + d) / 2 + vao);
     const passa = Math.max(0, cs[2] + d / 2 - (q.h - 14)); camadas.forEach((c, i) => {
       const y = cs[i] - passa, dy = y - ys[i]; c.style.transform = `translate(${Math.round(xs[i])}px,${Math.round(y)}px) translateY(-50%)`; c.style.setProperty('--dy', dy.toFixed(1) + 'px'); c.style.setProperty('--comp', Math.hypot(balao.linha, dy).toFixed(1) + 'px'); c.style.setProperty('--incl', Math.atan2(dy, balao.linha).toFixed(3) + 'rad'); c.style.opacity = lim((S.sep - 0.55 - i * 0.1) * 5, 0, 1) * lim((6.32 - S.pos) * 6, 0, 1);
@@ -116,7 +127,7 @@ export function criarJornada({ aoArea, estado }) {
   }
   function abrirLente(q) {
     const { u } = lente, saindo = S.pos > 8, k = macio(lim(S.iris * 1.5, 0, 1)), fx = q.w * (q.m ? 0.5 : 0.6), fy = q.h * 0.5; let ox = q.w * (q.m ? 0.5 : 0.68), oy = q.h * (q.m ? 0.4 : 0.42);
-    if (!saindo) { v3.set(0, alt[1], 0); suporte.localToWorld(v3).project(camera); ox = ((v3.x + 1) / 2) * q.w; oy = ((v3.y + 1) / 2) * q.h; } // nasce na camada das células de defesa
+    if (!saindo) { if (naLamina > 0.5) lab.localToWorld(v3.set(0, 0.02, 0)); else suporte.localToWorld(v3.set(0, alt[1], 0)); v3.project(camera); ox = ((v3.x + 1) / 2) * q.w; oy = ((v3.y + 1) / 2) * q.h; } // nasce na camada das células de defesa ou, na citologia, na amostra da lâmina
     const cx = mistura(ox, fx, k), cy = mistura(oy, fy, k), max = Math.hypot(Math.max(fx, q.w - fx), Math.max(fy, q.h - fy)) + 50;
     u.tam.value.set(q.w, q.h); u.c.value.set(cx, cy); u.r.value = S.iris * max; u.w.value = Math.min(q.m ? 20 : 34, S.iris * 220); lente.desenhar();
     camera.zoom = saindo ? 1 : mistura(0.42, 1, macio(S.iris)); camera.updateProjectionMatrix(); micro.desenhar(q, g.perto, camera); // o zoom dá a sensação de mergulho

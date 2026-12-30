@@ -1,6 +1,6 @@
 // Textos, seletores e formulário. Não depende do 3D: funciona igual sem ele.
 import { gsap } from 'gsap';
-import { AREAS, CAMPOS, EQUIPE, MARCA, WHATSAPP, nomeDe } from './dados.js';
+import { AREAS, CAMPOS, EQUIPE, ETAPA, MARCA, WHATSAPP, nomeDe } from './dados.js';
 import { $, $$, calmo } from './base.js';
 
 const raiz = document.documentElement, pega = (id) => AREAS.find((a) => a.id === id);
@@ -28,6 +28,7 @@ function textos(a) {
   const t = $$('#titulo .l > span'); t[0].textContent = a.titulo[0]; t[1].firstChild.textContent = a.titulo[1];
   $('#area-atual').textContent = nomeDe(a); $('#ir-area').firstChild.textContent = `Conhecer ${a.nome.toLowerCase()}`; $$('.area-texto').forEach((e) => { e.textContent = a.texto; }); $$('.area-nome').forEach((e) => { e.textContent = nomeDe(a).replace(' e ', ' e\u00a0'); });
   $('#ficha').innerHTML = `<div><dt>Amostra</dt><dd>${a.amostra}</dd></div><div><dt>Exemplos</dt>${a.itens.map((i) => `<dd>${i}</dd>`).join('')}</div>`; $('#pedir-topo').lastElementChild.textContent = a.nome;
+  const e = a.etapa ?? ETAPA; $('#separa h2').firstChild.textContent = e.titulo; $('#separa p').textContent = e.texto; $('#pontos [data-cap="4"]').setAttribute('aria-label', e.ponto); $$('.camada').forEach((c, i) => { c.firstElementChild.textContent = e.rotulos[i][0]; c.lastChild.textContent = ' ' + e.rotulos[i][1]; });
 }
 let troca = null, apaga = [];
 // o esmaecer usa element.animate, por cima do estilo: mexer na opacidade com o GSAP quebraria as entradas ligadas à rolagem
@@ -42,9 +43,9 @@ export function escolherArea(id, capitulo) {
   if (capitulo !== undefined) ligar.irPara?.(capitulo);
 }
 function mostrarArea(id, mudou) {
-  const a = pega(id), p = estado.marca ? MARCA : a; estado.area = id; marcar('#escala button, #menu-areas button, #nomes-fila button', id); $('#escala').style.setProperty('--i', AREAS.indexOf(a));
+  const a = pega(id), p = estado.marca ? MARCA : a, antes = pega(estado.area); estado.area = id; marcar('#escala button, #menu-areas button, #nomes-fila button', id); $('#escala').style.setProperty('--i', AREAS.indexOf(a));
   for (const [n, v] of [['--cor', p.cor], ['--corescura', p.escuro], ['--tinte', p.fundo], ['--clara', p.claro]]) raiz.style.setProperty(n, v);
-  fecharMenu(); if (mudou) { pedirArea(id); ligar.trocar?.(a); trocarTextos(a); try { history.replaceState(null, '', `?area=${id}${location.hash}`); } catch { /* arquivo local */ } }
+  fecharMenu(); if (mudou) { if (a.campo !== antes.campo) escolherCampo(a.campo ?? 'saudavel'); pedirArea(id); ligar.trocar?.(a); trocarTextos(a); try { history.replaceState(null, '', `?area=${id}${location.hash}`); } catch { /* arquivo local */ } }
 }
 function escolherCampo(id) { estado.campo = id; marcar('#lista-campos button', id); $('#campo-nome').textContent = CAMPOS[id].nome; $('#campo-texto').textContent = CAMPOS[id].texto; }
 function atualizarPedido() {
@@ -62,7 +63,7 @@ async function copiarEndereco(e) { const b = e.currentTarget; try { await naviga
 
 export function iniciarInterface() {
   montarListas(); textos(pega(estado.area)); mostrarArea(estado.area); ligarMenu();
-  for (const [k, v] of new FormData($('#form-pedido'))) estado.pedido[k] = v; atualizarPedido(); escolherCampo('saudavel');
+  for (const [k, v] of new FormData($('#form-pedido'))) estado.pedido[k] = v; atualizarPedido(); escolherCampo(pega(estado.area).campo ?? 'saudavel');
   const ouvir = (sel, f) => $(sel).addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) f(b.value); });
   ouvir('#escala', (v) => escolherArea(v)); ouvir('#nomes-fila', (v) => escolherArea(v)); ouvir('#menu-areas', (v) => { escolherArea(v); abre().focus(); }); ligarCartoes(); ouvir('#area-resumo', verExames); ouvir('#lista-campos', escolherCampo);
   const form = $('#form-pedido'); $$('.retratos a').forEach((l) => l.addEventListener('click', () => { const r = $(`[name=animal][value=${l.dataset.animal}]`); r.checked = true; estado.pedido.animal = r.value; atualizarPedido(); })); form.addEventListener('change', (e) => { const { name, value } = e.target; if (name === 'area' && value) escolherArea(value); estado.pedido[name] = value; atualizarPedido(); }); form.addEventListener('submit', (e) => e.preventDefault()); $('#copiar').addEventListener('click', copiarEndereco);

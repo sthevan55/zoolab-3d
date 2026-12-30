@@ -95,6 +95,35 @@ export function rotor(n = 8) {
   corpo.castShadow = false; return Object.assign(g, { gira });
 }
 
+/* ---------- microscópio da citologia ---------- */
+/** A origem é o ponto da amostra, em cima da mesa. `ajustar`: troca (0 a 1) gira as objetivas, foco (0 a 1) desce a lente e luz (0 a 1) acende a lâmpada. */
+export function microscopio() {
+  const g = new T.Group(), esmalte = mat(0xf3ecdf, { roughness: 0.34, clearcoat: 0.45, clearcoatRoughness: 0.25 }), escuro = metalEscuro(), metal = metalEscovado(), laranja = plastico(0xee7326);
+  const s = new T.Shape(); s.moveTo(-0.55, -1.7); s.lineTo(-1.25, -1.7); s.bezierCurveTo(-1.62, -1.2, -1.7, 0.2, -1.35, 1.15); s.bezierCurveTo(-1.2, 1.55, -0.8, 1.8, -0.3, 1.85); s.lineTo(0.35, 1.85); s.quadraticCurveTo(0.5, 1.85, 0.5, 1.7); s.lineTo(0.5, 1.5); s.quadraticCurveTo(0.5, 1.36, 0.35, 1.36); s.lineTo(-0.35, 1.36); s.bezierCurveTo(-0.8, 1.3, -1.0, 1.0, -1.1, 0.4); s.bezierCurveTo(-1.2, -0.3, -1.12, -1.1, -0.55, -1.45); s.closePath();
+  peca(new T.ExtrudeGeometry(s, { depth: 0.4, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.06, bevelSegments: 5, curveSegments: 28 }).translate(0, 0, -0.2).rotateY(-Math.PI / 2), esmalte, 0, 0, 0, g);
+  peca(caixa(1.6, 0.3, 2.2, 0.12), esmalte, 0, -1.8, -0.25, g); peca(caixa(1.62, 0.07, 2.22, 0.03), escuro, 0, -1.97, -0.25, g);
+  // lâmpada, facho e condensador
+  peca(torno([[0, -1.66], [0.4, -1.66], [0.4, -1.52], [0.33, -1.4], [0.27, -1.38], [0.25, -1.4], [0, -1.4]], 48), escuro, 0, 0, 0, g);
+  const lampada = mat(0xfff3cf, { roughness: 0.3, emissive: 0xffd98a, emissiveIntensity: 0 }), facho = new T.MeshBasicMaterial({ color: 0xffd257, transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide, toneMapped: false });
+  peca(cil(0.245, 0.245, 0.03), lampada, 0, -1.385, 0, g).castShadow = false; const f = peca(new T.CylinderGeometry(0.17, 0.24, 0.8, 40, 1, true), facho, 0, -0.97, 0, g); f.castShadow = f.receiveShadow = false; f.renderOrder = 2;
+  peca(torno([[0, -0.6], [0.2, -0.6], [0.26, -0.5], [0.26, -0.3], [0.32, -0.26], [0.32, -0.12], [0, -0.12]], 48), escuro, 0, 0, 0, g);
+  // mesa, presilhas e botões de foco
+  peca(caixa(1.9, 0.11, 1.5, 0.04), escuro, 0, -0.087, -0.05, g); peca(caixa(0.46, 0.34, 0.5, 0.05), escuro, 0, -0.3, -0.95, g);
+  for (const x of [-0.72, 0.42]) { const p = peca(caixa(0.07, 0.022, 0.62, 0.01), metal, x, 0.012, -0.24, g); p.rotation.y = x < 0 ? 0.22 : -0.22; peca(cil(0.055, 0.055, 0.07, 24), metal, x, 0, -0.52, g); }
+  for (const l of [-1, 1]) { peca(cil(0.25, 0.25, 0.16, 48).rotateZ(Math.PI / 2), escuro, l * 0.36, -0.98, -1.28, g); peca(cil(0.14, 0.14, 0.12, 36).rotateZ(Math.PI / 2), metal, l * 0.49, -0.98, -1.28, g); }
+  // cabeça e oculares
+  peca(torno([[0, 1.86], [0.34, 1.86], [0.37, 1.92], [0.37, 2.02], [0.3, 2.12], [0, 2.14]], 48), esmalte, 0, 0, 0, g);
+  for (const l of [-1, 1]) { const t = new T.Group(); t.position.set(l * 0.17, 1.98, 0); t.rotation.x = 0.8; g.add(t); peca(cil(0.12, 0.13, 0.5), esmalte, 0, 0.25, 0, t); peca(cil(0.145, 0.135, 0.24), escuro, 0, 0.6, 0, t); peca(cil(0.09, 0.09, 0.012), mat(0x1d2f36, { roughness: 0.05, clearcoat: 1 }), 0, 0.722, 0, t); }
+  // revólver: três objetivas em volta de um eixo inclinado; a da vez fica na vertical
+  const torre = new T.Group(), gira = new T.Group(), I = 0.42; torre.rotation.x = I; torre.add(gira); g.add(torre); peca(torno([[0, -0.14], [0.24, -0.14], [0.36, -0.04], [0.38, 0.06], [0.34, 0.16], [0, 0.2]], 56), metal, 0, 0, 0, gira);
+  [[laranja, 0], [plastico(0xffc83d), 0.16], [plastico(0x0b6e75), 0.3]].forEach(([anel, curta], i) => {
+    const b = new T.Group(), c = new T.Group(); b.rotation.y = (i / 3) * Math.PI * 2; c.rotation.x = -I; b.add(c); gira.add(b);
+    peca(torno([[0, -0.99 + curta], [0.055, -0.99 + curta], [0.07, -0.97 + curta], [0.13, -0.74 + curta], [0.165, -0.68 + curta], [0.165, -0.2], [0.19, -0.18], [0.19, -0.08], [0, -0.08]], 40), metal, 0, 0, 0, c); peca(cil(0.169, 0.169, 0.07), anel, 0, -0.52 + curta * 0.5, 0, c);
+  });
+
+  return Object.assign(g, { ajustar(troca, foco, luz) { gira.rotation.y = (troca - 1) * (Math.PI * 2) / 3; torre.position.y = 1.34 - foco * 0.27; lampada.emissiveIntensity = luz * 2.2; facho.opacity = luz * 0.42; } });
+}
+
 /** Base de alumínio onde cada tubo da fila fica encaixado */
 export const pote = () => peca(uma('pote', () => torno([[0, 0], [0.66, 0], [0.69, 0.015], [0.7, 0.05], [0.7, 0.4], [0.69, 0.435], [0.66, 0.45], [0.54, 0.45], [0.515, 0.435], [0.51, 0.4], [0.51, 0.08], [0, 0.08]], 72)), uma('matPote', () => mat(0xd9dcdc, { metalness: 0.9, roughness: 0.34 })));
 
