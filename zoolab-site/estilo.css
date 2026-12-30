@@ -188,7 +188,23 @@ html:not(.com3d) :is(#equipe,#horario,#local){grid-template-columns:minmax(0,820
 address{font-style:normal;font-size:clamp(19px,1.6vw,22px);line-height:1.5}
 #contato{background:var(--tinte);min-height:min(100svh,900px);padding-block:0;padding-left:0;align-items:stretch;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}#contato .texto{align-content:center;padding-block:clamp(56px,6vw,96px)}
 .retrato{position:relative;overflow:hidden;background:#000;min-height:min(92svh,820px)}.retrato div{position:absolute;inset:0;opacity:0;transition:opacity .45s var(--sai)}.retrato img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}.retrato .so-cavalo img{object-position:50% 6%}.retrato .so-boi img{object-position:100% 20%}
-[data-animal=cao] .so-cao,[data-animal=gato] .so-gato,[data-animal=cavalo] .so-cavalo,[data-animal=boi] .so-boi,[data-animal=outro] .so-outro{opacity:1}.retrato .so-outro{display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr))}.retrato .so-outro img{position:static;width:100%;height:100%}
+[data-animal=cao] .so-cao,[data-animal=gato] .so-gato,[data-animal=cavalo] .so-cavalo,[data-animal=boi] .so-boi,[data-animal=outro] .so-outro{opacity:1}.retrato .so-outro{display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr))}.retrato .so-outro img{width:100%;height:100%;position:static}
+/* "Outro": os quatro formam um grupo só; medidas pelo tamanho do quadro, com base no centro */
+@supports (width:1cqw) and (mask-composite:intersect){
+  .retrato .so-outro{display:block;container-type:size}
+  .retrato .so-outro img{--u:min(1cqw,1cqh);position:absolute;inset:auto;left:calc(50% + var(--x)*var(--u));bottom:calc(var(--y)*var(--u));width:auto;height:calc(var(--h)*var(--u));max-width:none;object-fit:fill;mix-blend-mode:lighten;opacity:0;translate:var(--de) 5%;mask-image:linear-gradient(0deg,transparent var(--b0),#000 var(--b1)),linear-gradient(270deg,transparent var(--r0),#000 var(--r1));mask-composite:intersect;--b0:-1%;--b1:0%;--r0:-1%;--r1:0%;transition:opacity .3s var(--sai),translate .3s var(--sai)}
+  .retrato .so-outro [src*=cavalo]{--h:74;--x:-50;--y:26;--de:-5%;--b0:4%;--b1:42%}
+  .retrato .so-outro [src*=boi]{--h:56;--x:7;--y:42;--de:5%;--b0:0%;--b1:38%;--r0:0%;--r1:16%}
+  .retrato .so-outro [src*=gato]{--h:44;--x:-43;--y:0;--de:-5%}
+  .retrato .so-outro [src*=cao]{--h:52;--x:-3;--y:0;--de:5%}
+  [data-animal=outro] .so-outro img{opacity:1;translate:0 0;transition:opacity .6s var(--sai) var(--t,0s),translate .9s var(--sai) var(--t,0s)}
+  .so-outro [src*=boi]{--t:.08s}.so-outro [src*=cao]{--t:.16s}.so-outro [src*=gato]{--t:.24s}
+  @container (max-aspect-ratio:4/5){.retrato .so-outro img{--u:min(1cqw,.66cqh)}
+    .retrato .so-outro [src*=cavalo]{--h:100;--x:-55;--y:48}.retrato .so-outro [src*=boi]{--h:72;--x:2;--y:60}.retrato .so-outro [src*=gato]{--h:58;--x:-50}.retrato .so-outro [src*=cao]{--h:70;--x:-8}}
+  @container (min-aspect-ratio:3/2){.retrato .so-outro img{--u:1cqh;--b0:-1%;--b1:0%}
+    .retrato .so-outro [src*=gato]{--h:46;--x:-104}.retrato .so-outro [src*=cao]{--h:62;--x:-80}.retrato .so-outro [src*=cavalo]{--h:98;--x:-28;--y:0}.retrato .so-outro [src*=boi]{--h:76;--x:36;--y:0}}
+}
+@media(prefers-reduced-motion:reduce){.retrato .so-outro img,[data-animal=outro] .so-outro img{translate:none;transition:none}}
 form{display:grid;gap:15px;justify-items:start;width:min(100%,720px)}
 fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}legend{padding:0;margin-bottom:7px;font-weight:650}
 fieldset label{position:relative}fieldset input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
