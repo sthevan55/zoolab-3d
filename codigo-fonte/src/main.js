@@ -69,7 +69,8 @@ async function partida() {
   try { await Promise.race([Promise.all(['700 60px "Instrument Sans Variable"', '450 60px "Newsreader Variable"'].map((f) => document.fonts.load(f))), new Promise((r) => setTimeout(r, 1500))]); } catch { /* segue com a fonte do sistema */ }
   const R = criarRenderizador(), jornada = criarJornada({ estado, aoArea: (id) => escolherArea(id) }), retratos = criarRetratos(), palcos = criarPalcos(), anatomia = criarAnatomia({ aoArea: (id) => verExames(id) }), vigia = criarVigia(jornada), tela = R.domElement; R.setScissorTest(true);
   ligar.trocar = jornada.trocar;
-  montarRolagem(); let m = cel(); addEventListener('resize', () => { if (cel() !== m) { m = cel(); montarRolagem(); } });
+  const formato = () => (cel() ? (innerHeight > 520 ? 'em pé' : 'deitado') : 'computador');
+  montarRolagem(); let m = formato(); addEventListener('resize', () => { if (formato() !== m) { m = formato(); montarRolagem(); } });
   if (!calmo.matches) { lenis = new Lenis({ lerp: 0.1 }); lenis.on('scroll', ScrollTrigger.update); }
   let W = 0, H = 0, dpr = 0, ant = performance.now(), quadros = 0, ativo = 0, falta = -1, pronta = false; jornada.preparar().then(() => { pronta = true; ant = performance.now(); });
   R.setAnimationLoop((t) => {
