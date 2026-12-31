@@ -13,6 +13,7 @@ import { criarRetratos } from './retratos.js';
 import { criarPalcos } from './secoes.js';
 import { criarAnatomia } from './anatomia.js';
 import { situacao } from './horario.js';
+import { criarConvite } from './convite.js';
 gsap.registerPlugin(ScrollTrigger);
 
 const raiz = document.documentElement, sec = $('#jornada'), pontos = $$('#pontos button'); let lenis = null, linha = null;
@@ -38,15 +39,14 @@ function montarRolagem() {
   const quadro = $('.retratos'), fotos = $$('.retratos a'); gsap.set([quadro, fotos], { clearProps: 'opacity,transform' }); linha.set('#bichos', { autoAlpha: 1 }, 8.15).fromTo(quadro, { opacity: 0 }, { opacity: 1, duration: 0.5 }, 8.15); const anda = calmo.matches ? 0 : 1;
   // cão, gato, cavalo e boi: cada um chega do seu lado e, até o fim, quem está atrás sobe devagar
   fotos.forEach((f, k) => { const t = 8.27 + [0.24, 0.3, 0, 0.12][k]; linha.fromTo(f, { opacity: 0, x: [-50, -30, 0, 60][k] * anda * (cel() && k < 2 ? -1 : 1), y: [30, 40, 56, 34][k] * anda, scale: 1 + 0.06 * anda }, { opacity: 1, x: 0, y: [0, 4, 14, 20][k] * anda, scale: 1, duration: 0.5, ease: 'power2.out' }, t).to(f, { y: 0, duration: FIM - t - 0.5 }, t + 0.5); });
-  // o começo da próxima seção aparece embaixo das fotos, para ninguém achar que o site acabou
-  const aba = $('#continua'); gsap.set(aba, { clearProps: 'transform' }); linha.fromTo(aba, { yPercent: 105 }, { yPercent: 0, duration: 0.4, ease: 'power3.out' }, 8.4);
   ScrollTrigger.refresh();
 }
-let ativo = -1; const tituloDentro = $('#anatomia h2');
-function acompanhar() {
+let ativo = -1, convite = null;
+function acompanhar(t) {
   S.pos = linha ? linha.time() : 0; let i = PARADAS.length - 1; while (i > 0 && S.pos < (CAPS[i][0] ?? 0) - 0.15) i--;
   if (i !== ativo) { ativo = i; pontos.forEach((b, k) => (k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'))); }
-  const fim = sec.getBoundingClientRect().bottom, fora = fim < innerHeight - 30; raiz.classList.toggle('fora', fora); raiz.classList.toggle('titulo-dentro', fora && tituloDentro.getBoundingClientRect().top < innerHeight - 40); raiz.classList.toggle('retratando', S.bicho > 0.3); raiz.classList.toggle('noite', S.iris > 0.62 && !fora);
+  const fim = sec.getBoundingClientRect().bottom, fora = fim < innerHeight - 30; raiz.classList.toggle('fora', fora); raiz.classList.toggle('retratando', S.bicho > 0.3); raiz.classList.toggle('noite', S.iris > 0.62 && !fora);
+  convite(S.pos >= 8.8 && !fora, t); // convite embaixo das fotos, para ninguém achar que o site acabou
 }
 
 /* ---------- desempenho: começa leve em aparelhos simples e reduz em etapas se os quadros caírem ---------- */
@@ -70,12 +70,12 @@ async function partida() {
   const R = criarRenderizador(), jornada = criarJornada({ estado, aoArea: (id) => escolherArea(id) }), retratos = criarRetratos(), palcos = criarPalcos(), anatomia = criarAnatomia({ aoArea: (id) => verExames(id) }), vigia = criarVigia(jornada), tela = R.domElement; R.setScissorTest(true);
   ligar.trocar = jornada.trocar;
   const formato = () => (cel() ? (innerHeight > 520 ? 'em pé' : 'deitado') : 'computador');
-  montarRolagem(); let m = formato(); addEventListener('resize', () => { if (formato() !== m) { m = formato(); montarRolagem(); } });
+  convite = criarConvite($('#continua')); montarRolagem(); let m = formato(); addEventListener('resize', () => { if (formato() !== m) { m = formato(); montarRolagem(); } });
   if (!calmo.matches) { lenis = new Lenis({ lerp: 0.1 }); lenis.on('scroll', ScrollTrigger.update); }
   let W = 0, H = 0, dpr = 0, ant = performance.now(), quadros = 0, ativo = 0, falta = -1, pronta = false; jornada.preparar().then(() => { pronta = true; ant = performance.now(); });
   const buscarMalhas = (vezes = 4) => carregarMalhas().then(() => { falta = 99; }).catch((e) => { console.warn(e.message); if (vezes > 1) setTimeout(buscarMalhas, 5000, vezes - 1); });
   R.setAnimationLoop((t) => {
-    const dt = Math.min(0.05, Math.max(0, (t - ant) / 1000)); ant = t; lenis?.raf(t); acompanhar(); if (!pronta) return; if (++quadros > 90) vigia.medir(dt);
+    const dt = Math.min(0.05, Math.max(0, (t - ant) / 1000)); ant = t; lenis?.raf(t); acompanhar(t); if (!pronta) return; if (++quadros > 90) vigia.medir(dt);
     const w = tela.clientWidth, h = tela.clientHeight, q = Math.min(devicePixelRatio || 1, vigia.corte); if (w !== W || h !== H || q !== dpr) { W = w; H = h; dpr = q; R.setPixelRatio(q); R.setSize(w, h, false); }
     ativo = suave(ativo, t - mouse.quando < 900 ? 1 : 0, t - mouse.quando < 900 ? 6 : 1.3, dt); mouse.x = suave(mouse.x, (mouse.tx ?? 0) * ativo, 3.4, dt); mouse.y = suave(mouse.y, (mouse.ty ?? 0) * ativo, 3.4, dt); // cursor parado: tudo volta ao repouso
     if (G.pintou) { G.pintou = false; R.setViewport(0, 0, W, H); R.setScissor(0, 0, W, H); R.clear(); } // sem cena na tela, a tela transparente já está limpa: não gasta bateria

@@ -131,10 +131,8 @@ header>nav{display:flex;margin-inline:-6px}nav a{display:flex;align-items:center
 /* aviso sem fundo sobre o pé das fotos, que somem no preto */
 .com3d #continua{position:absolute;z-index:4;inset:auto 0 0;height:var(--aba);display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;gap:2px 8px;color:rgb(255 255 255/.78);font-weight:500;font-size:14px;text-decoration:none}#continua strong{flex-basis:100%;text-align:center;font:500 clamp(20px,1.6vw,24px)/1.2 var(--t);color:rgb(255 255 255/.94)}
 @media(min-width:861px) and (min-height:521px) and (max-height:680px){.com3d #bichos{--aba:60px}#continua strong{flex-basis:auto}}
-/* quando o título de verdade da anatomia aparece, o da faixa some para não repetir */
-#continua{pointer-events:none}#continua>*{pointer-events:auto;transition:opacity .25s}.titulo-dentro #continua:not(:focus-visible)>*{opacity:0}#continua svg{animation:desce 1.8s var(--vai) infinite}#continua:focus-visible{outline-offset:-8px;border-radius:12px}
-@keyframes desce{0%,30%,100%{transform:translateY(-3px)}65%{transform:translateY(5px)}}
-@media(prefers-reduced-motion:reduce){#continua svg{animation:none}#continua>*{transition:none}}
+/* entrada, respiro e saída estão em src/convite.js; aqui, só o estado inicial */
+#continua{pointer-events:none}#continua>*{opacity:0}#continua.vista>*{pointer-events:auto}#continua:focus-visible{outline-offset:-8px;border-radius:12px}
 @media(hover:hover) and (pointer:fine){#continua:hover span{text-decoration:underline;text-underline-offset:.2em}}.retratando #pega{pointer-events:none}
 .com3d .retratos{--u:min((100svh - var(--aba))/100,.625vw);position:absolute;inset:0;display:block;max-width:none;background:#000;overflow:hidden}
 .com3d .retratos a{position:absolute;bottom:var(--aba);width:calc(var(--l)*var(--u));height:calc(var(--h)*.88*var(--u));mix-blend-mode:lighten}

@@ -7,7 +7,7 @@ Object.assign(globalThis, {
   window: globalThis, innerWidth: 390, innerHeight: 800, addEventListener() {}, matchMedia: () => ({ matches: false, addEventListener() {} }),
   document: { documentElement: { classList: { contains: () => true } }, querySelector: () => null, querySelectorAll: () => [], createElement: () => ({ remove() { this.fora = true; } }), head: { append: (s) => scripts.push(s) } },
 });
-const { gesto } = await import('./src/base.js'), { carregarMalhas } = await import('./src/celulas.js');
+const { gesto } = await import('./src/base.js'), { carregarMalhas } = await import('./src/celulas.js'), { criarAtencao } = await import('./src/atencao.js');
 
 function palco() {
   const ouvintes = {}, giros = [], fins = [];
@@ -25,3 +25,11 @@ test('células: depois de uma falha de rede, pede o arquivo de novo', async () =
   const a = carregarMalhas(); scripts[0].onerror(); await assert.rejects(a);
   const b = carregarMalhas(); assert.equal(scripts.length, 2); scripts[1].onload(); await b; assert.ok(scripts[0].fora);
 });
+test('convite: entra ao chegar, some ao seguir descendo e volta só depois de uma parada longa', () => {
+  const a = criarAtencao(), q = (y, t, zona = true) => a({ zona, y, t });
+  assert.equal(q(0, 0, false), false); assert.equal(q(100, 16), true); assert.equal(q(300, 32), true); // ainda chegando: continua à vista
+  assert.equal(q(300, 400), true); assert.equal(q(310, 416), true); assert.equal(q(330, 432), false); // leu e seguiu
+  assert.equal(q(330, 1500), false); assert.equal(q(330, 2100), true); // parou de novo
+  assert.equal(q(900, 2116, false), false); assert.equal(q(880, 2132), true); // saiu da tela e voltou
+});
+test('convite: rolar para cima não o dispensa', () => { const a = criarAtencao(); a({ zona: true, y: 500, t: 0 }); a({ zona: true, y: 500, t: 400 }); assert.equal(a({ zona: true, y: 300, t: 416 }), true); });
