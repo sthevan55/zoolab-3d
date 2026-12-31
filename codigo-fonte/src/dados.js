@@ -3,7 +3,7 @@
 // liquido: [células, faixa clara, parte líquida] em fração da altura do tubo, com as três cores.
 const SANGUE = 0xa3122a, ESCURO = 0x7d0d20, SORO = 0xf4c95d, PLASMA = 0xf2bf45, FAIXA = 0xf6ead8;
 // Etapa depois da ficha: a maioria das áreas vai à centrífuga. rotulos: os três balões, de cima para baixo.
-export const ETAPA = { ponto: 'Centrífuga', titulo: 'Girar separa o sangue', texto: 'Na centrífuga, as células pesadas descem e a parte líquida sobe. Role a página para girar.', rotulos: [['Plasma', 'a parte líquida'], ['Células de defesa', 'e plaquetas'], ['Hemácias', 'levam oxigênio']] };
+export const ETAPA = { ponto: 'Centrífuga', titulo: 'Girar separa o sangue', texto: 'Na centrífuga, as células pesadas descem e a parte líquida sobe.', rolar: 'Role a página para girar.', rotulos: [['Plasma', 'a parte líquida'], ['Células de defesa', 'e plaquetas'], ['Hemácias', 'levam oxigênio']] };
 // Cores da marca, usadas enquanto ninguém escolheu uma área
 export const MARCA = { cor: '#0b6e75', claro: '#ffe2a3', escuro: '#07474c', fundo: '#fdf8f1' };
 export const AREAS = [
@@ -21,7 +21,7 @@ export const AREAS = [
     liquido: [[0.36, 0, 0.34], [0x8e1530, 0x8e1530, 0x8e1530]], curto: 'O material genético do agente, direto na amostra.', dica: 'DNA do agente', texto: 'Busca o material genético do agente na amostra. Pode encontrar a infecção mesmo quando há poucos parasitas.', itens: ['PCR leishmaniose', 'PCR hemoparasitas'] },
   { id: 'citologia', nome: 'Citologia', titulo: ['A resposta', 'na lâmina'], amostra: 'Células em lâmina', cor: '#ee7326', claro: '#ffc397', escuro: '#9c3f08', fundo: '#fff3ea', lamina: true,
     liquido: [[0.4, 0, 0.36], [SANGUE, SANGUE, SANGUE]], curto: 'Células de nódulos, líquidos e órgãos, vistas de perto.', dica: 'Células na lâmina', texto: 'Analisa células colhidas de nódulos, líquidos e órgãos, já espalhadas em uma lâmina.', itens: ['Nódulos e massas', 'Líquidos cavitários', 'Pele e ouvido'], campo: 'leishmaniose',
-    etapa: { ponto: 'Lâmina no microscópio', titulo: 'A lâmina vai ao microscópio', texto: 'A luz atravessa o vidro e a lente aumenta as células. Role a página para aproximar.', rotulos: [['Lente', 'aumenta a imagem'], ['Lâmina', 'leva as células'], ['Luz', 'ilumina por baixo']] } },
+    etapa: { ponto: 'Lâmina no microscópio', titulo: 'A lâmina vai ao microscópio', texto: 'A luz atravessa o vidro e a lente aumenta as células.', rolar: 'Role a página para aproximar.', rotulos: [['Lente', 'aumenta a imagem'], ['Lâmina', 'leva as células'], ['Luz', 'ilumina por baixo']] } },
 ];
 export const CAMPOS = {
   saudavel: { cel: 'neutrofilo', nome: 'Sangue sem alterações', texto: 'As hemácias têm o centro mais claro e tamanho parecido. Em destaque está um neutrófilo, célula de defesa com o núcleo dividido em lóbulos.' },

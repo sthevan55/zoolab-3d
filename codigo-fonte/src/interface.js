@@ -27,8 +27,8 @@ function montarListas() {
 function textos(a) {
   const t = $$('#titulo .l > span'); t[0].textContent = a.titulo[0]; t[1].firstChild.textContent = a.titulo[1];
   $('#area-atual').textContent = nomeDe(a); $('#ir-area').firstChild.textContent = `Conhecer ${a.nome.toLowerCase()}`; $$('.area-texto').forEach((e) => { e.textContent = a.texto; }); $$('.area-nome').forEach((e) => { e.textContent = nomeDe(a).replace(' e ', ' e\u00a0'); });
-  $('#ficha').innerHTML = `<div><dt>Amostra</dt><dd>${a.amostra}</dd></div><div><dt>Exemplos</dt>${a.itens.map((i) => `<dd>${i}</dd>`).join('')}</div>`; $('#pedir-topo').lastElementChild.textContent = a.nome;
-  const e = a.etapa ?? ETAPA; $('#separa h2').firstChild.textContent = e.titulo; $('#separa p').textContent = e.texto; $('#pontos [data-cap="4"]').setAttribute('aria-label', e.ponto); $$('.camada').forEach((c, i) => { c.firstElementChild.textContent = e.rotulos[i][0]; c.lastChild.textContent = ' ' + e.rotulos[i][1]; });
+  $('#ficha').innerHTML = `<div><dt>Amostra</dt><dd>${a.amostra}</dd></div><div><dt>Exemplos</dt>${a.itens.map((i) => `<dd>${i}</dd>`).join('')}</div>`;
+  const e = a.etapa ?? ETAPA; $('#separa h2').firstChild.textContent = e.titulo; $('#separa p').innerHTML = `${e.texto}<span class="c3d"> ${e.rolar}</span>`; $('#pontos [data-cap="4"]').setAttribute('aria-label', e.ponto); $$('.camada').forEach((c, i) => { c.firstElementChild.textContent = e.rotulos[i][0]; c.lastChild.textContent = ' ' + e.rotulos[i][1]; });
 }
 let troca = null, apaga = [];
 // o esmaecer usa element.animate, por cima do estilo: mexer na opacidade com o GSAP quebraria as entradas ligadas à rolagem
@@ -50,7 +50,7 @@ function mostrarArea(id, mudou) {
 function escolherCampo(id) { estado.campo = id; marcar('#lista-campos button', id); $('#campo-nome').textContent = CAMPOS[id].nome; $('#campo-texto').textContent = CAMPOS[id].texto; }
 function atualizarPedido() {
   const p = estado.pedido, a = pega(p.area), quem = { vet: 'Sou médico(a) veterinário(a)', tutor: 'Sou tutor(a)' }[p.quem], animal = { cao: 'um cão', gato: 'um gato', cavalo: 'um cavalo', boi: 'um bovino', outro: 'outro animal' }[p.animal];
-  const t = `Olá, ZooLab! ${quem} e preciso de exame para ${animal}. ${a ? `Área: ${nomeDe(a).toLowerCase()}. ` : 'Ainda não sei qual exame pedir. '}Pode me orientar sobre preparo, coleta e valores?`; $('#previa').textContent = t; $('#area-resumo').innerHTML = a ? `<b>${nomeDe(a)}:</b> ${a.itens.map((x, i) => (i && /^.[a-zà-ú]/.test(x) ? x[0].toLowerCase() + x.slice(1) : x)).join(', ')}. <button type="button" class="ligacao" value="${a.id}">Ver exames</button>` : 'Tudo bem não saber. O laboratório indica o exame pelo WhatsApp.'; $('#pedido-zap').href = zap(t); $('#contato').dataset.animal = p.animal;
+  const t = `Olá, ZooLab! ${quem} e preciso de exame para ${animal}. ${a ? `Área: ${nomeDe(a).toLowerCase()}. ` : 'Ainda não sei qual exame pedir. '}Pode me orientar sobre preparo, coleta e valores?`; $('#previa').textContent = t; $('#area-resumo').innerHTML = a ? `<b>${nomeDe(a)}:</b> ${a.itens.map((x, i) => (i && /^.[a-zà-ú]/.test(x) ? x[0].toLowerCase() + x.slice(1) : x)).join(', ')}. <button type="button" class="ligacao" value="${a.id}">Ver exames</button>` : 'Tudo bem não saber. O laboratório indica o exame pelo WhatsApp.'; $('#pedido-zap').href = zap(t); $('#pedir-topo').lastElementChild.textContent = a ? a.nome : 'exame'; $('#contato').dataset.animal = p.animal;
 }
 
 const menu = () => $('#menu-areas'), abre = () => $('#abre-menu');
@@ -65,7 +65,7 @@ export function iniciarInterface() {
   montarListas(); textos(pega(estado.area)); mostrarArea(estado.area); ligarMenu();
   for (const [k, v] of new FormData($('#form-pedido'))) estado.pedido[k] = v; if (estado.marca) atualizarPedido(); else pedirArea(estado.area); escolherCampo(pega(estado.area).campo ?? 'saudavel');
   const ouvir = (sel, f) => $(sel).addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) f(b.value); });
-  ouvir('#escala', (v) => escolherArea(v)); ouvir('#nomes-fila', (v) => escolherArea(v)); ouvir('#menu-areas', (v) => { escolherArea(v); abre().focus(); }); ligarCartoes(); ouvir('#area-resumo', verExames); ouvir('#lista-campos', escolherCampo); $('#pedir-topo').addEventListener('click', () => escolherArea(estado.area));
+  ouvir('#escala', (v) => escolherArea(v)); ouvir('#nomes-fila', (v) => escolherArea(v)); ouvir('#menu-areas', (v) => { escolherArea(v); abre().focus(); }); ligarCartoes(); ouvir('#area-resumo', verExames); ouvir('#lista-campos', escolherCampo);
   const form = $('#form-pedido'); $$('.retratos a').forEach((l) => l.addEventListener('click', () => { const r = $(`[name=animal][value=${l.dataset.animal}]`); r.checked = true; estado.pedido.animal = r.value; atualizarPedido(); })); form.addEventListener('change', (e) => { const { name, value } = e.target; if (name === 'area') { if (value) escolherArea(value); else try { history.replaceState(null, '', location.pathname + location.hash); } catch { /* arquivo local */ } } estado.pedido[name] = value; atualizarPedido(); }); form.addEventListener('submit', (e) => e.preventDefault()); $('#copiar').addEventListener('click', copiarEndereco);
 }
 /* ---------- cards de exames: um painel só, que abre logo abaixo da linha do card escolhido ---------- */

@@ -177,6 +177,7 @@ header>nav{display:flex;margin-inline:-6px}nav a{display:flex;align-items:center
 #detalhe .dentro{display:grid;grid-template-columns:1.25fr 1fr auto;gap:20px clamp(24px,4vw,64px);align-items:center;margin-top:9px;padding:clamp(20px,2.2vw,32px);border-radius:22px;background:color-mix(in srgb,var(--l) 48%,var(--f));position:relative}#detalhe .dentro::before{content:"";position:absolute;top:-8px;left:calc(var(--x) - 10px);width:20px;height:20px;border-radius:4px;background:inherit;rotate:45deg}
 #detalhe .dentro>div{display:grid;gap:8px;position:relative}#detalhe h3{font-size:clamp(24px,2.2vw,34px)}#detalhe h4{margin:0;font:650 15px/1.3 var(--s)}#detalhe ul{display:grid;gap:4px;font:500 clamp(20px,1.7vw,25px)/1.2 var(--t);letter-spacing:-.01em}#detalhe .acoes{justify-items:stretch;text-align:center}#detalhe .botao{min-height:48px;padding:10px 24px;font-size:16px}#detalhe .ligacao{padding:6px 0;font-size:16px}
 @media(hover:hover) and (pointer:fine){.cartao:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgb(21 25 28/.06),0 20px 36px -16px rgb(21 25 28/.32)}.cartao:hover img{transform:scale(1.055)}.cartao.aberto:hover{box-shadow:0 0 0 2.5px var(--e),0 20px 36px -16px rgb(21 25 28/.32)}}
+.sem-js{display:grid;gap:24px;justify-items:start}.sem-js ul{display:flex;flex-wrap:wrap;gap:8px}.sem-js li{padding:10px 20px;border-radius:99px;background:rgb(21 25 28/.09);font-weight:600}
 
 /* ---------- seções com palco ---------- */
 .palco{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;height:min(80svh,700px)}.palco.clicavel{cursor:pointer}.palco.girando{cursor:grabbing}html:not(.com3d) .palco{display:none}
@@ -283,7 +284,8 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px 7vw;a
   .com3d #amostra .esq{width:38vw}
   .com3d .camada{--linha:30px;--borda:12px;padding-block:6px;font-size:0}.camada strong{font-size:16px}.com3d #bichos{--aba:48px}#continua strong{flex-basis:auto;font-size:18px}.com3d .retratos [data-animal=cavalo]{left:46vw}.com3d .retratos [data-animal=cao]{--h:40;--l:30;--d:-3}.com3d .retratos [data-animal=gato]{--h:34}.palco,#equipe .palco{height:86svh}#horario:nth-child(n){grid-template-columns:minmax(0,1fr);padding-top:12px}#horario .palco{height:calc(100svh - 84px)}#horario .texto{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:32px}#horario #local{order:0}
 }
-html:not(.com3d) header{position:static}html:not(.com3d) #abertura{padding-top:40px}
+html:not(.com3d) .c3d,.com3d .s3d{display:none}html:not(.com3d) .retratos a{align-content:start}
+html:not(.com3d) header{position:relative}html:not(.com3d) #abertura{padding-top:40px}
 @media(prefers-reduced-motion:reduce){:root,#cena,.botao,.botao svg,#escala::before,.cartao,.cartao img,#detalhe,#pedir-topo,#menu-areas{transition-duration:.01ms!important}}
 
 @media(min-width:861px) and (max-width:1180px){#pedido-areas{grid-template-columns:repeat(2,minmax(0,1fr))}#pedido-areas span{min-height:54px}#detalhe .dentro{grid-template-columns:1.2fr 1fr}#detalhe .acoes{grid-column:1/-1;grid-auto-flow:column;justify-content:start;align-items:center}}

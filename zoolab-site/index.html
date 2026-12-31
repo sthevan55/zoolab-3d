@@ -9,6 +9,7 @@
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
+<noscript><style>.troca,.seletor,#ir-area,#pedir-topo span,#fila,#amostra,#microscopio,#lista-exames,#exames>.nota,#form-pedido fieldset,#area-resumo,#previa,.agora,.com-js,#copiar{display:none!important}#pedir-topo{margin-left:auto}</style></noscript>
 <script>try{if(document.createElement('canvas').getContext('webgl2'))document.documentElement.classList.add('com3d')}catch(e){}try{new DecompressionStream('deflate-raw')}catch(e){document.documentElement.classList.add('sem-modelo')}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"ZooLab Laboratório Veterinário","telephone":"+55-67-99141-6405","email":"zoolab@terra.com.br","address":{"@type":"PostalAddress","streetAddress":"Rua Capitão Bernardo Antônio Leite, 436, Jardim Primaveril","addressLocality":"Três Lagoas","addressRegion":"MS","postalCode":"79603-060","addressCountry":"BR"},"openingHours":["Mo-Fr 08:00-11:00","Mo-Fr 13:00-17:00"],"sameAs":["https://www.instagram.com/zoolab.laboratorio_/","https://www.facebook.com/p/Zoo-Lab-Laborat%C3%B3rio-Veterin%C3%A1rio-100026536879942/"]}
@@ -26,7 +27,7 @@
     <div id="menu-areas" data-lenis-prevent hidden></div>
   </div>
   <nav aria-label="Principal"><a href="#anatomia">Anatomia</a><a href="#exames">Exames</a><a href="#equipe">Equipe</a><a href="#horario">Horário e endereço</a></nav>
-  <a id="pedir-topo" class="botao" href="#contato">Pedir <span>Hematologia</span></a>
+  <a id="pedir-topo" class="botao" href="#contato">Pedir <span>exame</span></a>
 </header>
 
 <main>
@@ -46,11 +47,11 @@
     <div class="cap" id="laboratorio">
       <h2 id="nome" aria-label="Zoo-Lab">ZOO<span>-</span>LAB</h2>
       <p class="frase sobe">Da amostra à resposta<b>.</b></p>
-      <div class="descricao sobe"><p>O ZooLab é um laboratório veterinário de Três Lagoas. Analisa amostras em sete áreas e ajuda o médico veterinário a entender o que o animal está sentindo.</p><p>Role a página e acompanhe um tubo pelo caminho.</p></div>
+      <div class="descricao sobe"><p>O ZooLab é um laboratório veterinário de Três Lagoas. Analisa amostras em sete áreas e ajuda o médico veterinário a entender o que o animal está sentindo.</p><p class="c3d">Role a página e acompanhe um tubo pelo caminho.</p></div>
     </div>
 
     <div class="cap" id="fila">
-      <h2 class="sobe">Sete áreas. Escolha um tubo<b>.</b></h2>
+      <h2 class="sobe">Sete áreas. Escolha <span class="c3d">um tubo</span><span class="s3d">uma área</span><b>.</b></h2>
       <p class="area-texto sobe" aria-live="polite"></p>
       <div id="nomes-fila" class="sobe" role="group" aria-label="Escolher área"></div>
     </div>
@@ -61,7 +62,7 @@
     </div>
 
     <div class="cap" id="separa">
-      <div class="esq"><h2 class="sobe">Girar separa o sangue<b>.</b></h2><p class="sobe">Na centrífuga, as células pesadas descem e a parte líquida sobe. Role a página para girar.</p></div>
+      <div class="esq"><h2 class="sobe">Girar separa o sangue<b>.</b></h2><p class="sobe">Na centrífuga, as células pesadas descem e a parte líquida sobe.<span class="c3d"> Role a página para girar.</span></p></div>
     </div>
     <p class="camada"><strong>Plasma</strong> a parte líquida</p>
     <p class="camada"><strong>Células de defesa</strong> e plaquetas</p>
@@ -113,6 +114,7 @@
 <section id="exames">
   <h2>Exames por área<b>.</b></h2>
   <ul id="lista-exames"></ul>
+  <noscript><div class="sem-js"><ul><li>Bioquímica</li><li>Hematologia</li><li>Hemostasia</li><li>Sorologia</li><li>Hormônios e imunologia</li><li>Biologia molecular</li><li>Citologia</li></ul><a class="botao" href="https://wa.me/5567991416405" target="_blank" rel="noopener">Falar no WhatsApp</a></div></noscript>
   <p class="nota">Os cards mostram exemplos, com imagens ilustrativas. Preparo, prazo e valores são informados pelo laboratório.</p>
 </section>
 
@@ -159,13 +161,13 @@
       <h2>Segunda a sexta, manhã e tarde<b>.</b></h2>
       <dl class="horas"><div><dt>Manhã</dt><dd>8h às 11h</dd></div><div><dt>Tarde</dt><dd>13h às 17h</dd></div></dl>
       <p class="agora"><strong id="situacao"></strong> <span id="proxima"></span></p>
-      <p class="nota">Agora são <span id="hora"></span> em Três Lagoas. Em feriados, confirme pelo WhatsApp.</p>
+      <p class="nota"><span class="com-js">Agora são <span id="hora"></span> em Três Lagoas. </span>Em feriados, confirme pelo WhatsApp.</p>
     </div>
     <div class="bloco" id="local">
       <h2>Estamos no Jardim Primaveril<b>.</b></h2>
       <address id="endereco">Rua Capitão Bernardo Antônio Leite,&nbsp;436<br>Jardim Primaveril, Três Lagoas, MS<br>CEP 79603-060</address>
       <p class="acoes"><a class="botao" href="https://www.google.com/maps/search/?api=1&amp;query=Zoo-Lab%20Rua%20Capit%C3%A3o%20Bernardo%20Ant%C3%B4nio%20Leite%20436%20Tr%C3%AAs%20Lagoas%20MS" target="_blank" rel="noopener">Ver no mapa</a><button id="copiar" class="botao claro" type="button">Copiar endereço</button></p>
-      <p class="nota">A placa em 3D é uma ilustração. Use o mapa para chegar.</p>
+      <p class="nota"><span class="c3d">A placa em 3D é uma ilustração. </span>Use o mapa para chegar.</p>
     </div>
   </div>
 </section>
