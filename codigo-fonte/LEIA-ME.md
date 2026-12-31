@@ -56,7 +56,7 @@ Com Node instalado, dentro desta pasta:
 - Para devolver um osso: tire o nome dele da lista `FORA` em `anatomia.mjs`, rode `npm run anatomia`, corrija os textos do cão em `src/anatomia-dados.js` (`nota`, `ossos`, `nomes`, `sobre`), atualize `CREDITOS.txt` e rode `npm run build`.
 - Músculos do cão, do cavalo e do boi: não havia modelo realista com licença adequada.
 - Encéfalo do cão e do boi, traqueia, esôfago e tireoide do cavalo e do boi: eram esquemáticos ou não encaixavam no esqueleto.
-- Alguns órgãos restantes foram modelados pelo Vet Atlas, e não escaneados. Alguns ossos do carpo do boi vêm de um alce. Um médico veterinário deve revisar a anatomia e os textos antes da publicação.
+- Alguns órgãos restantes foram modelados pelo Vet Atlas, e não escaneados. Todos os ossos do carpo do boi vêm de um uapiti (*Cervus canadensis*), porque o esqueleto escaneado não tinha essa parte. Um médico veterinário deve revisar a anatomia e os textos antes da publicação.
 
 ## Licenças
 
