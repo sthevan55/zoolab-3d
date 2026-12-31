@@ -1,8 +1,13 @@
 @font-face{font-family:"Newsreader Variable";src:url(fonts/newsreader.woff2) format("woff2");font-weight:400 650;font-display:swap}
 @font-face{font-family:"Instrument Sans Variable";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+/* só na capa (#laboratorio). Um arquivo por família, do Google Fonts, com os dois pesos */
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond.woff2) format("woff2");font-weight:500 600;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:400 500;font-display:swap}
 /* fontes do sistema com as medidas ajustadas: a página não pula quando as definitivas chegam */
 @font-face{font-family:"Reserva Titulo";src:local("Georgia");size-adjust:103%;ascent-override:72%;descent-override:26%;line-gap-override:0%}
 @font-face{font-family:"Reserva Texto";src:local("Arial");size-adjust:100.4%;ascent-override:96.6%;descent-override:24.9%;line-gap-override:0%}
+@font-face{font-family:"Reserva Capa Titulo";src:local("Georgia");size-adjust:96.5%;ascent-override:95.8%;descent-override:29.7%;line-gap-override:0%}
+@font-face{font-family:"Reserva Capa Texto";src:local("Arial");size-adjust:103.6%;ascent-override:100.2%;descent-override:21.4%;line-gap-override:0%}
 @property --cor{syntax:"<color>";inherits:true;initial-value:#0b6e75}
 @property --corescura{syntax:"<color>";inherits:true;initial-value:#07474c}
 @property --tinte{syntax:"<color>";inherits:true;initial-value:#fdf8f1}
@@ -11,7 +16,7 @@
 /* ---------- base ---------- */
 :root{
   color-scheme:light;--tinta:#15191c;--creme:#fdf8f1;--lima:#ffc83d;--verde:#0b6e75;--m:max(5.6vw,20px);
-  /* --t: títulos; --s: interface e leitura. Só estas duas famílias no site inteiro */
+  /* --t: títulos; --s: interface e leitura. A capa (#laboratorio) tem as duas dela */
   --t:"Newsreader Variable","Reserva Titulo",Georgia,serif;--s:"Instrument Sans Variable","Reserva Texto",system-ui,sans-serif;
   --sai:cubic-bezier(.23,1,.32,1);--vai:cubic-bezier(.77,0,.175,1);
   transition:--cor .8s,--corescura .8s,--tinte .8s,--clara .8s;accent-color:var(--tinta);scrollbar-color:var(--tinta) var(--creme);
@@ -99,11 +104,11 @@ header>nav{display:flex;margin-inline:-6px}nav a{display:flex;align-items:center
 .com3d .cap :is(a,button){pointer-events:auto}
 .com3d #abertura{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:26px;padding-bottom:70px}
 /* a logo oficial (logo.svg) e os textos ficam de um lado; #lugar-tubo reserva o outro para o tubo 3D, que a cena encaixa ali dentro */
-#laboratorio{max-width:none}#logo{width:clamp(240px,min(35vw,54vh),560px)}#logo img{display:block;width:100%;height:auto}
+#laboratorio{--t:"Cormorant Garamond","Reserva Capa Titulo",Georgia,serif;--s:"Plus Jakarta Sans","Reserva Capa Texto",system-ui,sans-serif;max-width:none;font-family:var(--s)}#logo{width:clamp(240px,min(35vw,54vh),560px)}#logo img{display:block;width:100%;height:auto}
 html:not(.com3d) #lugar-tubo{display:none}
-.frase{font:500 clamp(24px,min(2.7vw,4.600vh),44px)/1.15 var(--t);letter-spacing:.03em;text-transform:uppercase}.frase b{color:var(--cor);font-weight:inherit;letter-spacing:0;margin-left:-.02em}
-.descricao{display:grid;gap:12px;max-width:46ch;font-size:18px;line-height:1.55}
-.com3d #laboratorio{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(14px,2.600vh,26px);padding-block:96px 44px}.com3d #laboratorio .frase{margin-top:clamp(4px,1.800vh,20px)}
+.frase{font:500 clamp(1.65rem,2.2vw,2.15rem)/1.2 var(--t);letter-spacing:.06em;color:#121826;text-transform:uppercase;text-wrap:balance}.frase b{color:var(--cor);font-weight:inherit;letter-spacing:0;margin-left:-.02em}
+.descricao{display:grid;gap:clamp(18px,3.100vh,28px);max-width:46ch;font-size:1rem;line-height:1.65;color:#3f4652}.descricao p{text-wrap:balance}.descricao p+p{font-size:.8125rem;letter-spacing:.02em;color:#5b6270}
+.com3d #laboratorio{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(12px,2.200vh,20px);padding-block:96px 44px}.com3d #laboratorio .frase{margin-top:clamp(6px,2.400vh,24px)}
 .com3d .descricao{max-width:min(46ch,50vw)}.com3d #lugar-tubo{position:absolute;left:58vw;right:calc(var(--m) + 34px);top:104px;bottom:64px}
 .com3d #fila{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.7fr);gap:6vw;align-items:start;justify-content:space-between}#fila h2{font-size:clamp(33px,min(3.9vw,7.500vh),66px)}.com3d #fila>p{font-size:18px;padding:4px 34px 0 0}
 .com3d #nomes-fila{position:absolute;inset:0;display:block;pointer-events:none}.com3d #nomes-fila button{position:absolute;left:0;top:0;padding-inline:14px}
@@ -239,7 +244,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px 7vw;a
   .com3d #abertura{justify-content:flex-start;gap:12px;padding-bottom:22px}#abertura .seletor p{display:none}
   .baixo{margin-top:auto;font-size:16px;gap:12px;max-width:none}.baixo .acoes{width:auto;flex-wrap:nowrap;gap:16px}#ir-area{flex:1;padding-inline:12px;font-size:16px;white-space:nowrap}#ir-area svg{display:none}.simples{font-size:16px;white-space:nowrap}
   /* em pé: logo, textos e, no espaço que sobra embaixo, o tubo */
-  .com3d #laboratorio{justify-content:flex-start;gap:12px;padding-block:88px 24px}#logo{width:clamp(190px,min(70vw,32vh),420px)}.com3d #laboratorio .frase{margin-top:6px}.frase{font-size:clamp(18px,min(5.800vw,4vh),32px)}.descricao{font-size:16px;line-height:1.5;gap:8px}.com3d .descricao{max-width:46ch;padding-right:24px}
+  .com3d #laboratorio{justify-content:flex-start;gap:12px;padding-block:88px 24px}#logo{width:clamp(190px,min(70vw,32vh),420px)}.com3d #laboratorio .frase{margin-top:clamp(4px,1.400vh,14px)}.frase{font-size:min(6.200vw,1.65rem)}.descricao{gap:clamp(10px,2.400vh,28px)}.descricao p+p{margin-right:-24px}.com3d .descricao{max-width:46ch;padding-right:24px}
   .com3d #lugar-tubo{position:static;flex:1;align-self:stretch}
   .com3d #fila{display:block}#fila h2{font-size:clamp(28px,min(8.500vw,5.500vh),50px)}.com3d #fila>p{display:none}.com3d #nomes-fila button{font-size:14px;padding:6px 10px;min-height:36px}
   .com3d .esq,.com3d :is(#microscopio,#separa,#bichos) .esq{left:var(--m);right:var(--m);inset-block:78px auto;margin:0;width:calc(100% - 2*var(--m));gap:12px;font-size:16px}
@@ -270,16 +275,18 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px 7vw;a
   .com3d .retratos [data-animal=cavalo]{--h:49;--l:27;--d:-3;left:var(--lado);bottom:calc(var(--aba) + 31*var(--u))}.com3d .retratos [data-animal=boi]{--h:36;--l:26;--d:-2.200;right:max(var(--lado),38px);bottom:calc(var(--aba) + 36*var(--u))}
   .com3d .retratos :is([data-animal=cavalo],[data-animal=boi]) span{bottom:calc(3.4*var(--u))}.com3d .retratos [data-animal=cavalo] img{bottom:-4px;mask-image:linear-gradient(0deg,transparent 4%,#000 40%)}.com3d .retratos [data-animal=boi] img{bottom:-4px;mask-image:linear-gradient(0deg,transparent,#000 34%),linear-gradient(270deg,transparent,#000 22%)}
 }
-@media(min-width:601px) and (max-width:860px) and (min-height:521px){.descricao{font-size:18px}#horario:nth-child(n){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);padding-block:30px}#horario .palco{height:min(100svh - 120px,72vw)}#horario #local{order:0}#horario .texto{gap:32px}.com3d .retratos{--texto:285px}}
+@media(min-width:601px) and (max-width:860px) and (min-height:521px){#horario:nth-child(n){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);padding-block:30px}#horario .palco{height:min(100svh - 120px,72vw)}#horario #local{order:0}#horario .texto{gap:32px}.com3d .retratos{--texto:285px}}
 @media(max-width:340px) and (min-height:521px){.com3d .retratos{--texto:246px}.com3d #nomes-fila button{font-size:11.5px;padding-inline:3px}.com3d #nomes-fila button[aria-pressed=true]{padding-inline:6px}}
 /* celular deitado */
+/* celular pequeno em pé: linhas mais juntas para o tubo não encolher */
+@media(max-width:860px) and (min-height:521px) and (max-height:700px){.com3d #laboratorio{gap:10px}.frase{font-size:min(5.600vw,1.65rem)}.descricao{line-height:1.5;gap:10px}.descricao p+p{line-height:1.4}}
 @media(max-height:520px){
   #menu-areas:not([hidden]){display:grid;width:max-content;grid-template-columns:auto auto;grid-auto-flow:column;grid-template-rows:repeat(7,auto);column-gap:8px}#menu-areas button{min-height:40px;padding-block:6px}#menu-areas nav{grid-column:2;grid-row:1/-1;margin:0;padding:0 0 0 8px;border-top:0;border-left:1px solid rgb(21 25 28/.14)}
   header{padding-block:20px 8px}header::before{inset:0}
   .com3d #bichos .esq p{max-width:330px}.retrato{height:86svh}.retrato img{object-fit:contain;object-position:50% 100%}
   .com3d .cap{padding-top:66px}.com3d #abertura{padding:68px var(--m) 18px;gap:10px;justify-content:space-between}#abertura .seletor p{display:none}h1{font-size:clamp(34px,12vh,50px)}h2,#fila h2,.area-nome{font-size:30px}.baixo{max-width:46vw;gap:10px;font-size:15px;margin-top:0}
   .com3d .esq,.com3d :is(#microscopio,#separa,#bichos) .esq{right:auto;width:44vw;inset-block:66px auto;margin:0}.com3d .pe{width:44vw;right:auto;bottom:12px;font-size:14px}.pe .nota{display:none}
-  .com3d #laboratorio{display:grid;grid-template-columns:min(30vw,62vh) minmax(0,34vw);gap:10px 4vw;align-content:center;align-items:center;justify-content:start;padding-block:66px 14px}#logo{width:100%}.com3d #laboratorio .frase{margin:0;grid-area:2/1;font-size:clamp(14px,2.300vw,20px);letter-spacing:.01em}.com3d .descricao{grid-area:1/2/3/3;padding:0;font-size:clamp(13.5px,1.900vw,16px);line-height:1.42}.com3d #lugar-tubo{position:absolute;left:76vw;right:44px;top:66px;bottom:14px}.com3d .dir{left:auto;width:34vw}#ficha{grid-template-columns:1fr}#ficha dd{font-size:18px}
+  .com3d #laboratorio{display:grid;grid-template-columns:min(30vw,62vh) minmax(0,34vw);gap:10px 4vw;align-content:center;align-items:center;justify-content:start;padding-block:66px 14px}#logo{width:100%}.com3d #laboratorio .frase{margin:0;grid-area:2/1;font-size:clamp(14px,2.300vw,20px)}.com3d .descricao{grid-area:1/2/3/3;gap:clamp(10px,4vh,20px);padding:0;font-size:clamp(14px,1.900vw,16px);line-height:1.5}.com3d #lugar-tubo{position:absolute;left:76vw;right:44px;top:66px;bottom:14px}.com3d .dir{left:auto;width:34vw}#ficha{grid-template-columns:1fr}#ficha dd{font-size:18px}
   .com3d #amostra .esq{width:38vw}
   .com3d .camada{--linha:30px;--borda:12px;padding-block:6px;font-size:0}.camada strong{font-size:16px}.com3d #bichos{--aba:48px}#continua strong{flex-basis:auto;font-size:18px}.com3d .retratos [data-animal=cavalo]{left:46vw}.com3d .retratos [data-animal=cao]{--h:40;--l:30;--d:-3}.com3d .retratos [data-animal=gato]{--h:34}.palco,#equipe .palco{height:86svh}#horario:nth-child(n){grid-template-columns:minmax(0,1fr);padding-top:12px}#horario .palco{height:calc(100svh - 84px)}#horario .texto{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:32px}#horario #local{order:0}
 }

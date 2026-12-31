@@ -66,7 +66,7 @@ function criarRenderizador() {
 }
 async function partida() {
   if (!com3d()) return;
-  try { await Promise.race([Promise.all(['700 60px "Instrument Sans Variable"', '450 60px "Newsreader Variable"'].map((f) => document.fonts.load(f))), new Promise((r) => setTimeout(r, 1500))]); } catch { /* segue com a fonte do sistema */ }
+  try { await Promise.race([Promise.all(['700 60px "Instrument Sans Variable"', '450 60px "Newsreader Variable"', '500 30px "Cormorant Garamond"', '400 16px "Plus Jakarta Sans"'].map((f) => document.fonts.load(f))), new Promise((r) => setTimeout(r, 1500))]); } catch { /* segue com a fonte do sistema */ }
   const R = criarRenderizador(), jornada = criarJornada({ estado, aoArea: (id) => escolherArea(id) }), retratos = criarRetratos(), palcos = criarPalcos(), anatomia = criarAnatomia({ aoArea: (id) => verExames(id) }), vigia = criarVigia(jornada), tela = R.domElement; R.setScissorTest(true);
   ligar.trocar = jornada.trocar;
   const formato = () => (cel() ? (innerHeight > 520 ? 'em pé' : 'deitado') : 'computador');

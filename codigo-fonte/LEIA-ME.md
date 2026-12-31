@@ -66,12 +66,14 @@ Com Node instalado, dentro desta pasta:
 
 ## Letras (tipografia)
 
-O site usa só duas famílias, em `../zoolab-site/fonts`:
+O site usa duas famílias, e a capa (`#laboratorio`) usa outras duas. Todas ficam em `../zoolab-site/fonts`:
 
 - **Newsreader** (`--t` no `estilo.css`): títulos, a frase e os números de destaque. Um arquivo com todos os pesos.
 - **Instrument Sans** (`--s`): menu, botões, textos e rótulos em 3D.
+- **Cormorant Garamond** (500 e 600): só o título da capa.
+- **Plus Jakarta Sans** (400 e 500): só os textos da capa. No `estilo.css`, `#laboratorio` troca `--t` e `--s` por estas duas.
 
-As duas têm licença livre (`fonts/OFL.txt`). `Reserva Titulo` e `Reserva Texto` são fontes do próprio computador com as medidas ajustadas, para a página não pular enquanto as definitivas carregam.
+Todas têm licença livre (`fonts/OFL.txt`). As fontes com nome `Reserva` são fontes do próprio computador com as medidas ajustadas, para a página não pular enquanto as definitivas carregam.
 
 ## Versões anteriores
 
