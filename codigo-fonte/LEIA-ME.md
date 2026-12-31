@@ -20,9 +20,10 @@ Ferramentas: Three.js 0.170, GSAP 3.12.5 (com ScrollTrigger), Lenis 1.1.20 e esb
 
 **Cenas 3D**
 - `src/roteiro.js`: o que acontece em cada ponto da rolagem. `src/jornada.js`: cena principal dos sete capítulos.
+- Primeira tela (`#laboratorio`): a logo oficial é `../zoolab-site/logo.svg`; para trocar a arte, troque só esse arquivo e mantenha a proporção de 472 por 270. `#lugar-tubo` é o espaço que o `estilo.css` reserva para o tubo em cada tamanho de tela: a cena encaixa o tubo ali dentro, então ele não encosta na logo. No `roteiro.js`, `marca` começa em 1, com o tubo já ali, e volta a 0 quando ele segue para a segunda tela (`#abertura`, "Cada célula conta.").
 - `src/anatomia.js`: seção de anatomia (espécies, camadas, zoom, seleção de peças).
 - `src/fila.js`: os sete tubos. `vaga` divide o espaço da tela e `entrada` diz como e em que ordem cada tubo chega, para nenhum atravessar outro. No `roteiro.js`, `vaga` leva o tubo principal ao lugar dele e `fila` traz os outros.
-- `#continua` (no `index.html` e no `estilo.css`): o aviso "Veja por dentro / Role para continuar", translúcido sobre o pé das fotos, que somem no preto por `mask-image`. A altura é `--aba`.
+- `#continua` (no `index.html` e no `estilo.css`): o aviso "Veja por dentro / Role para continuar", sem fundo, direto sobre o pé das fotos, que somem no preto por `mask-image`. A altura é `--aba`. A animação está em `src/convite.js`: entra ao chegar, some quando a pessoa segue descendo e volta se ela parar na mesma tela.
 - Citologia: em vez da centrífuga, a lâmina vai ao microscópio. O modelo é `microscopio` em `modelos.js`, o movimento é `desenharMicroscopio` em `jornada.js` e os textos são `etapa` em `dados.js`.
 - `src/microscopio.js`: células. `src/fundo.js`: fitas e lente. `src/retratos.js`: fotos dos animais. Cada foto em `../zoolab-site/fotos` tem uma versão `-p`, com 720 px de largura, usada na jornada em telas menores: ao trocar uma foto, troque as duas.
 - `src/secoes.js`: crachás e a cena do relógio com a placa do endereço. Os textos de horário e de endereço ficam na mesma seção, `#horario`.
@@ -55,7 +56,7 @@ Com Node instalado, dentro desta pasta:
 - Para devolver um osso: tire o nome dele da lista `FORA` em `anatomia.mjs`, rode `npm run anatomia`, corrija os textos do cão em `src/anatomia-dados.js` (`nota`, `ossos`, `nomes`, `sobre`), atualize `CREDITOS.txt` e rode `npm run build`.
 - Músculos do cão, do cavalo e do boi: não havia modelo realista com licença adequada.
 - Encéfalo do cão e do boi, traqueia, esôfago e tireoide do cavalo e do boi: eram esquemáticos ou não encaixavam no esqueleto.
-- Alguns órgãos restantes foram modelados pelo Vet Atlas, e não escaneados. Alguns ossos do carpo do boi vêm de um alce. Um médico veterinário deve revisar a anatomia e os textos antes da publicação.
+- Alguns órgãos restantes foram modelados pelo Vet Atlas, e não escaneados. Todos os ossos do carpo do boi vêm de um uapiti (*Cervus canadensis*), porque o esqueleto escaneado não tinha essa parte. Um médico veterinário deve revisar a anatomia e os textos antes da publicação.
 
 ## Licenças
 
@@ -67,12 +68,10 @@ Com Node instalado, dentro desta pasta:
 
 O site usa só duas famílias, em `../zoolab-site/fonts`:
 
-- **Newsreader** (`--t` no `estilo.css`): nome gigante, títulos, a frase e os números de destaque. Um arquivo com todos os pesos.
+- **Newsreader** (`--t` no `estilo.css`): títulos, a frase e os números de destaque. Um arquivo com todos os pesos.
 - **Instrument Sans** (`--s`): menu, botões, textos e rótulos em 3D.
 
 As duas têm licença livre (`fonts/OFL.txt`). `Reserva Titulo` e `Reserva Texto` são fontes do próprio computador com as medidas ajustadas, para a página não pular enquanto as definitivas carregam.
-
-O nome gigante é o texto `#nome` do `index.html`. Tamanho, peso, cor e espaço entre letras se mudam só no `estilo.css` (`#nome` e `--n`): a cena 3D lê esses valores e desenha o nome no mesmo lugar, para o tubo passar na frente.
 
 ## Versões anteriores
 

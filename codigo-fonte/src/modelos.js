@@ -189,21 +189,6 @@ export function placaRua() {
 }
 
 /** O nome do laboratório em letras enormes, atrás do tubo */
-/** O nome gigante. Tamanho, peso e espaço entre letras vêm do CSS (#nome): aqui ele só é redesenhado, letra por letra, no mesmo lugar, para o tubo poder passar na frente. */
-export function nomeGigante(el, quadro) {
-  const c = document.createElement('canvas'), x = c.getContext('2d'), t = new T.CanvasTexture(c); t.anisotropy = 8; t.colorSpace = T.SRGBColorSpace; let chave = ''; document.fonts.ready.then(() => { chave = ''; });
-  const o = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: t, blending: T.CustomBlending, blendSrcAlpha: T.ZeroFactor, blendDstAlpha: T.OneFactor, depthWrite: false, toneMapped: false }));
-  /** Caixa do desenho e das letras em pixels, a partir do canto do quadro */
-  o.medir = (w, h) => {
-    if (chave === w + 'x' + h) return o.caixa; chave = w + 'x' + h; const q = quadro.getBoundingClientRect(), r = el.getBoundingClientRect(), e = getComputedStyle(el), n = parseFloat(e.fontSize), L = r.left - q.left, Y = r.top - q.top, fonteNome = (k) => `${e.fontWeight} ${n * k}px ${e.fontFamily}`;
-    const k = Math.min(Math.min(devicePixelRatio || 1, 2) * 1.15, 3600 / r.width), borda = n * 0.06, larguraFolha = n * 1.02; x.font = fonteNome(1); const m = x.measureText('Z'), base = Y + (r.height + m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2, topo = base - n * 0.7, x0 = L - borda, y0 = topo - larguraFolha * 0.6 - n * 0.09, W = r.width + borda * 2, H = base + n * 0.08 - y0;
-    c.width = Math.ceil(W * k); c.height = Math.ceil(H * k); x.fillStyle = e.color; x.font = fonteNome(k); const faixa = document.createRange(), nos = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), alto = []; let no;
-    while ((no = nos.nextNode())) for (let j = 0; j < no.length; j++) { faixa.setStart(no, j); faixa.setEnd(no, j + 1); const g = faixa.getBoundingClientRect(); alto.push(g.top); x.fillText(no.data[j], (g.left - q.left - x0) * k, (base - y0 + g.top - alto[0]) * k); }
-    folhaMarca(x, n * 0.02 * k + borda * k, 0, larguraFolha * k); t.dispose(); t.needsUpdate = true; return (o.caixa = { x: x0 + W / 2, y: y0 + H / 2, w: W, h: H, letras: [L, topo, L + r.width, base] });
-  };
-  return o;
-}
-
 function desenhaPata(x, cx, cy, r, cor) { x.fillStyle = cor; for (const [a, b, c, d] of [[0, 0.32, 0.62, 0.5], [-0.72, -0.2, 0.24, 0.32], [-0.27, -0.62, 0.25, 0.35], [0.27, -0.62, 0.25, 0.35], [0.72, -0.2, 0.24, 0.32]]) { x.beginPath(); x.ellipse(cx + a * r, cy + b * r, c * r, d * r, a * 0.4, 0, 7); x.fill(); } }
 /** Crachá da equipe em PVC laminado. Sem nome informado, sai marcado como provisório. */
 export function cracha({ nome, funcao, cor, corTexto = '#ffffff' }) {

@@ -11,7 +11,6 @@
 /* ---------- base ---------- */
 :root{
   color-scheme:light;--tinta:#15191c;--creme:#fdf8f1;--lima:#ffc83d;--verde:#0b6e75;--m:max(5.6vw,20px);
-  --marinho:#14185c;
   /* --t: títulos; --s: interface e leitura. Só estas duas famílias no site inteiro */
   --t:"Newsreader Variable","Reserva Titulo",Georgia,serif;--s:"Instrument Sans Variable","Reserva Texto",system-ui,sans-serif;
   --sai:cubic-bezier(.23,1,.32,1);--vai:cubic-bezier(.77,0,.175,1);
@@ -96,15 +95,16 @@ header>nav{display:flex;margin-inline:-6px}nav a{display:flex;align-items:center
 .com3d :is(.cap,.camada,#pontos,#pega,#dica){position:absolute;z-index:2}
 .com3d #pega{display:block;inset:0;touch-action:pan-y;cursor:default;-webkit-tap-highlight-color:transparent}.com3d.noite #pega{cursor:grab}.com3d #pega.clicavel{cursor:pointer}.com3d #pega.girando{cursor:grabbing}
 .com3d .cap{inset:0;max-width:none;background:none;padding:104px var(--m) 40px;pointer-events:none;display:block}
-.com3d .cap:not(#abertura){visibility:hidden}
+.com3d .cap:not(#laboratorio){visibility:hidden}
 .com3d .cap :is(a,button){pointer-events:auto}
 .com3d #abertura{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:26px;padding-bottom:70px}
-/* o nome manda na grade: --n é o corpo da letra e a segunda coluna começa no L de LAB. No 3D, a cena desenha o nome no lugar exato deste texto */
-#laboratorio{--n:clamp(60px,min(19vw,35vh),372px);max-width:none}
-#nome{grid-column:1/-1;font-size:var(--n);font-weight:420;letter-spacing:-.006em;line-height:.8;color:var(--marinho);white-space:nowrap;width:max-content}#nome span{position:relative;top:-.075em;margin-inline:.02em .015em}#nome{margin-left:-.03em}.com3d #nome{opacity:0}
-.frase{font:500 clamp(22px,min(2.1vw,4vh),36px)/1.2 var(--t);letter-spacing:.035em;text-transform:uppercase}.frase b{color:var(--cor);font-weight:inherit;letter-spacing:0;margin-left:-.02em}
+/* a logo oficial (logo.svg) e os textos ficam de um lado; #lugar-tubo reserva o outro para o tubo 3D, que a cena encaixa ali dentro */
+#laboratorio{max-width:none}#logo{width:clamp(240px,min(35vw,54vh),560px)}#logo img{display:block;width:100%;height:auto}
+html:not(.com3d) #lugar-tubo{display:none}
+.frase{font:500 clamp(24px,min(2.7vw,4.600vh),44px)/1.15 var(--t);letter-spacing:.03em;text-transform:uppercase}.frase b{color:var(--cor);font-weight:inherit;letter-spacing:0;margin-left:-.02em}
 .descricao{display:grid;gap:12px;max-width:46ch;font-size:18px;line-height:1.55}
-.com3d #laboratorio{display:grid;grid-template-columns:calc(var(--n)*2.6) minmax(0,1fr);gap:clamp(30px,6.500vh,64px) 0;align-content:end;align-items:first baseline;padding-bottom:clamp(28px,8vh,84px);padding-right:calc(var(--m) + 34px)}
+.com3d #laboratorio{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(14px,2.600vh,26px);padding-block:96px 44px}.com3d #laboratorio .frase{margin-top:clamp(4px,1.800vh,20px)}
+.com3d .descricao{max-width:min(46ch,50vw)}.com3d #lugar-tubo{position:absolute;left:58vw;right:calc(var(--m) + 34px);top:104px;bottom:64px}
 .com3d #fila{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.7fr);gap:6vw;align-items:start;justify-content:space-between}#fila h2{font-size:clamp(33px,min(3.9vw,7.500vh),66px)}.com3d #fila>p{font-size:18px;padding:4px 34px 0 0}
 .com3d #nomes-fila{position:absolute;inset:0;display:block;pointer-events:none}.com3d #nomes-fila button{position:absolute;left:0;top:0;padding-inline:14px}
 .com3d :is(.esq,.dir){height:max-content;margin-block:auto}
@@ -128,13 +128,11 @@ header>nav{display:flex;margin-inline:-6px}nav a{display:flex;align-items:center
 .retratos span{justify-self:center;padding:10px 20px;border-radius:99px;background:#fff;color:var(--tinta);font-weight:650;transition:background-color .2s,scale .16s var(--sai)}.retratos a:active span{scale:.97}.retratos a:focus-visible{outline:none}.retratos a:focus-visible span{outline:3px solid var(--lima);outline-offset:3px}
 #continua{display:none}
 .com3d #bichos{--aba:clamp(88px,12svh,108px);padding:0;background:none}
-/* aviso translúcido sobre o pé das fotos, que somem no preto */
-.com3d #continua{position:absolute;z-index:4;inset:auto 0 0;height:var(--aba);display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;gap:2px 8px;background:linear-gradient(transparent,rgb(0 0 0/.5) 55%);color:rgb(255 255 255/.78);font-weight:500;font-size:14px;text-decoration:none}#continua strong{flex-basis:100%;text-align:center;font:500 clamp(20px,1.6vw,24px)/1.2 var(--t);color:rgb(255 255 255/.94)}
+/* aviso sem fundo sobre o pé das fotos, que somem no preto */
+.com3d #continua{position:absolute;z-index:4;inset:auto 0 0;height:var(--aba);display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;gap:2px 8px;color:rgb(255 255 255/.78);font-weight:500;font-size:14px;text-decoration:none}#continua strong{flex-basis:100%;text-align:center;font:500 clamp(20px,1.6vw,24px)/1.2 var(--t);color:rgb(255 255 255/.94)}
 @media(min-width:861px) and (min-height:521px) and (max-height:680px){.com3d #bichos{--aba:60px}#continua strong{flex-basis:auto}}
-/* quando o título de verdade da anatomia aparece, o da faixa some para não repetir */
-#continua{pointer-events:none}#continua>*{pointer-events:auto;transition:opacity .25s}.titulo-dentro #continua:not(:focus-visible)>*{opacity:0}#continua svg{animation:desce 1.8s var(--vai) infinite}#continua:focus-visible{outline-offset:-8px;border-radius:12px}
-@keyframes desce{0%,30%,100%{transform:translateY(-3px)}65%{transform:translateY(5px)}}
-@media(prefers-reduced-motion:reduce){#continua svg{animation:none}#continua>*{transition:none}}
+/* entrada, respiro e saída estão em src/convite.js; aqui, só o estado inicial */
+#continua{pointer-events:none}#continua>*{opacity:0}#continua.vista>*{pointer-events:auto}#continua:focus-visible{outline-offset:-8px;border-radius:12px}
 @media(hover:hover) and (pointer:fine){#continua:hover span{text-decoration:underline;text-underline-offset:.2em}}.retratando #pega{pointer-events:none}
 .com3d .retratos{--u:min((100svh - var(--aba))/100,.625vw);position:absolute;inset:0;display:block;max-width:none;background:#000;overflow:hidden}
 .com3d .retratos a{position:absolute;bottom:var(--aba);width:calc(var(--l)*var(--u));height:calc(var(--h)*.88*var(--u));mix-blend-mode:lighten}
@@ -241,7 +239,9 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px 7vw;a
   .com3d .cap{padding:74px var(--m) 20px}h1{font-size:clamp(42px,min(13.500vw,8vh),76px)}h2{font-size:clamp(35px,min(10.500vw,6.300vh),62px)}
   .com3d #abertura{justify-content:flex-start;gap:12px;padding-bottom:22px}#abertura .seletor p{display:none}
   .baixo{margin-top:auto;font-size:16px;gap:12px;max-width:none}.baixo .acoes{width:auto;flex-wrap:nowrap;gap:16px}#ir-area{flex:1;padding-inline:12px;font-size:16px;white-space:nowrap}#ir-area svg{display:none}.simples{font-size:16px;white-space:nowrap}
-  .com3d #laboratorio{grid-template-columns:minmax(0,1fr);gap:12px;align-content:center;padding-block:236px 26px}#laboratorio{--n:clamp(54px,min(18vw,24vh),156px)}#nome{margin-bottom:12px}.frase{font-size:clamp(17px,5.500vw,26px)}.descricao{font-size:16px;gap:8px}
+  /* em pé: logo, textos e, no espaço que sobra embaixo, o tubo */
+  .com3d #laboratorio{justify-content:flex-start;gap:12px;padding-block:88px 24px}#logo{width:clamp(190px,min(70vw,32vh),420px)}.com3d #laboratorio .frase{margin-top:6px}.frase{font-size:clamp(18px,min(5.800vw,4vh),32px)}.descricao{font-size:16px;line-height:1.5;gap:8px}.com3d .descricao{max-width:46ch;padding-right:24px}
+  .com3d #lugar-tubo{position:static;flex:1;align-self:stretch}
   .com3d #fila{display:block}#fila h2{font-size:clamp(28px,min(8.500vw,5.500vh),50px)}.com3d #fila>p{display:none}.com3d #nomes-fila button{font-size:14px;padding:6px 10px;min-height:36px}
   .com3d .esq,.com3d :is(#microscopio,#separa,#bichos) .esq{left:var(--m);right:var(--m);inset-block:78px auto;margin:0;width:calc(100% - 2*var(--m));gap:12px;font-size:16px}
   .com3d .dir{left:var(--m);right:44px;inset-block:auto 22px;margin:0;width:auto;gap:10px}#ficha{grid-template-columns:2fr 3fr;gap:14px}#ficha dd{font-size:20px}
@@ -271,7 +271,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px 7vw;a
   .com3d .retratos [data-animal=cavalo]{--h:49;--l:27;--d:-3;left:var(--lado);bottom:calc(var(--aba) + 31*var(--u))}.com3d .retratos [data-animal=boi]{--h:36;--l:26;--d:-2.200;right:max(var(--lado),38px);bottom:calc(var(--aba) + 36*var(--u))}
   .com3d .retratos :is([data-animal=cavalo],[data-animal=boi]) span{bottom:calc(3.4*var(--u))}.com3d .retratos [data-animal=cavalo] img{bottom:-4px;mask-image:linear-gradient(0deg,transparent 4%,#000 40%)}.com3d .retratos [data-animal=boi] img{bottom:-4px;mask-image:linear-gradient(0deg,transparent,#000 34%),linear-gradient(270deg,transparent,#000 22%)}
 }
-@media(min-width:601px) and (max-width:860px) and (min-height:521px){#horario:nth-child(n){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);padding-block:30px}#horario .palco{height:min(100svh - 120px,72vw)}#horario #local{order:0}#horario .texto{gap:32px}.com3d .retratos{--texto:285px}}
+@media(min-width:601px) and (max-width:860px) and (min-height:521px){.descricao{font-size:18px}#horario:nth-child(n){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);padding-block:30px}#horario .palco{height:min(100svh - 120px,72vw)}#horario #local{order:0}#horario .texto{gap:32px}.com3d .retratos{--texto:285px}}
 @media(max-width:340px) and (min-height:521px){.com3d .retratos{--texto:246px}.com3d #nomes-fila button{font-size:11.5px;padding-inline:3px}.com3d #nomes-fila button[aria-pressed=true]{padding-inline:6px}}
 /* celular deitado */
 @media(max-height:520px){
@@ -279,13 +279,13 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px 7vw;a
   header{padding-block:20px 8px}header::before{inset:0}
   .com3d #bichos .esq p{max-width:330px}.retrato{height:86svh}.retrato img{object-fit:contain;object-position:50% 100%}
   .com3d .cap{padding-top:66px}.com3d #abertura{padding:68px var(--m) 18px;gap:10px;justify-content:space-between}#abertura .seletor p{display:none}h1{font-size:clamp(34px,12vh,50px)}h2,#fila h2,.area-nome{font-size:30px}.baixo{max-width:46vw;gap:10px;font-size:15px;margin-top:0}
-  .com3d .esq,.com3d :is(#microscopio,#separa,#bichos) .esq{right:auto;width:44vw;inset-block:66px auto;margin:0}.com3d .pe{width:44vw;right:auto;bottom:12px;font-size:14px}.pe .nota,.com3d .descricao p+p{display:none}
-  #laboratorio{--n:clamp(54px,24vh,120px)}.com3d #laboratorio{grid-template-columns:minmax(0,1fr);gap:8px;align-content:end;padding-block:66px 16px}.frase{font-size:19px}.descricao{max-width:54ch;font-size:15px;line-height:1.5}.com3d .dir{left:auto;width:34vw}#ficha{grid-template-columns:1fr}#ficha dd{font-size:18px}
+  .com3d .esq,.com3d :is(#microscopio,#separa,#bichos) .esq{right:auto;width:44vw;inset-block:66px auto;margin:0}.com3d .pe{width:44vw;right:auto;bottom:12px;font-size:14px}.pe .nota{display:none}
+  .com3d #laboratorio{display:grid;grid-template-columns:min(30vw,62vh) minmax(0,34vw);gap:10px 4vw;align-content:center;align-items:center;justify-content:start;padding-block:66px 14px}#logo{width:100%}.com3d #laboratorio .frase{margin:0;grid-area:2/1;font-size:clamp(14px,2.300vw,20px);letter-spacing:.01em}.com3d .descricao{grid-area:1/2/3/3;padding:0;font-size:clamp(13.5px,1.900vw,16px);line-height:1.42}.com3d #lugar-tubo{position:absolute;left:76vw;right:44px;top:66px;bottom:14px}.com3d .dir{left:auto;width:34vw}#ficha{grid-template-columns:1fr}#ficha dd{font-size:18px}
   .com3d #amostra .esq{width:38vw}
   .com3d .camada{--linha:30px;--borda:12px;padding-block:6px;font-size:0}.camada strong{font-size:16px}.com3d #bichos{--aba:48px}#continua strong{flex-basis:auto;font-size:18px}.com3d .retratos [data-animal=cavalo]{left:46vw}.com3d .retratos [data-animal=cao]{--h:40;--l:30;--d:-3}.com3d .retratos [data-animal=gato]{--h:34}.palco,#equipe .palco{height:86svh}#horario:nth-child(n){grid-template-columns:minmax(0,1fr);padding-top:12px}#horario .palco{height:calc(100svh - 84px)}#horario .texto{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:32px}#horario #local{order:0}
 }
 html:not(.com3d) .c3d,.com3d .s3d{display:none}html:not(.com3d) .retratos a{align-content:start}
-html:not(.com3d) header{position:relative}html:not(.com3d) #abertura{padding-top:40px}
+html:not(.com3d) header{position:relative}html:not(.com3d) #laboratorio{padding-top:40px}
 @media(prefers-reduced-motion:reduce){:root,#cena,.botao,.botao svg,#escala::before,.cartao,.cartao img,#detalhe,#pedir-topo,#menu-areas{transition-duration:.01ms!important}}
 
 @media(min-width:861px) and (max-width:1180px){#pedido-areas{grid-template-columns:repeat(2,minmax(0,1fr))}#pedido-areas span{min-height:54px}#detalhe .dentro{grid-template-columns:1.2fr 1fr}#detalhe .acoes{grid-column:1/-1;grid-auto-flow:column;justify-content:start;align-items:center}}
