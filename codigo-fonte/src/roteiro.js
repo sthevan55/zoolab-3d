@@ -9,7 +9,7 @@ export const PARADAS = [0, 1.4, 2.78, 3.97, 6.03, 7.4, 9.45];
 export const S = { pos: 0 };
 
 // a página abre na apresentação: o tubo já está no espaço reservado ao lado (ou embaixo) da logo, #lugar-tubo
-const inicio = (m) => ({ tx: m ? 0 : 0.5, ty: 0, ts: m ? 0.6 : 0.95, rx: 0.1, ry: 0, rz: m ? 1.07 : 0.21, jato: 0.3, marca: 1, vaga: 0, fila: 0, k: 0, sep: 0, giro: 0, rotor: 0, iris: 0, zc: 0, bicho: 0, frente: -1 });
+const inicio = (m) => ({ tx: m ? 0 : 0.5, ty: 0, ts: m ? 0.7 : 1.2, rx: 0.1, ry: 0, rz: m ? 1.07 : 0.21, jato: 0.3, marca: 1, vaga: 0, fila: 0, k: 0, sep: 0, giro: 0, rotor: 0, iris: 0, zc: 0, bicho: 0, frente: -1 });
 // "Cada célula conta.", a tela da área: o mesmo tubo cresce e se inclina para o outro lado
 const area = (m) => ({ tx: m ? 0.1 : 0.4, ty: m ? -0.1 : -0.09, ts: m ? (innerHeight < 720 ? 0.54 : 0.62) : 1.08, rx: 0.16, ry: -0.42, rz: m ? -0.26 : -0.3, marca: 0 });
 // as hemácias sobem com a rolagem; entre as duas telas elas somem (jato 0 em TROCA) e voltam já na posição da tela da área

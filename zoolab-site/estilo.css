@@ -104,12 +104,13 @@ header>nav{display:flex;margin-inline:-6px}nav a{display:flex;align-items:center
 .com3d .cap :is(a,button){pointer-events:auto}
 .com3d #abertura{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:26px;padding-bottom:70px}
 /* a logo oficial (logo.svg) e os textos ficam de um lado; #lugar-tubo reserva o outro para o tubo 3D, que a cena encaixa ali dentro */
-#laboratorio{--t:"Cormorant Garamond","Reserva Capa Titulo",Georgia,serif;--s:"Plus Jakarta Sans","Reserva Capa Texto",system-ui,sans-serif;max-width:none;font-family:var(--s)}#logo{width:clamp(240px,min(35vw,54vh),560px)}#logo img{display:block;width:100%;height:auto}
+#laboratorio{--t:"Cormorant Garamond","Reserva Capa Titulo",Georgia,serif;--s:"Plus Jakarta Sans","Reserva Capa Texto",system-ui,sans-serif;--logo:clamp(240px,min(40vw,66vh),760px);max-width:none;font-family:var(--s)}#logo{width:var(--logo)}#logo img{display:block;width:100%;height:auto}
 html:not(.com3d) #lugar-tubo{display:none}
-.frase{font:500 clamp(1.65rem,2.2vw,2.15rem)/1.2 var(--t);letter-spacing:.06em;color:#121826;text-transform:uppercase;text-wrap:balance}.frase b{color:var(--cor);font-weight:inherit;letter-spacing:0;margin-left:-.02em}
-.descricao{display:grid;gap:clamp(18px,3.100vh,28px);max-width:46ch;font-size:1rem;line-height:1.65;color:#3f4652}.descricao p{text-wrap:balance}.descricao p+p{font-size:.8125rem;letter-spacing:.02em;color:#5b6270}
+/* o título ocupa a largura da logo: 14 é a largura dele em relação ao tamanho da letra */
+.frase{font:500 calc(var(--logo)/14)/1.2 var(--t);letter-spacing:.06em;color:#121826;text-transform:uppercase;text-wrap:balance}.frase b{color:var(--cor);font-weight:inherit;letter-spacing:0;margin-left:-.02em}
+.descricao{display:grid;gap:clamp(18px,3.100vh,28px);max-width:46ch;font-size:clamp(1rem,1.3vw,1.5rem);line-height:1.6;color:#3f4652}.descricao p{text-wrap:pretty}.descricao p+p{font-size:max(.8125rem,.8em);letter-spacing:.02em;color:#5b6270}
 .com3d #laboratorio{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(12px,2.200vh,20px);padding-block:96px 44px}.com3d #laboratorio .frase{margin-top:clamp(6px,2.400vh,24px)}
-.com3d .descricao{max-width:min(46ch,50vw)}.com3d #lugar-tubo{position:absolute;left:58vw;right:calc(var(--m) + 34px);top:104px;bottom:64px}
+.com3d .descricao{max-width:var(--logo)}.com3d #lugar-tubo{position:absolute;left:52vw;right:calc(var(--m) + 34px);top:92px;bottom:44px}
 .com3d #fila{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.7fr);gap:6vw;align-items:start;justify-content:space-between}#fila h2{font-size:clamp(33px,min(3.9vw,7.500vh),66px)}.com3d #fila>p{font-size:18px;padding:4px 34px 0 0}
 .com3d #nomes-fila{position:absolute;inset:0;display:block;pointer-events:none}.com3d #nomes-fila button{position:absolute;left:0;top:0;padding-inline:14px}
 .com3d :is(.esq,.dir){height:max-content;margin-block:auto}
@@ -244,7 +245,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px 7vw;a
   .com3d #abertura{justify-content:flex-start;gap:12px;padding-bottom:22px}#abertura .seletor p{display:none}
   .baixo{margin-top:auto;font-size:16px;gap:12px;max-width:none}.baixo .acoes{width:auto;flex-wrap:nowrap;gap:16px}#ir-area{flex:1;padding-inline:12px;font-size:16px;white-space:nowrap}#ir-area svg{display:none}.simples{font-size:16px;white-space:nowrap}
   /* em pé: logo, textos e, no espaço que sobra embaixo, o tubo */
-  .com3d #laboratorio{justify-content:flex-start;gap:12px;padding-block:88px 24px}#logo{width:clamp(190px,min(70vw,32vh),420px)}.com3d #laboratorio .frase{margin-top:clamp(4px,1.400vh,14px)}.frase{font-size:min(6.200vw,1.65rem)}.descricao{gap:clamp(10px,2.400vh,28px)}.descricao p+p{margin-right:-24px}.com3d .descricao{max-width:46ch;padding-right:24px}
+  .com3d #laboratorio{justify-content:flex-start;gap:12px;padding-block:88px 24px}#laboratorio{--logo:clamp(190px,min(80vw,36vh),460px)}.com3d #laboratorio .frase{margin-top:clamp(4px,1.400vh,14px)}.frase{font-size:min(6.200vw,2.4rem)}.descricao{font-size:clamp(1.0625rem,2.500vw,1.25rem);gap:clamp(10px,2.400vh,28px)}.descricao p+p{margin-right:-24px;font-size:clamp(.8125rem,1.800vw,1rem)}.com3d .descricao{max-width:46ch;padding-right:24px}
   .com3d #lugar-tubo{position:static;flex:1;align-self:stretch}
   .com3d #fila{display:block}#fila h2{font-size:clamp(28px,min(8.500vw,5.500vh),50px)}.com3d #fila>p{display:none}.com3d #nomes-fila button{font-size:14px;padding:6px 10px;min-height:36px}
   .com3d .esq,.com3d :is(#microscopio,#separa,#bichos) .esq{left:var(--m);right:var(--m);inset-block:78px auto;margin:0;width:calc(100% - 2*var(--m));gap:12px;font-size:16px}
@@ -279,7 +280,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px 7vw;a
 @media(max-width:340px) and (min-height:521px){.com3d .retratos{--texto:246px}.com3d #nomes-fila button{font-size:11.5px;padding-inline:3px}.com3d #nomes-fila button[aria-pressed=true]{padding-inline:6px}}
 /* celular deitado */
 /* celular pequeno em pé: linhas mais juntas para o tubo não encolher */
-@media(max-width:860px) and (min-height:521px) and (max-height:700px){.com3d #laboratorio{gap:10px}.frase{font-size:min(5.600vw,1.65rem)}.descricao{line-height:1.5;gap:10px}.descricao p+p{line-height:1.4}}
+@media(max-width:860px) and (min-height:521px) and (max-height:700px){.com3d #laboratorio{--logo:clamp(190px,min(70vw,32vh),420px);gap:10px}.frase{font-size:min(5.600vw,1.65rem)}.descricao{font-size:1rem;line-height:1.5;gap:10px}.descricao p+p{line-height:1.4}}
 @media(max-height:520px){
   #menu-areas:not([hidden]){display:grid;width:max-content;grid-template-columns:auto auto;grid-auto-flow:column;grid-template-rows:repeat(7,auto);column-gap:8px}#menu-areas button{min-height:40px;padding-block:6px}#menu-areas nav{grid-column:2;grid-row:1/-1;margin:0;padding:0 0 0 8px;border-top:0;border-left:1px solid rgb(21 25 28/.14)}
   header{padding-block:20px 8px}header::before{inset:0}
