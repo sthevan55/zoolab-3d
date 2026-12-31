@@ -20,7 +20,7 @@ Ferramentas: Three.js 0.170, GSAP 3.12.5 (com ScrollTrigger), Lenis 1.1.20 e esb
 
 **Cenas 3D**
 - `src/roteiro.js`: o que acontece em cada ponto da rolagem. `src/jornada.js`: cena principal dos sete capítulos.
-- Segunda tela (`#laboratorio`): a logo oficial é `../zoolab-site/logo.svg`; para trocar a arte, troque só esse arquivo e mantenha a proporção de 472 por 270. `#lugar-tubo` é o espaço que o `estilo.css` reserva para o tubo em cada tamanho de tela: a cena encaixa o tubo ali dentro, então ele não encosta na logo. No `roteiro.js`, `marca` leva o tubo até lá.
+- Primeira tela (`#laboratorio`): a logo oficial é `../zoolab-site/logo.svg`; para trocar a arte, troque só esse arquivo e mantenha a proporção de 472 por 270. `#lugar-tubo` é o espaço que o `estilo.css` reserva para o tubo em cada tamanho de tela: a cena encaixa o tubo ali dentro, então ele não encosta na logo. No `roteiro.js`, `marca` começa em 1, com o tubo já ali, e volta a 0 quando ele segue para a segunda tela (`#abertura`, "Cada célula conta.").
 - `src/anatomia.js`: seção de anatomia (espécies, camadas, zoom, seleção de peças).
 - `src/fila.js`: os sete tubos. `vaga` divide o espaço da tela e `entrada` diz como e em que ordem cada tubo chega, para nenhum atravessar outro. No `roteiro.js`, `vaga` leva o tubo principal ao lugar dele e `fila` traz os outros.
 - `#continua` (no `index.html` e no `estilo.css`): o aviso "Veja por dentro / Role para continuar", sem fundo, direto sobre o pé das fotos, que somem no preto por `mask-image`. A altura é `--aba`. A animação está em `src/convite.js`: entra ao chegar, some quando a pessoa segue descendo e volta se ela parar na mesma tela.

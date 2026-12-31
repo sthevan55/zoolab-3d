@@ -95,7 +95,7 @@ header>nav{display:flex;margin-inline:-6px}nav a{display:flex;align-items:center
 .com3d :is(.cap,.camada,#pontos,#pega,#dica){position:absolute;z-index:2}
 .com3d #pega{display:block;inset:0;touch-action:pan-y;cursor:default;-webkit-tap-highlight-color:transparent}.com3d.noite #pega{cursor:grab}.com3d #pega.clicavel{cursor:pointer}.com3d #pega.girando{cursor:grabbing}
 .com3d .cap{inset:0;max-width:none;background:none;padding:104px var(--m) 40px;pointer-events:none;display:block}
-.com3d .cap:not(#abertura){visibility:hidden}
+.com3d .cap:not(#laboratorio){visibility:hidden}
 .com3d .cap :is(a,button){pointer-events:auto}
 .com3d #abertura{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:26px;padding-bottom:70px}
 /* a logo oficial (logo.svg) e os textos ficam de um lado; #lugar-tubo reserva o outro para o tubo 3D, que a cena encaixa ali dentro */
@@ -283,7 +283,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px 7vw;a
   .com3d #amostra .esq{width:38vw}
   .com3d .camada{--linha:30px;--borda:12px;padding-block:6px;font-size:0}.camada strong{font-size:16px}.com3d #bichos{--aba:48px}#continua strong{flex-basis:auto;font-size:18px}.com3d .retratos [data-animal=cavalo]{left:46vw}.com3d .retratos [data-animal=cao]{--h:40;--l:30;--d:-3}.com3d .retratos [data-animal=gato]{--h:34}.palco,#equipe .palco{height:86svh}#horario:nth-child(n){grid-template-columns:minmax(0,1fr);padding-top:12px}#horario .palco{height:calc(100svh - 84px)}#horario .texto{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:32px}#horario #local{order:0}
 }
-html:not(.com3d) header{position:static}html:not(.com3d) #abertura{padding-top:40px}
+html:not(.com3d) header{position:static}html:not(.com3d) #laboratorio{padding-top:40px}
 @media(prefers-reduced-motion:reduce){:root,#cena,.botao,.botao svg,#escala::before,.cartao,.cartao img,#detalhe,#pedir-topo,#menu-areas{transition-duration:.01ms!important}}
 
 @media(min-width:861px) and (max-width:1180px){#pedido-areas{grid-template-columns:repeat(2,minmax(0,1fr))}#pedido-areas span{min-height:54px}#detalhe .dentro{grid-template-columns:1.2fr 1fr}#detalhe .acoes{grid-column:1/-1;grid-auto-flow:column;justify-content:start;align-items:center}}

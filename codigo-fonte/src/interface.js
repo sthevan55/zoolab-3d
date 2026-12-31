@@ -28,7 +28,7 @@ function textos(a) {
   const t = $$('#titulo .l > span'); t[0].textContent = a.titulo[0]; t[1].firstChild.textContent = a.titulo[1];
   $('#area-atual').textContent = nomeDe(a); $('#ir-area').firstChild.textContent = `Conhecer ${a.nome.toLowerCase()}`; $$('.area-texto').forEach((e) => { e.textContent = a.texto; }); $$('.area-nome').forEach((e) => { e.textContent = nomeDe(a).replace(' e ', ' e\u00a0'); });
   $('#ficha').innerHTML = `<div><dt>Amostra</dt><dd>${a.amostra}</dd></div><div><dt>Exemplos</dt>${a.itens.map((i) => `<dd>${i}</dd>`).join('')}</div>`; $('#pedir-topo').lastElementChild.textContent = a.nome;
-  const e = a.etapa ?? ETAPA; $('#separa h2').firstChild.textContent = e.titulo; $('#separa p').textContent = e.texto; $('#pontos [data-cap="4"]').setAttribute('aria-label', e.ponto); $$('.camada').forEach((c, i) => { c.firstElementChild.textContent = e.rotulos[i][0]; c.lastChild.textContent = ' ' + e.rotulos[i][1]; });
+  const e = a.etapa ?? ETAPA; $('#separa h2').firstChild.textContent = e.titulo; $('#separa p').textContent = e.texto; $('#pontos [data-cap="1"]').setAttribute('aria-label', a.nome); $('#pontos [data-cap="4"]').setAttribute('aria-label', e.ponto); $$('.camada').forEach((c, i) => { c.firstElementChild.textContent = e.rotulos[i][0]; c.lastChild.textContent = ' ' + e.rotulos[i][1]; });
 }
 let troca = null, apaga = [];
 // o esmaecer usa element.animate, por cima do estilo: mexer na opacidade com o GSAP quebraria as entradas ligadas à rolagem

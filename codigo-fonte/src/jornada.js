@@ -4,7 +4,7 @@ import { gsap } from 'gsap';
 import * as M from './modelos.js';
 import { AREAS, MARCA } from './dados.js';
 import { $, $$, G, calmo, contraluz, elastico, gesto, lim, luzPrincipal, mirar, mola, mouse, preparar, recortar } from './base.js';
-import { S, cel } from './roteiro.js';
+import { PARADAS, S, cel, deriva } from './roteiro.js';
 import { celulasDesfocadas, corVec, criarCenario, criarLente } from './fundo.js';
 import { criarFila } from './fila.js';
 import { criarMicroscopio } from './microscopio.js';
@@ -76,8 +76,8 @@ export function criarJornada({ aoArea, estado }) {
     const casa = fila(q, g.perto, camera), e = calmo.matches ? +(S.vaga > 0.5) : macio(S.vaga), reto = calmo.matches ? 1 - e : 1 - macio(lim(S.vaga / 0.6, 0, 1)), en = cv.entra, livre = 1 - e, x = S.tx * q.hw, y = S.ty * q.hh + (1 - en) * 1.1;
     if (g.solto) { giro.passo(0, q.dt); tomba.passo(0, q.dt); } incX.passo(q.mx, q.dt); incY.passo(q.my, q.dt);
     let sn = S.ts, xn = x, yn = y;
-    // no celular, o tubo da abertura cabe entre o título e o texto de baixo; deitado, entre o cabeçalho e o chão
-    const baixa = q.h <= 520; if ((q.m || baixa) && S.pos < 1.2 && caixaTitulo[4]) { const a = baixa ? q.topo + 2 : caixaTitulo[3] + 6, b = baixa ? q.h - 32 : caixaTitulo[4] - 10, k = 1 - lim((S.pos - 0.4) / 0.8, 0, 1); sn = mistura(sn, Math.min(sn, (b - a) / (0.72 * q.h)), k); yn = mistura(yn, (1 - ((a + b) / q.h)) * q.hh + (1 - en) * 1.1, k); }
+    // no celular, o tubo da tela da área cabe entre o título e o texto de baixo; deitado, entre o cabeçalho e o chão
+    const baixa = q.h <= 520; if ((q.m || baixa) && S.pos < 2.5 && caixaTitulo[4]) { const a = baixa ? q.topo + 2 : caixaTitulo[3] + 6, b = baixa ? q.h - 32 : caixaTitulo[4] - 10; sn = Math.min(sn, (b - a) / (0.72 * q.h)); yn = (1 - ((a + b) / q.h)) * q.hh + (1 - en) * 1.1; }
     // na ficha da área, em pé no celular, o tubo cabe entre o parágrafo e a tabela
     if (q.m && !baixa && S.pos > 3 && S.pos < 4.9) {
       if (vez++ % 12 === 0) { const a = topoEm(areaTexto) + areaTexto.offsetHeight + 12, b = topoEm(ficha) - 14; vao[0] = vez === 1 ? a : mistura(vao[0], a, 0.6); vao[1] = vez === 1 ? b : mistura(vao[1], b, 0.6); }
@@ -86,7 +86,7 @@ export function criarJornada({ aoArea, estado }) {
     // ao lado da logo, o tubo cabe inteiro no espaço que o CSS reserva em #lugar-tubo, em qualquer tela
     if (S.marca > 0.001) {
       const [a, b, c, d] = medirApresentacao(q).lugar, sen = Math.abs(Math.sin(S.rz)), cos = Math.abs(Math.cos(S.rz)), px = q.h / (2 * q.hh);
-      sn = mistura(sn, Math.min(S.ts, (d - b) / px / (TUBO.h * cos + TUBO.l * sen), (c - a) / px / (TUBO.h * sen + TUBO.l * cos)), S.marca); xn = mistura(xn, ((a + c) / q.w - 1) * q.hw, S.marca); yn = mistura(yn, (1 - (b + d) / q.h) * q.hh, S.marca);
+      sn = mistura(sn, Math.min(S.ts, (d - b) / px / (TUBO.h * cos + TUBO.l * sen), (c - a) / px / (TUBO.h * sen + TUBO.l * cos)), S.marca); xn = mistura(xn, ((a + c) / q.w - 1) * q.hw, S.marca); yn = mistura(yn, (1 - (b + d) / q.h) * q.hh + (1 - en) * 1.1, S.marca);
     }
     suporte.position.set(casa ? mistura(xn, casa.x, e) : xn, casa ? mistura(yn, casa.y, e) : yn, 0.8 * Math.sin(Math.PI * e)); suporte.scale.setScalar(casa ? mistura(sn, casa.s, e) : sn); suporte.visible = S.ts > 0.01;
     suporte.rotation.set((S.rx + tomba.x - incY.x * 0.13) * reto, 0, (S.rz - (q.m ? 0 : incX.x * 0.07) - (1 - en) * 0.22) * reto);
@@ -104,21 +104,22 @@ export function criarJornada({ aoArea, estado }) {
   }
   const areaTexto = $('#amostra .area-texto'), ficha = $('#ficha'), vao = [0, 0], topoEm = (e) => { let y = 0; for (; e && e !== fixo; e = e.offsetParent) y += e.offsetTop; return y; }; let vez = 0;
   const titulo = $('#titulo'), baixo = $('.baixo'), caixaTitulo = [0, 0, 0, 0, 0]; let conta = 0;
-  function medirTitulo() { if (S.pos > 1.2 || conta++ % 12) return; const e = titulo; [e.offsetLeft, e.offsetTop, e.offsetLeft + e.offsetWidth, e.offsetTop + e.offsetHeight, baixo.offsetTop].forEach((v, i) => { caixaTitulo[i] = conta < 2 ? v : mistura(caixaTitulo[i], v, 0.5); }); }
+  function medirTitulo() { if (S.pos > 2.5 || conta++ % 12) return; const e = titulo; [e.offsetLeft, e.offsetTop, e.offsetLeft + e.offsetWidth, e.offsetTop + e.offsetHeight, baixo.offsetTop].forEach((v, i) => { caixaTitulo[i] = conta < 2 ? v : mistura(caixaTitulo[i], v, 0.5); }); }
   // a logo, os textos e o espaço do tubo na apresentação, em pixels a partir do canto do quadro
-  const TUBO = { h: 4.05, l: 1.2 }, partes = ['#logo', '#laboratorio .frase', '#laboratorio .descricao'].map((s) => $(s)), vagaLogo = $('#lugar-tubo'), apresenta = { tela: '', lugar: null, textos: [] };
+  const TUBO = { h: 4.05, l: 1.2 }, partes = ['#logo', '#laboratorio .frase', '#laboratorio .descricao'].map((s) => $(s)), vagaLogo = $('#lugar-tubo'), apresenta = { tela: '', lugar: null, textos: [] }; document.fonts?.ready.then(() => { apresenta.tela = ''; }); // a fonte pode chegar depois do primeiro quadro
   const caixaDe = (el) => { let x = 0; for (let e = el; e && e !== fixo; e = e.offsetParent) x += e.offsetLeft; const y = topoEm(el); return [x, y, x + el.offsetWidth, y + el.offsetHeight]; };
   function medirApresentacao(q) { const tela = q.w + 'x' + q.h; if (apresenta.tela !== tela) Object.assign(apresenta, { tela, lugar: caixaDe(vagaLogo), textos: partes.map(caixaDe) }); return apresenta; }
   /** As hemácias encolhem antes de chegar ao cabeçalho, à logo e aos textos: enfeite nenhum passa por cima de texto */
   function livreDeTexto(q, p, s) {
     const e = q.h / 2 / (q.hh * (1 - p.z / D)), x = q.w / 2 + p.x * e, y = q.h / 2 - p.y * e, r = s * e; let k = lim((y - r - q.topo) / 36, 0, 1);
-    const afasta = ([a, b, c, d], forca) => { const fora = Math.max(a - x, x - c, b - y, y - d) - r; k *= 1 - forca * (1 - lim(fora / 30, 0, 1)); }; if (S.marca > 0.01) for (const c of medirApresentacao(q).textos) afasta(c, S.marca); if (S.pos < 0.6) afasta(caixaTitulo, 1 - S.pos / 0.6);
+    const afasta = ([a, b, c, d], forca) => { const fora = Math.max(a - x, x - c, b - y, y - d) - r; k *= 1 - forca * (1 - lim(fora / 30, 0, 1)); }; if (S.marca > 0.01) for (const c of medirApresentacao(q).textos) afasta(c, S.marca); if (S.marca < 0.99) afasta(caixaTitulo, 1 - S.marca);
     return k;
   }
   function desenharCelulasSoltas(q) {
-    const forca = S.jato * cv.entra; jato.visible = forca > 0.01; medirTitulo();
-    if (jato.visible) { gotas.forEach((c, i) => { const k = (0.8 + 0.2 * forca) * (q.m ? 0.72 : 1), p = (c.z + 2.4) / 3.6; o3.position.set(suporte.position.x + c.x * k * 1.25 - q.mx * (0.05 + p * 0.16), S.ty * q.hh + c.y * k + S.pos * (0.4 + p) - q.my * (0.03 + p * 0.1), c.z); o3.rotation.set(c.a + S.pos * c.v, c.b + S.pos * 0.5 * c.v, 0); o3.scale.setScalar(c.s * livreDeTexto(q, o3.position, c.s) * Math.min(1, forca * 1.6) * (q.m ? lim((o3.position.y / q.hh + 0.42) * 8, 0, 1) : 1)); o3.updateMatrix(); jato.setMatrixAt(i, o3.matrix); }); jato.instanceMatrix.needsUpdate = true; }
-    [[-1.0, -0.98, 1.6, 0.5], [1.12, q.m ? 0.52 : 0.78, 1.7, 0.9], [0.5, 1.2, 1.1, -0.5]].forEach(([x, y, s, v], i) => { const d = desfocadas[i]; d.position.set((x + Math.sign(x) * S.marca * 0.6) * q.hw * 0.78 - q.mx * 0.22, (y + S.frente * 2.6 * (0.7 + i * 0.25)) * q.hh * 0.78 - q.my * 0.14, 2.6); d.scale.setScalar(s * (q.m ? 0.6 : 1)); d.material.rotation = v + S.pos * 0.3; d.visible = S.frente < 0.98; });
+    const forca = S.jato * cv.entra, sobe = deriva(); jato.visible = forca > 0.01; medirTitulo();
+    if (jato.visible) { gotas.forEach((c, i) => { const k = (0.8 + 0.2 * forca) * (q.m ? 0.72 : 1), p = (c.z + 2.4) / 3.6; o3.position.set(suporte.position.x + c.x * k * 1.25 - q.mx * (0.05 + p * 0.16), S.ty * q.hh + c.y * k + sobe * (0.4 + p) - q.my * (0.03 + p * 0.1), c.z); o3.rotation.set(c.a + sobe * c.v, c.b + sobe * 0.5 * c.v, 0); o3.scale.setScalar(c.s * livreDeTexto(q, o3.position, c.s) * Math.min(1, forca * 1.6) * (q.m ? lim((o3.position.y / q.hh + 0.42) * 8, 0, 1) : 1)); o3.updateMatrix(); jato.setMatrixAt(i, o3.matrix); }); jato.instanceMatrix.needsUpdate = true; }
+    // a terceira chega por cima, porque por baixo cruzaria a frente do tubo
+    [[-1.0, -0.98, 1.6, 0.5], [1.12, q.m ? 0.52 : 0.78, 1.7, 0.9], [0.5, 1.2, 1.1, -0.5]].forEach(([x, y, s, v], i) => { const d = desfocadas[i]; d.position.set((x + Math.sign(x) * Math.max(S.marca, S.frente) * 0.6) * q.hw * 0.78 - q.mx * 0.22, (y + (i === 2 ? Math.abs(S.frente) : S.frente) * 2.6 * (0.7 + i * 0.25)) * q.hh * 0.78 - q.my * 0.14, 2.6); d.scale.setScalar(s * (q.m ? 0.6 : 1)); d.material.rotation = v + (S.pos - PARADAS[1]) * 0.3; d.visible = S.frente < 0.98; });
   }
   const balao = { tela: '', h: [0, 0, 0], linha: 0 }, xs = [0, 0, 0], ys = [0, 0, 0], cs = [0, 0, 0];
   /** Cada balão aponta para a sua camada. Quando as camadas ficam próximas, os balões se afastam e a linha se inclina. */
